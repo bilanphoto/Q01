@@ -1201,7 +1201,29 @@
         </div>
 
         <div class="section">
-            <h2 class="section-title">
+            <!-- Photo Layout Selector -->
+            <div class="layout-picker-container" id="layoutPickerContainer" style="margin-bottom: 20px;">
+                <div class="layout-picker-header">
+                    <div class="layout-picker-title">
+                        <i class="fas fa-th-large"></i>
+                        <span>รูปแบบการจัดวางรูป (Layout)</span>
+                    </div>
+                    <div class="layout-fit-toggle hidden" id="layoutFitToggle" title="รูปแบบการแสดงภาพในช่อง">
+                        <button type="button" class="layout-fit-btn active" data-fit="cover">
+                            <i class="fas fa-expand"></i> เต็มกรอบ
+                        </button>
+                        <button type="button" class="layout-fit-btn" data-fit="contain">
+                            <i class="fas fa-compress"></i> เห็นครบทั้งรูป
+                        </button>
+                    </div>
+                </div>
+                <div class="layout-grid" id="layoutGrid" role="radiogroup" aria-label="รูปแบบการจัดวางรูป">
+                    <!-- Layout options populated dynamically -->
+                </div>
+                <p id="layoutHint" class="layout-hint hidden"></p>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4px;">
                 <i class="fas fa-images"></i>
                 เลือกรูปภาพ
                 <span style="font-size: 0.85rem; font-weight: 500; color: #6b7280;">(เลือกได้สูงสุด 5 รูป)</span>
@@ -1240,28 +1262,6 @@
                 <i class="fas fa-eye"></i>
                 ตัวอย่าง Report
             </h2>
-
-            <!-- Photo Layout Selector -->
-            <div class="layout-picker-container" id="layoutPickerContainer">
-                <div class="layout-picker-header">
-                    <div class="layout-picker-title">
-                        <i class="fas fa-th-large"></i>
-                        <span>รูปแบบการจัดวางรูป (Layout)</span>
-                    </div>
-                    <div class="layout-fit-toggle hidden" id="layoutFitToggle" title="รูปแบบการแสดงภาพในช่อง">
-                        <button type="button" class="layout-fit-btn active" data-fit="cover">
-                            <i class="fas fa-expand"></i> เต็มกรอบ
-                        </button>
-                        <button type="button" class="layout-fit-btn" data-fit="contain">
-                            <i class="fas fa-compress"></i> เห็นครบทั้งรูป
-                        </button>
-                    </div>
-                </div>
-                <div class="layout-grid" id="layoutGrid" role="radiogroup" aria-label="รูปแบบการจัดวางรูป">
-                    <!-- Layout options populated dynamically -->
-                </div>
-                <p id="layoutHint" class="layout-hint hidden"></p>
-            </div>
 
             <canvas id="imageCanvas"></canvas>
 
