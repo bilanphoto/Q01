@@ -1792,6 +1792,7 @@
                 <div class="input-group">
                     <input type="file" id="overlayInput" multiple accept="image/*">
                 </div>
+                <div id="selectedTeamOrderBar" class="image-order-strip hidden"></div>
                 <p style="font-size: 0.85rem; color: #6b7280; margin-top: 8px;">
                     * ถ้าไม่ใส่รูปทีมงาน จะไม่แสดงอะไรบน canvas
                 </p>
@@ -3778,31 +3779,55 @@
         });
 
         document.getElementById('fileInput').addEventListener('change', (e) => {
-            const files = e.target.files;
+            const files = Array.from(e.target.files || []);
+            const statusEl = document.getElementById('statusMessage');
             
             if (files.length === 0) {
-                document.getElementById('statusMessage').textContent = 'โปรดเลือกรูปภาพหลักอย่างน้อย 1 รูป (สูงสุด 5 รูป)';
-                document.getElementById('statusMessage').classList.remove('hidden');
+                if (rawMainImages.filter(Boolean).length === 0) {
+                    statusEl.textContent = 'โปรดเลือกรูปภาพหลักอย่างน้อย 1 รูป (สูงสุด 5 รูป)';
+                    statusEl.classList.remove('hidden');
+                }
                 return;
             }
             
-            if (files.length > 5) {
-                document.getElementById('statusMessage').textContent = 'เลือกได้สูงสุด 5 รูปเท่านั้น กรุณาเลือกใหม่';
-                document.getElementById('statusMessage').classList.remove('hidden');
+            const existingCount = rawMainImages.filter(Boolean).length;
+            const remainingSlots = 5 - existingCount;
+            
+            if (remainingSlots <= 0) {
+                statusEl.textContent = 'ครบ 5 รูปแล้ว กรุณาลบรูปเก่าออกก่อนเพิ่มรูปใหม่';
+                statusEl.classList.remove('hidden');
+                showToast('ครบ 5 รูปแล้ว กรุณาลบรูปเก่าออกก่อนเพิ่มรูปใหม่', 'warning');
                 e.target.value = '';
                 return;
             }
             
-            document.getElementById('statusMessage').classList.add('hidden');
+            let filesToLoad = files;
+            if (files.length > remainingSlots) {
+                filesToLoad = files.slice(0, remainingSlots);
+                statusEl.textContent = `มีรูปอยู่แล้ว ${existingCount} รูป จึงเพิ่มให้ ${remainingSlots} รูปแรก (ครบสูงสุด 5 รูป)`;
+                statusEl.classList.remove('hidden');
+            } else {
+                statusEl.classList.add('hidden');
+            }
             
             let loadedCount = 0;
-            const totalFiles = files.length;
+            const totalFiles = filesToLoad.length;
             const tempImages = new Array(totalFiles);
             
             const finishOne = () => {
                 loadedCount++;
                 if (loadedCount === totalFiles) {
-                    layoutAndSetMainImages(tempImages.filter(Boolean));
+                    const newImgs = tempImages.filter(Boolean);
+                    const updated = [...rawMainImages];
+                    newImgs.forEach((img) => {
+                        const emptyIdx = updated.findIndex(item => !item);
+                        if (emptyIdx !== -1) {
+                            updated[emptyIdx] = img;
+                        } else if (updated.length < 5) {
+                            updated.push(img);
+                        }
+                    });
+                    layoutAndSetMainImages(updated);
                 }
             };
             
@@ -3819,34 +3844,89 @@
                     img.src = event.target.result;
                 };
                 reader.onerror = finishOne;
-                reader.readAsDataURL(files[i]);
+                reader.readAsDataURL(filesToLoad[i]);
             }
+            
+            // รีเซ็ต input เพื่อให้สามารถกดเพิ่มรูปครั้งต่อไปได้โดยไม่ทับของเดิม
+            e.target.value = '';
         });
 
-        // Overlay Input - จัดการรูป Overlay (สูงสุด 5 รูป)
+        // แสดงแถบรูปทีมงานที่เลือก (พร้อมปุ่มลบรายรูป)
+        function renderSelectedTeamOrderBar() {
+            const bar = document.getElementById('selectedTeamOrderBar');
+            if (!bar) return;
+
+            if (overlayImages.length === 0) {
+                bar.classList.add('hidden');
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            bar.innerHTML = '';
+
+            overlayImages.forEach((itemData, idx) => {
+                const item = document.createElement('div');
+                item.className = 'image-order-item';
+
+                const badge = document.createElement('span');
+                badge.className = 'image-order-badge';
+                badge.textContent = String(idx + 1);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'image-order-remove';
+                removeBtn.title = 'ลบรูปทีมงานนี้';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.addEventListener('click', () => {
+                    overlayImages.splice(idx, 1);
+                    renderSelectedTeamOrderBar();
+                    updateLauncherBadges();
+                    redrawCanvas();
+                });
+
+                const thumb = document.createElement('img');
+                thumb.className = 'image-order-thumb';
+                thumb.src = itemData.image.src;
+                thumb.alt = `รูปทีมงาน ${idx + 1}`;
+
+                item.appendChild(badge);
+                item.appendChild(removeBtn);
+                item.appendChild(thumb);
+                bar.appendChild(item);
+            });
+        }
+
+        // Overlay Input - จัดการรูป Overlay (สูงสุด 5 รูป - เพิ่มต่อท้ายโดยไม่ลบรูปเดิม)
         document.getElementById('overlayInput').addEventListener('change', function(e) {
-            const files = e.target.files;
+            const files = Array.from(e.target.files || []);
             
             if (files.length === 0) {
                 return;
             }
             
-            if (files.length > 5) {
-                alert('⚠️ เลือกได้สูงสุด 5 รูปเท่านั้น');
+            const remainingSlots = 5 - overlayImages.length;
+            if (remainingSlots <= 0) {
+                showToast('รูปทีมงานครบ 5 รูปแล้ว กรุณาลบรูปเก่าออกก่อนเพิ่มรูปใหม่', 'warning');
                 e.target.value = '';
                 return;
             }
             
-            // ล้างรูป Overlay เดิม และเรียงตามลำดับที่เลือกจริง
-            overlayImages = [];
+            let filesToLoad = files;
+            if (files.length > remainingSlots) {
+                filesToLoad = files.slice(0, remainingSlots);
+                showToast(`เพิ่มรูปทีมงานได้อีก ${remainingSlots} รูป (ครบสูงสุด 5 รูป)`, 'warning');
+            }
+            
             let loadedCount = 0;
-            const totalFiles = files.length;
+            const totalFiles = filesToLoad.length;
             const tempOverlays = new Array(totalFiles);
             
             const finishOneOverlay = () => {
                 loadedCount++;
                 if (loadedCount === totalFiles) {
-                    overlayImages = tempOverlays.filter(Boolean);
+                    overlayImages = overlayImages.concat(tempOverlays.filter(Boolean)).slice(0, 5);
+                    renderSelectedTeamOrderBar();
                     updateLauncherBadges();
                     redrawCanvas();
                 }
@@ -3867,8 +3947,10 @@
                     img.src = event.target.result;
                 };
                 reader.onerror = finishOneOverlay;
-                reader.readAsDataURL(files[i]);
+                reader.readAsDataURL(filesToLoad[i]);
             }
+            
+            e.target.value = '';
         });
 
         // Camera Button - เปิดกล้องถ่ายรูป
