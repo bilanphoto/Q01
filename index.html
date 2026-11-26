@@ -2351,7 +2351,7 @@
                 
                 // วาดโลโก้ที่มุมขวาบน
                 const logoX = canvas.width - logoWidth - 40; // ห่างขอบขวา 40px (20 * 2)
-                const logoY = window.logoStartY || 80; // อยู่ด้านบนสุด
+                const logoY = window.logoStartY !== undefined ? window.logoStartY : 26; // อยู่ด้านบนสุด
                 
                 // เพิ่มความโปร่งใสให้โลโก้เล็กน้อย (ถ้าต้องการ)
                 ctx.globalAlpha = 0.9;
@@ -2731,10 +2731,10 @@
             ctx.fillStyle = '#000000';
             
             let yPos = 80; // 40 * 2
-            let yPosRight = 52; // ขยับลง 7px จากเดิม 45 (เดิมสุด 80, ขยับขึ้น 35px แล้วขยับลง 7px = 52)
+            let yPosRight = 52; // ตำแหน่งอ้างอิงข้อความฝั่งขวา
             
-            // เก็บตำแหน่งเริ่มต้นสำหรับโลโก้
-            window.logoStartY = yPosRight; // Y = 52
+            // เก็บตำแหน่งเริ่มต้นสำหรับโลโก้ (ขยับขึ้นเพื่อให้มีระยะห่างจาก Operation Report)
+            window.logoStartY = 26;
             
             // คำนวณความสูงที่โลโก้ใช้
             const logoEstimatedHeight = 160; // 80 * 2
@@ -3612,8 +3612,9 @@
             }
 
             const canvasMargin = 80; // 40 * 2
-            const startY = 500; // 250 * 2
-            const maxHeight = canvas.height - startY - canvasMargin;
+            const startY = 450; // ขยับขึ้นจาก 500 เพื่อให้มีระยะห่างด้านล่างไม่เบียด Report by / Shift
+            const bottomMargin = 130; // เว้นขอบล่างสำหรับข้อความ Report by / Shift
+            const maxHeight = canvas.height - startY - bottomMargin;
             const maxWidth = canvas.width - (canvasMargin * 2);
 
             const activeLayout = PHOTO_LAYOUTS.find(l => l.id === currentLayout);
