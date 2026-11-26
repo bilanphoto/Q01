@@ -735,6 +735,173 @@
             font-weight: 600;
         }
         
+        /* Photo Layout Picker Styles */
+        .layout-picker-container {
+            margin-bottom: 20px;
+            padding: 16px 18px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+        }
+        
+        .layout-picker-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .layout-picker-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .layout-picker-title i {
+            color: #667eea;
+        }
+        
+        .layout-fit-toggle {
+            display: inline-flex;
+            background: #e5e7eb;
+            padding: 3px;
+            border-radius: 10px;
+            gap: 3px;
+        }
+        
+        .layout-fit-btn {
+            border: none;
+            background: transparent;
+            color: #4b5563;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .layout-fit-btn:hover {
+            color: #1f2937;
+        }
+        
+        .layout-fit-btn.active {
+            background: white;
+            color: #4f46e5;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: 10px;
+        }
+        
+        .layout-option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 8px 6px 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-family: inherit;
+        }
+        
+        .layout-option:hover {
+            border-color: #818cf8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.16);
+        }
+        
+        .layout-option.active {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+        }
+        
+        .layout-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(79, 70, 229, 0.35);
+        }
+        
+        .layout-thumb {
+            width: 72px;
+            height: 48px;
+            display: block;
+        }
+        
+        .layout-thumb rect {
+            fill: #7b7f87;
+            transition: fill 0.2s ease;
+        }
+        
+        .layout-option:hover .layout-thumb rect {
+            fill: #6366f1;
+        }
+        
+        .layout-option.active .layout-thumb rect {
+            fill: #4f46e5;
+        }
+        
+        .layout-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #4b5563;
+            text-align: center;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        
+        .layout-option.active .layout-label {
+            color: #3730a3;
+        }
+        
+        .layout-hint {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .layout-hint.warning {
+            color: #b45309;
+            background: #fffbeb;
+        }
+        
         .btn-save:hover::before {
             width: 400px;
             height: 400px;
@@ -968,6 +1135,29 @@
                 <i class="fas fa-eye"></i>
                 ตัวอย่าง Report
             </h2>
+
+            <!-- Photo Layout Selector -->
+            <div class="layout-picker-container" id="layoutPickerContainer">
+                <div class="layout-picker-header">
+                    <div class="layout-picker-title">
+                        <i class="fas fa-th-large"></i>
+                        <span>รูปแบบการจัดวางรูป (Layout)</span>
+                    </div>
+                    <div class="layout-fit-toggle hidden" id="layoutFitToggle" title="รูปแบบการแสดงภาพในช่อง">
+                        <button type="button" class="layout-fit-btn active" data-fit="cover">
+                            <i class="fas fa-expand"></i> เต็มกรอบ
+                        </button>
+                        <button type="button" class="layout-fit-btn" data-fit="contain">
+                            <i class="fas fa-compress"></i> เห็นครบทั้งรูป
+                        </button>
+                    </div>
+                </div>
+                <div class="layout-grid" id="layoutGrid" role="radiogroup" aria-label="รูปแบบการจัดวางรูป">
+                    <!-- Layout options populated dynamically -->
+                </div>
+                <p id="layoutHint" class="layout-hint hidden"></p>
+            </div>
+
             <canvas id="imageCanvas"></canvas>
 
             <div class="drawing-controls">
@@ -1212,9 +1402,267 @@
         let currentColor = '#ff0000'; // สีเริ่มต้น = แดง
         let shapes = [];
         let mainImages = [];
+        let rawMainImages = []; // เก็บรูปต้นฉบับทั้งหมด (สูงสุด 5 รูป) เพื่อสลับ Layout ได้ไม่หาย
+        let currentLayout = 'auto'; // Layout ปัจจุบัน
+        let currentLayoutFit = 'cover'; // 'cover' = เต็มกรอบ, 'contain' = เห็นครบทั้งรูป
         let overlayImages = []; // รูป Overlay ล่างซ้าย (สูงสุด 5 รูป)
         let backgroundImage = null; // เก็บภาพพื้นหลัง
         let logoImage = null; // เก็บรูปโลโก้
+
+        // รายการ Layout การจัดวางรูปภาพ
+        const PHOTO_LAYOUTS = [
+            {
+                id: 'auto',
+                label: 'อัตโนมัติ',
+                slots: null,
+                previewSlots: [
+                    { x: 0.05, y: 0.12, w: 0.27, h: 0.76 },
+                    { x: 0.365, y: 0.12, w: 0.27, h: 0.76 },
+                    { x: 0.68, y: 0.12, w: 0.27, h: 0.76 }
+                ]
+            },
+            {
+                id: '3-cols',
+                label: '3 คอลัมน์',
+                slots: [
+                    { x: 0, y: 0, w: 1 / 3, h: 1 },
+                    { x: 1 / 3, y: 0, w: 1 / 3, h: 1 },
+                    { x: 2 / 3, y: 0, w: 1 / 3, h: 1 }
+                ]
+            },
+            {
+                id: 'center-5',
+                label: 'กลางใหญ่ (5)',
+                slots: [
+                    { x: 0, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 0, y: 0.5, w: 1 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0, w: 1 / 3, h: 1 },
+                    { x: 2 / 3, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 2 / 3, y: 0.5, w: 1 / 3, h: 0.5 }
+                ]
+            },
+            {
+                id: 'left-tall-4',
+                label: 'ซ้ายใหญ่ (4)',
+                slots: [
+                    { x: 0, y: 0, w: 1 / 3, h: 1 },
+                    { x: 1 / 3, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 2 / 3, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0.5, w: 2 / 3, h: 0.5 }
+                ]
+            },
+            {
+                id: 'left-tall-3',
+                label: 'ซ้ายใหญ่ (3)',
+                slots: [
+                    { x: 0, y: 0, w: 1 / 3, h: 1 },
+                    { x: 1 / 3, y: 0, w: 2 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0.5, w: 2 / 3, h: 0.5 }
+                ]
+            },
+            {
+                id: 'right-tall-4',
+                label: 'ขวาใหญ่ (4)',
+                slots: [
+                    { x: 0, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0, w: 1 / 3, h: 0.5 },
+                    { x: 0, y: 0.5, w: 2 / 3, h: 0.5 },
+                    { x: 2 / 3, y: 0, w: 1 / 3, h: 1 }
+                ]
+            },
+            {
+                id: 'top-wide-4',
+                label: 'บนใหญ่ (4)',
+                slots: [
+                    { x: 0, y: 0, w: 1, h: 0.5 },
+                    { x: 0, y: 0.5, w: 1 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0.5, w: 1 / 3, h: 0.5 },
+                    { x: 2 / 3, y: 0.5, w: 1 / 3, h: 0.5 }
+                ]
+            },
+            {
+                id: '2-cols',
+                label: '2 คอลัมน์',
+                slots: [
+                    { x: 0, y: 0, w: 0.5, h: 1 },
+                    { x: 0.5, y: 0, w: 0.5, h: 1 }
+                ]
+            },
+            {
+                id: '2-rows',
+                label: '2 แถว',
+                slots: [
+                    { x: 0, y: 0, w: 1, h: 0.5 },
+                    { x: 0, y: 0.5, w: 1, h: 0.5 }
+                ]
+            },
+            {
+                id: 'grid-2x2',
+                label: 'ตาราง 2×2',
+                slots: [
+                    { x: 0, y: 0, w: 0.5, h: 0.5 },
+                    { x: 0.5, y: 0, w: 0.5, h: 0.5 },
+                    { x: 0, y: 0.5, w: 0.5, h: 0.5 },
+                    { x: 0.5, y: 0.5, w: 0.5, h: 0.5 }
+                ]
+            },
+            {
+                id: 'top2-bot3',
+                label: 'บน 2 ล่าง 3',
+                slots: [
+                    { x: 0, y: 0, w: 0.5, h: 0.5 },
+                    { x: 0.5, y: 0, w: 0.5, h: 0.5 },
+                    { x: 0, y: 0.5, w: 1 / 3, h: 0.5 },
+                    { x: 1 / 3, y: 0.5, w: 1 / 3, h: 0.5 },
+                    { x: 2 / 3, y: 0.5, w: 1 / 3, h: 0.5 }
+                ]
+            }
+        ];
+
+        // สร้าง SVG preview จากนิยาม slots
+        function buildLayoutSvg(layout) {
+            const svgW = 90;
+            const svgH = 60;
+            const pad = 4;
+            const gap = 3;
+            const innerW = svgW - pad * 2;
+            const innerH = svgH - pad * 2;
+            const boxes = layout.slots || layout.previewSlots;
+
+            const rects = boxes.map((slot) => {
+                if (!layout.slots) {
+                    const rx = pad + slot.x * innerW;
+                    const ry = pad + slot.y * innerH;
+                    const rw = slot.w * innerW;
+                    const rh = slot.h * innerH;
+                    return `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="2" opacity="0.65" stroke="#4f46e5" stroke-width="1" stroke-dasharray="2,2" />`;
+                }
+                const leftInset = slot.x > 0.001 ? gap / 2 : 0;
+                const rightInset = (slot.x + slot.w) < 0.999 ? gap / 2 : 0;
+                const topInset = slot.y > 0.001 ? gap / 2 : 0;
+                const bottomInset = (slot.y + slot.h) < 0.999 ? gap / 2 : 0;
+                const rx = pad + slot.x * innerW + leftInset;
+                const ry = pad + slot.y * innerH + topInset;
+                const rw = Math.max(2, slot.w * innerW - leftInset - rightInset);
+                const rh = Math.max(2, slot.h * innerH - topInset - bottomInset);
+                return `<rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="1.5" />`;
+            }).join('');
+
+            return `<svg class="layout-thumb" viewBox="0 0 ${svgW} ${svgH}" aria-hidden="true">${rects}</svg>`;
+        }
+
+        function renderLayoutPicker() {
+            const grid = document.getElementById('layoutGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            PHOTO_LAYOUTS.forEach((layout) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'layout-option' + (layout.id === currentLayout ? ' active' : '');
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', layout.id === currentLayout ? 'true' : 'false');
+                btn.setAttribute('data-layout', layout.id);
+                btn.title = layout.label;
+                btn.innerHTML = `${buildLayoutSvg(layout)}<span class="layout-label">${layout.label}</span>`;
+                btn.addEventListener('click', () => selectPhotoLayout(layout.id));
+                grid.appendChild(btn);
+            });
+
+            // Toggle fit mode buttons
+            const fitToggle = document.getElementById('layoutFitToggle');
+            if (fitToggle) {
+                fitToggle.querySelectorAll('.layout-fit-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const fit = btn.getAttribute('data-fit');
+                        if (!fit || fit === currentLayoutFit) return;
+                        currentLayoutFit = fit;
+                        fitToggle.querySelectorAll('.layout-fit-btn').forEach((b) => {
+                            b.classList.toggle('active', b.getAttribute('data-fit') === currentLayoutFit);
+                        });
+                        // รีเซ็ต pan/zoom เมื่อสลับโหมด fit
+                        mainImages.forEach((img) => {
+                            if (img.cropMode) {
+                                img.panX = 0;
+                                img.panY = 0;
+                                img.zoom = 1;
+                            }
+                        });
+                        redrawCanvas();
+                    });
+                });
+            }
+        }
+
+        function selectPhotoLayout(layoutId) {
+            currentLayout = layoutId;
+            selectedImageIndex = -1;
+            document.querySelectorAll('.layout-option').forEach((btn) => {
+                const isActive = btn.getAttribute('data-layout') === layoutId;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+            });
+
+            const fitToggle = document.getElementById('layoutFitToggle');
+            if (fitToggle) {
+                fitToggle.classList.toggle('hidden', layoutId === 'auto');
+            }
+
+            if (rawMainImages.length > 0) {
+                layoutAndSetMainImages(rawMainImages);
+            } else {
+                updateLayoutHint();
+            }
+        }
+
+        function updateLayoutHint() {
+            const hint = document.getElementById('layoutHint');
+            if (!hint) return;
+
+            if (currentLayout === 'auto') {
+                hint.classList.add('hidden');
+                return;
+            }
+
+            const layout = PHOTO_LAYOUTS.find(l => l.id === currentLayout);
+            if (!layout || !layout.slots) {
+                hint.classList.add('hidden');
+                return;
+            }
+
+            if (rawMainImages.length > layout.slots.length) {
+                hint.className = 'layout-hint warning';
+                hint.innerHTML = `<i class="fas fa-info-circle"></i> Layout "${layout.label}" แสดงได้ ${layout.slots.length} รูป (มีรูปทั้งหมด ${rawMainImages.length} รูป — เปลี่ยน Layout เพื่อแสดงครบทุกรูปได้)`;
+            } else if (rawMainImages.length > 0) {
+                hint.className = 'layout-hint';
+                hint.innerHTML = `<i class="fas fa-hand-pointer"></i> คลิกรูปเพื่อเลือก แล้วลากเพื่อจัดมุมภาพ, หมุนล้อเมาส์เพื่อซูม หรือกดปุ่ม ⇄ เพื่อสลับตำแหน่งรูป`;
+            } else {
+                hint.className = 'layout-hint';
+                hint.innerHTML = `<i class="fas fa-images"></i> เลือก Layout "${layout.label}" แล้ว (รองรับสูงสุด ${layout.slots.length} รูป) — อัปโหลดหรือวางรูปเพื่อจัดวางอัตโนมัติ`;
+            }
+        }
+
+        // คำนวณ scale และขอบเขต pan สำหรับรูปในโหมด Collage
+        function getCropMetrics(img) {
+            const rot = ((img.rotation || 0) % 360 + 360) % 360;
+            const isRotated90 = rot === 90 || rot === 270;
+            const naturalW = isRotated90 ? img.image.height : img.image.width;
+            const naturalH = isRotated90 ? img.image.width : img.image.height;
+            const zoom = img.zoom || 1;
+            const baseScale = currentLayoutFit === 'contain'
+                ? Math.min(img.width / naturalW, img.height / naturalH)
+                : Math.max(img.width / naturalW, img.height / naturalH);
+            const scale = baseScale * zoom;
+            const drawW = img.image.width * scale;
+            const drawH = img.image.height * scale;
+            const effW = naturalW * scale;
+            const effH = naturalH * scale;
+            const maxPanX = Math.max(0, (effW - img.width) / 2);
+            const maxPanY = Math.max(0, (effH - img.height) / 2);
+            return { rot, drawW, drawH, maxPanX, maxPanY };
+        }
+
+        renderLayoutPicker();
         
         // ตัวแปรสำหรับ drag & drop รูปภาพ
         let isDraggingImage = false;
@@ -1386,25 +1834,56 @@
             }
             
             mainImages.forEach((img, index) => {
-                ctx.save();
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-                ctx.shadowBlur = 30; // 15 * 2
-                ctx.shadowOffsetX = 10; // 5 * 2
-                ctx.shadowOffsetY = 10; // 5 * 2
-                
-                // หมุนรูปถ้ามีมุมหมุน
-                if (img.rotation) {
-                    const centerX = img.x + img.width / 2;
-                    const centerY = img.y + img.height / 2;
+                if (img.cropMode) {
+                    const { rot, drawW, drawH, maxPanX, maxPanY } = getCropMetrics(img);
+                    img.panX = Math.max(-maxPanX, Math.min(maxPanX, img.panX || 0));
+                    img.panY = Math.max(-maxPanY, Math.min(maxPanY, img.panY || 0));
+
+                    // วาดเงาและพื้นหลังกรอบก่อน clip
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+                    ctx.shadowBlur = 24;
+                    ctx.shadowOffsetX = 6;
+                    ctx.shadowOffsetY = 6;
+                    ctx.fillStyle = currentLayoutFit === 'contain' ? '#ffffff' : '#e5e7eb';
+                    ctx.fillRect(img.x, img.y, img.width, img.height);
+                    ctx.restore();
+
+                    // Clip ให้อยู่ในช่อง Layout แล้ววาดรูป
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(img.x, img.y, img.width, img.height);
+                    ctx.clip();
+
+                    const centerX = img.x + img.width / 2 + img.panX;
+                    const centerY = img.y + img.height / 2 + img.panY;
                     ctx.translate(centerX, centerY);
-                    ctx.rotate(img.rotation * Math.PI / 180);
-                    ctx.drawImage(img.image, -img.width / 2, -img.height / 2, img.width, img.height);
-                    ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+                    if (rot) {
+                        ctx.rotate(rot * Math.PI / 180);
+                    }
+                    ctx.drawImage(img.image, -drawW / 2, -drawH / 2, drawW, drawH);
+                    ctx.restore();
                 } else {
-                    ctx.drawImage(img.image, img.x, img.y, img.width, img.height);
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+                    ctx.shadowBlur = 30; // 15 * 2
+                    ctx.shadowOffsetX = 10; // 5 * 2
+                    ctx.shadowOffsetY = 10; // 5 * 2
+                    
+                    // หมุนรูปถ้ามีมุมหมุน
+                    if (img.rotation) {
+                        const centerX = img.x + img.width / 2;
+                        const centerY = img.y + img.height / 2;
+                        ctx.translate(centerX, centerY);
+                        ctx.rotate(img.rotation * Math.PI / 180);
+                        ctx.drawImage(img.image, -img.width / 2, -img.height / 2, img.width, img.height);
+                        ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+                    } else {
+                        ctx.drawImage(img.image, img.x, img.y, img.width, img.height);
+                    }
+                    
+                    ctx.restore();
                 }
-                
-                ctx.restore();
                 
                 // วาดกรอบและปุ่มถ้ารูปนี้ถูกเลือก
                 if (selectedImageIndex === index) {
@@ -1533,6 +2012,48 @@
             ctx.closePath();
             ctx.fillStyle = '#ffffff';
             ctx.fill();
+
+            // ปุ่มสลับตำแหน่ง (⇄) - มุมขวาล่าง (แสดงเมื่อมีมากกว่า 1 รูป)
+            if (mainImages.length > 1) {
+                const swapX = img.x + img.width - buttonSize / 2;
+                const swapY = img.y + img.height + buttonSize / 2;
+
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(swapX, swapY, buttonSize / 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+                ctx.shadowBlur = 10;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 2;
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                ctx.shadowBlur = 0;
+
+                // วาดไอคอนลูกศรสลับ ⇄
+                ctx.strokeStyle = '#ffffff';
+                ctx.fillStyle = '#ffffff';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                // ลูกศรบน (ไปขวา)
+                ctx.beginPath();
+                ctx.moveTo(swapX - 13, swapY - 6);
+                ctx.lineTo(swapX + 11, swapY - 6);
+                ctx.moveTo(swapX + 5, swapY - 12);
+                ctx.lineTo(swapX + 13, swapY - 6);
+                ctx.lineTo(swapX + 5, swapY);
+                ctx.stroke();
+                // ลูกศรล่าง (ไปซ้าย)
+                ctx.beginPath();
+                ctx.moveTo(swapX + 13, swapY + 7);
+                ctx.lineTo(swapX - 11, swapY + 7);
+                ctx.moveTo(swapX - 5, swapY + 1);
+                ctx.lineTo(swapX - 13, swapY + 7);
+                ctx.lineTo(swapX - 5, swapY + 13);
+                ctx.stroke();
+            }
         }
 
         function drawTemplateData() {
@@ -1906,9 +2427,18 @@
                 
                 if (deleteDistance <= buttonSize / 2) {
                     // คลิกปุ่มลบ
-                    mainImages.splice(selectedImageIndex, 1);
+                    const deletedImgEl = img.image;
+                    const rawIdx = rawMainImages.indexOf(deletedImgEl);
+                    if (rawIdx !== -1) {
+                        rawMainImages.splice(rawIdx, 1);
+                    }
                     selectedImageIndex = -1;
-                    redrawCanvas();
+                    if (currentLayout !== 'auto') {
+                        layoutAndSetMainImages(rawMainImages);
+                    } else {
+                        mainImages.splice(selectedImageIndex === -1 ? mainImages.indexOf(img) : selectedImageIndex, 1);
+                        redrawCanvas();
+                    }
                     return;
                 }
                 
@@ -1923,8 +2453,32 @@
                         img.rotation = 0;
                     }
                     img.rotation = (img.rotation + 90) % 360;
+                    if (img.cropMode) {
+                        img.panX = 0;
+                        img.panY = 0;
+                    }
                     redrawCanvas();
                     return;
+                }
+
+                // ปุ่มสลับตำแหน่ง (มุมขวาล่าง)
+                if (mainImages.length > 1) {
+                    const swapX = img.x + img.width - buttonSize / 2;
+                    const swapY = img.y + img.height + buttonSize / 2;
+                    const swapDistance = Math.sqrt(Math.pow(startX - swapX, 2) + Math.pow(startY - swapY, 2));
+
+                    if (swapDistance <= buttonSize / 2) {
+                        const nextIdx = (selectedImageIndex + 1) % mainImages.length;
+                        if (rawMainImages.length > Math.max(selectedImageIndex, nextIdx)) {
+                            const temp = rawMainImages[selectedImageIndex];
+                            rawMainImages[selectedImageIndex] = rawMainImages[nextIdx];
+                            rawMainImages[nextIdx] = temp;
+                        }
+                        layoutAndSetMainImages(rawMainImages);
+                        selectedImageIndex = nextIdx;
+                        redrawCanvas();
+                        return;
+                    }
                 }
             }
             
@@ -1976,8 +2530,13 @@
                     if (selectedImageIndex === i) {
                         isDraggingImage = true;
                         draggedImageIndex = i;
-                        dragOffsetX = startX - img.x;
-                        dragOffsetY = startY - img.y;
+                        if (img.cropMode) {
+                            dragOffsetX = startX - (img.panX || 0);
+                            dragOffsetY = startY - (img.panY || 0);
+                        } else {
+                            dragOffsetX = startX - img.x;
+                            dragOffsetY = startY - img.y;
+                        }
                         canvas.style.cursor = 'grabbing';
                     } else {
                         // คลิกรูปใหม่ = เลือกรูป (แสดงปุ่ม)
@@ -2016,8 +2575,14 @@
             // ถ้ากำลังลากรูปภาพ
             if (isDraggingImage && draggedImageIndex !== -1) {
                 const img = mainImages[draggedImageIndex];
-                img.x = currentX - dragOffsetX;
-                img.y = currentY - dragOffsetY;
+                if (img.cropMode) {
+                    const { maxPanX, maxPanY } = getCropMetrics(img);
+                    img.panX = Math.max(-maxPanX, Math.min(maxPanX, currentX - dragOffsetX));
+                    img.panY = Math.max(-maxPanY, Math.min(maxPanY, currentY - dragOffsetY));
+                } else {
+                    img.x = currentX - dragOffsetX;
+                    img.y = currentY - dragOffsetY;
+                }
                 redrawCanvas();
                 return;
             }
@@ -2155,18 +2720,23 @@
                     mouseY >= img.y && mouseY <= img.y + img.height) {
                     
                     const delta = e.deltaY > 0 ? 0.9 : 1.1; // ซูมเข้า/ออก 10%
-                    const oldWidth = img.width;
-                    const oldHeight = img.height;
-                    
-                    img.width *= delta;
-                    img.height *= delta;
-                    
-                    // ปรับตำแหน่งให้ซูมที่จุดที่ mouse อยู่
-                    const mouseRelX = (mouseX - img.x) / oldWidth;
-                    const mouseRelY = (mouseY - img.y) / oldHeight;
-                    
-                    img.x = mouseX - (mouseRelX * img.width);
-                    img.y = mouseY - (mouseRelY * img.height);
+                    if (img.cropMode) {
+                        const minZoom = currentLayoutFit === 'contain' ? 0.5 : 1;
+                        img.zoom = Math.max(minZoom, Math.min(4, (img.zoom || 1) * delta));
+                    } else {
+                        const oldWidth = img.width;
+                        const oldHeight = img.height;
+                        
+                        img.width *= delta;
+                        img.height *= delta;
+                        
+                        // ปรับตำแหน่งให้ซูมที่จุดที่ mouse อยู่
+                        const mouseRelX = (mouseX - img.x) / oldWidth;
+                        const mouseRelY = (mouseY - img.y) / oldHeight;
+                        
+                        img.x = mouseX - (mouseRelX * img.width);
+                        img.y = mouseY - (mouseRelY * img.height);
+                    }
                     
                     redrawCanvas();
                     break;
@@ -2201,7 +2771,7 @@
                     if (centerX >= img.x && centerX <= img.x + img.width &&
                         centerY >= img.y && centerY <= img.y + img.height) {
                         hoveredImageIndex = i;
-                        initialImageSize = { width: img.width, height: img.height };
+                        initialImageSize = { width: img.width, height: img.height, zoom: img.zoom || 1 };
                         break;
                     }
                 }
@@ -2228,17 +2798,19 @@
                 const scale = currentDistance / initialPinchDistance;
                 const img = mainImages[hoveredImageIndex];
                 
-                const centerX = (coords1.x + coords2.x) / 2;
-                const centerY = (coords1.y + coords2.y) / 2;
-                
-                const oldCenterX = img.x + img.width / 2;
-                const oldCenterY = img.y + img.height / 2;
-                
-                img.width = initialImageSize.width * scale;
-                img.height = initialImageSize.height * scale;
-                
-                img.x = oldCenterX - img.width / 2;
-                img.y = oldCenterY - img.height / 2;
+                if (img.cropMode) {
+                    const minZoom = currentLayoutFit === 'contain' ? 0.5 : 1;
+                    img.zoom = Math.max(minZoom, Math.min(4, (initialImageSize.zoom || 1) * scale));
+                } else {
+                    const oldCenterX = img.x + img.width / 2;
+                    const oldCenterY = img.y + img.height / 2;
+                    
+                    img.width = initialImageSize.width * scale;
+                    img.height = initialImageSize.height * scale;
+                    
+                    img.x = oldCenterX - img.width / 2;
+                    img.y = oldCenterY - img.height / 2;
+                }
                 
                 redrawCanvas();
             }
@@ -2263,20 +2835,60 @@
 
         // General helper to layout and set main images
         function layoutAndSetMainImages(imageElements) {
-            if (imageElements.length === 0) {
+            rawMainImages = imageElements.slice(0, 5);
+
+            if (rawMainImages.length === 0) {
                 mainImages = [];
+                updateLayoutHint();
                 redrawCanvas();
                 return;
             }
             
-            // Limit to 5 images max
-            const imgsToLayout = imageElements.slice(0, 5);
-            
             const canvasMargin = 80; // 40 * 2
             const startY = 500; // 250 * 2
-            const gap = 60; // 30 * 2
             const maxHeight = canvas.height - startY - canvasMargin;
             const maxWidth = canvas.width - (canvasMargin * 2);
+
+            const activeLayout = PHOTO_LAYOUTS.find(l => l.id === currentLayout);
+
+            if (activeLayout && activeLayout.slots) {
+                const areaX = canvasMargin;
+                const areaY = startY;
+                const areaW = maxWidth;
+                const areaH = maxHeight;
+                const slotGap = 24;
+
+                mainImages = [];
+                const count = Math.min(rawMainImages.length, activeLayout.slots.length);
+                for (let i = 0; i < count; i++) {
+                    const slot = activeLayout.slots[i];
+                    const leftInset = slot.x > 0.001 ? slotGap / 2 : 0;
+                    const rightInset = (slot.x + slot.w) < 0.999 ? slotGap / 2 : 0;
+                    const topInset = slot.y > 0.001 ? slotGap / 2 : 0;
+                    const bottomInset = (slot.y + slot.h) < 0.999 ? slotGap / 2 : 0;
+
+                    mainImages.push({
+                        image: rawMainImages[i],
+                        x: areaX + slot.x * areaW + leftInset,
+                        y: areaY + slot.y * areaH + topInset,
+                        width: slot.w * areaW - leftInset - rightInset,
+                        height: slot.h * areaH - topInset - bottomInset,
+                        cropMode: true,
+                        zoom: 1,
+                        panX: 0,
+                        panY: 0,
+                        rotation: 0
+                    });
+                }
+
+                updateLayoutHint();
+                redrawCanvas();
+                return;
+            }
+            
+            // โหมดอัตโนมัติ (แถวเดียว - พฤติกรรมเดิม)
+            const imgsToLayout = rawMainImages;
+            const gap = 60; // 30 * 2
             
             let tallestHeight = 0;
             const imageData = imgsToLayout.map((img) => {
@@ -2314,12 +2926,14 @@
                     x: currentX,
                     y: startY,
                     width: data.width,
-                    height: data.height
+                    height: data.height,
+                    cropMode: false
                 });
                 
                 currentX += data.width + gap;
             });
             
+            updateLayoutHint();
             redrawCanvas();
         }
 
@@ -2415,7 +3029,7 @@
                 reader.onload = function(event) {
                     const img = new Image();
                     img.onload = function() {
-                        const allImages = [...mainImages.map(m => m.image)];
+                        const allImages = [...rawMainImages];
                         if (allImages.length >= 5) {
                             showToast('เลือกรูปภาพหลักได้สูงสุด 5 รูปเท่านั้น', 'warning');
                             return;
@@ -2548,7 +3162,7 @@
                             reader.onload = function(event) {
                                 const img = new Image();
                                 img.onload = function() {
-                                    const currentImages = mainImages.map(m => m.image);
+                                    const currentImages = [...rawMainImages];
                                     if (currentImages.length >= 5) {
                                         showToast('เลือกรูปภาพหลักได้สูงสุด 5 รูปเท่านั้น', 'warning');
                                         return;
@@ -2602,7 +3216,7 @@
                         reader.onload = function(event) {
                             const img = new Image();
                             img.onload = function() {
-                                const currentImages = mainImages.map(m => m.image);
+                                const currentImages = [...rawMainImages];
                                 if (currentImages.length >= 5) {
                                     showToast('เลือกรูปภาพหลักได้สูงสุด 5 รูปเท่านั้น', 'warning');
                                     return;
@@ -3157,47 +3771,64 @@
 
         // Parse public_id into plant, area, date, time
         function parseCloudinaryResource(resource) {
-            let filename = resource.public_id;
+            let filename = resource.public_id || '';
             if (filename.includes('/')) {
-                filename = filename.substring(filename.indexOf('/') + 1);
+                filename = filename.substring(filename.lastIndexOf('/') + 1);
             }
             
-            const parts = filename.split('_');
             let plant = '';
             let areaText = '';
             let dateStr = '';
             let timeStr = '';
             
-            const possiblePlants = [
-                "GSP1 [Process]", "GSP1 [UT]", "GSP2", "GSP3", "GSP5", "GSP6", "ESP", "TANK FARM", "GPPP"
+            // Match known plants even when Cloudinary sanitizes spaces and brackets [ ] into underscores _
+            const plantMatchers = [
+                { name: "GSP1 [Process]", regex: /^GSP1[\s_\-\[]*Process[\s_\-\]]*(?:_+|$)/i },
+                { name: "GSP1 [UT]",      regex: /^GSP1[\s_\-\[]*UT[\s_\-\]]*(?:_+|$)/i },
+                { name: "TANK FARM",      regex: /^TANK[\s_\-]*FARM(?:_+|$)/i },
+                { name: "GSP2",           regex: /^GSP2(?:_+|$)/i },
+                { name: "GSP3",           regex: /^GSP3(?:_+|$)/i },
+                { name: "GSP5",           regex: /^GSP5(?:_+|$)/i },
+                { name: "GSP6",           regex: /^GSP6(?:_+|$)/i },
+                { name: "ESP",            regex: /^ESP(?:_+|$)/i },
+                { name: "GPPP",           regex: /^GPPP(?:_+|$)/i }
             ];
             
-            for (const p of possiblePlants) {
-                if (filename.startsWith(p + '_')) {
-                    plant = p;
+            let remaining = filename;
+            for (const matcher of plantMatchers) {
+                const match = filename.match(matcher.regex);
+                if (match) {
+                    plant = matcher.name;
+                    remaining = filename.substring(match[0].length);
                     break;
                 }
             }
             
-            if (plant) {
-                const remaining = filename.substring(plant.length + 1);
-                const subParts = remaining.split('_');
-                if (subParts.length >= 2) {
-                    timeStr = subParts.pop().replace(/-/g, ':');
-                    dateStr = subParts.pop();
-                    areaText = subParts.join('_');
-                } else {
-                    areaText = remaining;
-                }
+            // Extract DD-MM-YYYY and optional HH-MM-SS (handles optional Cloudinary random suffixes)
+            const dateTimeRegex = /(?:^|_)(\d{2}-\d{2}-\d{4})(?:_(\d{2}-\d{2}-\d{2}))?(?:_[^_]*)?$/;
+            const dtMatch = remaining.match(dateTimeRegex);
+            if (dtMatch) {
+                dateStr = dtMatch[1];
+                timeStr = dtMatch[2] ? dtMatch[2].replace(/-/g, ':') : '';
+                areaText = remaining.slice(0, dtMatch.index).replace(/_+/g, ' ').trim();
             } else {
-                if (parts.length >= 4) {
-                    plant = parts[0];
-                    areaText = parts[1];
-                    dateStr = parts[2];
-                    timeStr = parts[3].replace(/-/g, ':');
-                } else {
-                    plant = 'Others';
-                    areaText = filename;
+                areaText = remaining.replace(/_+/g, ' ').trim();
+            }
+            
+            // Fallback to created_at date/time if not present in filename
+            if (!dateStr && resource.created_at) {
+                const d = new Date(resource.created_at);
+                if (!isNaN(d.getTime())) {
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    const yyyy = d.getFullYear();
+                    dateStr = `${dd}-${mm}-${yyyy}`;
+                    if (!timeStr) {
+                        const hh = String(d.getHours()).padStart(2, '0');
+                        const mi = String(d.getMinutes()).padStart(2, '0');
+                        const ss = String(d.getSeconds()).padStart(2, '0');
+                        timeStr = `${hh}:${mi}:${ss}`;
+                    }
                 }
             }
             
