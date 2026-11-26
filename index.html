@@ -3270,16 +3270,17 @@
                 return;
             }
             
-            // โหมดอัตโนมัติ (แถวเดียว - พฤติกรรมเดิม)
-            const gap = 60; // 30 * 2
+            // โหมดอัตโนมัติ (แถวเดียว - จัดกึ่งกลาง เว้นช่องไฟระหว่างรูปและขอบซ้าย-ขวาเท่ากัน)
+            const autoGap = 60; // ระยะห่างระหว่างรูปและขอบซ้าย-ขวาขั้นต่ำเท่ากัน
+            const autoMargin = autoGap;
+            const autoMaxWidth = canvas.width - (autoMargin * 2);
+            const totalGaps = autoGap * (imgsToLayout.length - 1);
+            const availableImagesWidth = autoMaxWidth - totalGaps;
             
-            let tallestHeight = 0;
             const imageData = imgsToLayout.map((img) => {
                 const aspectRatio = img.width / img.height;
                 let displayHeight = maxHeight;
                 let displayWidth = displayHeight * aspectRatio;
-                
-                tallestHeight = Math.max(tallestHeight, displayHeight);
                 
                 return {
                     image: img,
@@ -3289,32 +3290,33 @@
                 };
             });
             
-            let totalWidth = imageData.reduce((sum, data) => sum + data.width, 0) + (gap * (imgsToLayout.length - 1));
+            const sumImagesWidth = imageData.reduce((sum, data) => sum + data.width, 0);
             
-            if (totalWidth > maxWidth) {
-                const scaleFactor = maxWidth / totalWidth;
+            if (sumImagesWidth > availableImagesWidth && sumImagesWidth > 0) {
+                const scaleFactor = availableImagesWidth / sumImagesWidth;
                 imageData.forEach(data => {
                     data.width = data.width * scaleFactor;
                     data.height = data.height * scaleFactor;
                 });
-                totalWidth = maxWidth;
             }
             
-            let currentX = (canvas.width - totalWidth) / 2;
+            const finalTotalWidth = imageData.reduce((sum, data) => sum + data.width, 0) + totalGaps;
+            let currentX = (canvas.width - finalTotalWidth) / 2;
             
             mainImages = [];
             imageData.forEach((data, idx) => {
+                const centeredY = startY + (maxHeight - data.height) / 2;
                 mainImages.push({
                     image: data.image,
                     slotIndex: idx,
                     x: currentX,
-                    y: startY,
+                    y: centeredY,
                     width: data.width,
                     height: data.height,
                     cropMode: false
                 });
                 
-                currentX += data.width + gap;
+                currentX += data.width + autoGap;
             });
             
             updateLayoutHint();
