@@ -902,6 +902,109 @@
             background: #fffbeb;
         }
         
+        /* Selected Images Order Strip */
+        .image-order-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+        
+        .image-order-item {
+            position: relative;
+            width: 88px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        
+        .image-order-badge {
+            position: absolute;
+            top: -7px;
+            left: -7px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.35);
+        }
+        
+        .image-order-remove {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+        }
+        
+        .image-order-remove:hover {
+            background: #dc2626;
+        }
+        
+        .image-order-thumb {
+            width: 76px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #f3f4f6;
+        }
+        
+        .image-order-actions {
+            display: flex;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .image-order-move {
+            flex: 1;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            color: #4b5563;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            padding: 2px 0;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        
+        .image-order-move:hover:not(:disabled) {
+            background: #eef2ff;
+            border-color: #818cf8;
+            color: #4f46e5;
+        }
+        
+        .image-order-move:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        
         .btn-save:hover::before {
             width: 400px;
             height: 400px;
@@ -1113,6 +1216,7 @@
                 </button>
                 <input type="file" id="cameraInput" accept="image/*" capture="camera" style="display: none;">
             </div>
+            <div id="selectedImagesOrderBar" class="image-order-strip hidden"></div>
             <p id="statusMessage" class="hidden">โปรดเลือกรูปภาพหลักอย่างน้อย 1 รูป (สูงสุด 5 รูป)</p>
         </div>
 
@@ -2436,7 +2540,8 @@
                     if (currentLayout !== 'auto') {
                         layoutAndSetMainImages(rawMainImages);
                     } else {
-                        mainImages.splice(selectedImageIndex === -1 ? mainImages.indexOf(img) : selectedImageIndex, 1);
+                        mainImages.splice(mainImages.indexOf(img), 1);
+                        renderSelectedImagesOrderBar();
                         redrawCanvas();
                     }
                     return;
@@ -2833,9 +2938,90 @@
             redrawCanvas();
         });
 
+        // แสดงแถบลำดับรูปที่เลือก (1..5) พร้อมปุ่มเลื่อนซ้าย/ขวา และลบ
+        function renderSelectedImagesOrderBar() {
+            const bar = document.getElementById('selectedImagesOrderBar');
+            if (!bar) return;
+
+            if (rawMainImages.length === 0) {
+                bar.classList.add('hidden');
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            bar.innerHTML = '';
+
+            rawMainImages.forEach((imgEl, idx) => {
+                const item = document.createElement('div');
+                item.className = 'image-order-item';
+
+                const badge = document.createElement('span');
+                badge.className = 'image-order-badge';
+                badge.textContent = String(idx + 1);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'image-order-remove';
+                removeBtn.title = 'ลบรูปนี้';
+                removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                removeBtn.addEventListener('click', () => {
+                    const updated = [...rawMainImages];
+                    updated.splice(idx, 1);
+                    selectedImageIndex = -1;
+                    layoutAndSetMainImages(updated);
+                });
+
+                const thumb = document.createElement('img');
+                thumb.className = 'image-order-thumb';
+                thumb.src = imgEl.src;
+                thumb.alt = `รูปที่ ${idx + 1}`;
+
+                const actions = document.createElement('div');
+                actions.className = 'image-order-actions';
+
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'image-order-move';
+                leftBtn.title = 'เลื่อนไปก่อนหน้า';
+                leftBtn.disabled = idx === 0;
+                leftBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                leftBtn.addEventListener('click', () => {
+                    if (idx === 0) return;
+                    const updated = [...rawMainImages];
+                    [updated[idx - 1], updated[idx]] = [updated[idx], updated[idx - 1]];
+                    selectedImageIndex = -1;
+                    layoutAndSetMainImages(updated);
+                });
+
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'image-order-move';
+                rightBtn.title = 'เลื่อนไปถัดไป';
+                rightBtn.disabled = idx === rawMainImages.length - 1;
+                rightBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                rightBtn.addEventListener('click', () => {
+                    if (idx >= rawMainImages.length - 1) return;
+                    const updated = [...rawMainImages];
+                    [updated[idx + 1], updated[idx]] = [updated[idx], updated[idx + 1]];
+                    selectedImageIndex = -1;
+                    layoutAndSetMainImages(updated);
+                });
+
+                actions.appendChild(leftBtn);
+                actions.appendChild(rightBtn);
+                item.appendChild(badge);
+                item.appendChild(removeBtn);
+                item.appendChild(thumb);
+                item.appendChild(actions);
+                bar.appendChild(item);
+            });
+        }
+
         // General helper to layout and set main images
         function layoutAndSetMainImages(imageElements) {
             rawMainImages = imageElements.slice(0, 5);
+            renderSelectedImagesOrderBar();
 
             if (rawMainImages.length === 0) {
                 mainImages = [];
@@ -2956,22 +3142,29 @@
             document.getElementById('statusMessage').classList.add('hidden');
             
             let loadedCount = 0;
-            const tempImages = [];
+            const totalFiles = files.length;
+            const tempImages = new Array(totalFiles);
             
-            for (let i = 0; i < files.length; i++) {
+            const finishOne = () => {
+                loadedCount++;
+                if (loadedCount === totalFiles) {
+                    layoutAndSetMainImages(tempImages.filter(Boolean));
+                }
+            };
+            
+            for (let i = 0; i < totalFiles; i++) {
+                const fileIndex = i;
                 const reader = new FileReader();
                 reader.onload = (event) => {
                     const img = new Image();
                     img.onload = () => {
-                        tempImages.push(img);
-                        loadedCount++;
-                        
-                        if (loadedCount === files.length) {
-                            layoutAndSetMainImages(tempImages);
-                        }
+                        tempImages[fileIndex] = img;
+                        finishOne();
                     };
+                    img.onerror = finishOne;
                     img.src = event.target.result;
                 };
+                reader.onerror = finishOne;
                 reader.readAsDataURL(files[i]);
             }
         });
@@ -2990,28 +3183,35 @@
                 return;
             }
             
-            // ล้างรูป Overlay เดิม
+            // ล้างรูป Overlay เดิม และเรียงตามลำดับที่เลือกจริง
             overlayImages = [];
-            
             let loadedCount = 0;
+            const totalFiles = files.length;
+            const tempOverlays = new Array(totalFiles);
             
-            for (let i = 0; i < files.length; i++) {
+            const finishOneOverlay = () => {
+                loadedCount++;
+                if (loadedCount === totalFiles) {
+                    overlayImages = tempOverlays.filter(Boolean);
+                    redrawCanvas();
+                }
+            };
+            
+            for (let i = 0; i < totalFiles; i++) {
+                const fileIndex = i;
                 const reader = new FileReader();
                 reader.onload = function(event) {
                     const img = new Image();
                     img.onload = function() {
-                        overlayImages.push({
+                        tempOverlays[fileIndex] = {
                             image: img
-                        });
-                        
-                        loadedCount++;
-                        
-                        if (loadedCount === files.length) {
-                            redrawCanvas();
-                        }
+                        };
+                        finishOneOverlay();
                     };
+                    img.onerror = finishOneOverlay;
                     img.src = event.target.result;
                 };
+                reader.onerror = finishOneOverlay;
                 reader.readAsDataURL(files[i]);
             }
         });
