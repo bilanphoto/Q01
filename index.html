@@ -1005,6 +1005,240 @@
             cursor: not-allowed;
         }
         
+        /* 5-Button Editor Launcher Toolbar */
+        .editor-launcher-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        @media (max-width: 900px) {
+            .editor-launcher-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 560px) {
+            .editor-launcher-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+        
+        .editor-launcher-btn {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 14px 10px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            font-family: inherit;
+        }
+        
+        .editor-launcher-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.18);
+        }
+        
+        .editor-launcher-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .editor-launcher-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: #eef2ff;
+            color: #4f46e5;
+            transition: all 0.2s ease;
+        }
+        
+        .editor-launcher-btn:hover .editor-launcher-icon {
+            background: #4f46e5;
+            color: white;
+        }
+        
+        .editor-launcher-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.25;
+        }
+        
+        .editor-launcher-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 9999px;
+            background: #f3f4f6;
+            color: #6b7280;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .editor-launcher-badge.filled {
+            background: #ecfdf5;
+            color: #059669;
+        }
+        
+        .editor-launcher-badge.info {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+        
+        /* Editor Modals */
+        .editor-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        .editor-modal-card {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 740px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
+            animation: editorModalIn 0.18s ease-out;
+        }
+        
+        @keyframes editorModalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .editor-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f8fafc;
+        }
+        
+        .editor-modal-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+        
+        .editor-modal-header h3 i {
+            color: #4f46e5;
+        }
+        
+        .editor-modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+        
+        .editor-modal-close:hover {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        
+        .editor-modal-body {
+            padding: 22px 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .editor-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-top: 1px solid #e5e7eb;
+            background: #f8fafc;
+        }
+        
+        .btn-modal-ok {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 32px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.32);
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .btn-modal-ok:hover {
+            background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.42);
+        }
+        
+        .btn-modal-ok:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 560px) {
+            .editor-modal-header,
+            .editor-modal-body,
+            .editor-modal-footer {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            
+            .btn-modal-ok {
+                width: 100%;
+            }
+        }
+        
         .btn-save:hover::before {
             width: 400px;
             height: 400px;
@@ -1119,144 +1353,35 @@
 
         <!-- Tab Content 1: Report Creator -->
         <div id="reportPage" class="tab-content">
-            <div class="section">
-            <h2 class="section-title">
-                <i class="fas fa-edit"></i>
-                กรอกข้อมูล
-            </h2>
-            <div class="input-grid">
-                <div class="input-group">
-                    <label for="areaInput">Plant</label>
-                    <select id="areaInput">
-                        <option value="">-- เลือก Plant --</option>
-                        <option value="GSP1 [Process]">GSP1 [Process]</option>
-                        <option value="GSP1 [UT]">GSP1 [UT]</option>
-                        <option value="GSP2">GSP2</option>
-                        <option value="GSP3">GSP3</option>
-                        <option value="GSP5">GSP5</option>
-                        <option value="GSP6">GSP6</option>
-                        <option value="ESP">ESP</option>
-                        <option value="TANK FARM">TANK FARM</option>
-                        <option value="GPPP">GPPP</option>
-                    </select>
-                    <span id="plantError" class="text-xs text-red-500 font-semibold mt-1 hidden">* กรุณาเลือก Plant</span>
-                </div>
-                <div class="input-group">
-                    <label for="areaTextInput">Area</label>
-                    <input type="text" id="areaTextInput" placeholder="กรอก Area">
-                    <span id="areaError" class="text-xs text-red-500 font-semibold mt-1 hidden">* กรุณากรอก Area</span>
-                </div>
-                <div class="input-group">
-                    <label for="titleJobInput">Title job</label>
-                    <input type="text" id="titleJobInput" placeholder="กรอก Title job">
-                </div>
-                <div class="input-group">
-                    <label for="titleJopInput">Job Description</label>
-                    <textarea id="titleJopInput" placeholder="กรอก Job description" rows="1" style="resize: vertical; overflow: hidden; min-height: 42px;"></textarea>
-                </div>
-                <div class="input-group">
-                    <label for="sapNoInput">SAP No.</label>
-                    <input type="text" id="sapNoInput" inputmode="numeric" pattern="[0-9]*" placeholder="กรอกเฉพาะตัวเลข">
-                </div>
-                <div class="input-group">
-                    <label for="dateInput">Date</label>
-                    <input type="date" id="dateInput">
-                </div>
-                <div class="input-group">
-                    <label for="reportByInput">Report by</label>
-                    <input type="text" id="reportByInput" placeholder="กรอกชื่อผู้รายงาน">
-                </div>
-                <div class="input-group">
-                    <label for="shiftInput">Shift</label>
-                    <select id="shiftInput">
-                        <option value="">-- เลือก Shift --</option>
-                        <option value="Shift A">Shift A</option>
-                        <option value="Shift B">Shift B</option>
-                        <option value="Shift C">Shift C</option>
-                        <option value="Shift D">Shift D</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">
-                <i class="fas fa-image"></i>
-                เลือกภาพพื้นหลัง
-            </h2>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 12px;">
-                <div class="bg-option active" data-bg="pttp.png" onclick="changeBackground('pttp.png', this)">
-                    <img src="pttp.png" alt="พื้นหลัง 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                    <div class="bg-label">พื้นหลัง 1</div>
-                </div>
-                <div class="bg-option" data-bg="data:image/webp;base64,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" onclick="changeBackground('data:image/webp;base64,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', this)">
-                    <img src="data:image/webp;base64,UklGRt4GAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg8AQAALBOAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuFsv4IqiVSKlhxufbBP/+fO/9oHv+fs/+axkf8X0AVm7Xi5OQ99snIe+2UUTkPfbJyHvtk5D32ych77ZOQ99vZEyGVILs0R76Xa8XJyHvtk5D35GAy7Dych79iwthJPbJyHvtk5D32zdzfsILtLBOGrtKgWS7Xi5OQ99udTiohJuQ9+AKjS0qBZalECyXa8XN3JyH7N+nSicgxcnIe+2TkPfbJjthvOrJSpfS7XUAhgBAPfbJyHvtk5DeifNHHRxyHvtkxlLteLk5D32ycfyIoMpsPOEF0pDZJS0qBZLteLkxi0DDJDN2lQLJaZg7d9LSoFku14uTGKSwWoS0YiIiJUUW6FQe+2TkPfbJjK8c645OF8h72rMMkRREF2lQLJdrOwo5RooKESbBdKQ2ERO/6e2TkPfbJ74tTk8ogPisfs1OlEQ6iLk5D32yYkRF7AYnIiIiGRE6mEdSIiJwYB77ZOQ4A9FvEUUhEREREOc6kRmpoac5teLk5D1qdm6In8iIiIhkS7bH6RFDYNijSwD32yYyeKBKZRD+xDIiKCZPLNKSSwWS7Xi1kROMKLZEQyIiIjnRy0rxMtsOgbCiILtKgVvmhWEb8iIiIhkREUOL1r/IiInBgHvtXCK/2pXyIiIiGREhOT/KTxEREOoi5OP5EWBQIqJiIiJwYCavmZSaIZEUVku13Ik6saJ5MkRET/uHBulZyIiIiYeTkOAQXXap2IiIiGREROJbEV9t7iIZEUVkuzAUiGRRSEREREUdETlZXiEQyIiJxIisH6Kyba8D6bbKMUI8xvPUPf3isdYFWTbWYAAP7+yh+7sdDkDHMATg2mr5OAJ2V0XxDg52hcM9FmLEDeYcj+u3ytig0LBxykCG02/vYMOtbFYhQp5YYhRs96xYVOEILZrYeQwJ9u2V3cKMyyp7s4wxZEajcUtaEeBEe0IFGIWXfcMyxsgKGVRlRt3EB7CC/WaUuFx24gBfWHGmz6h01QgeXaVoDNtnAP5902LomUC3B0zKZdy0i4Y31yBZDpH0/Vi/Jej6yIPqqXMrTDAaw9eoZG8whtNnus9XsTKEl5AKCPRR1pGjU8SOEG3yztyY2rt66236gmg3QCXbnAoi8ODSOIRPSb3QX3mkZOUfUvocqqwIOffG4bVB5uAsBFLRADQ5OclF6BKc8n1CNCu4JpWcS018b98mBYa2Hty3hPwnSI1GYXxSs7t8WLk48JfNYgZTUEtG3cQHsLc5Zf7Z7ar+TCCHH3qm2faADoHoz3jYUrANe3CWi627af80CJEMIA5ds2ZMPVvjZe7pHzbjxxCnNUxhA6B3GkO0yX/deQEMZZoyNGTWsXYOndZ/ZtDi9h3F6KXL2DC8vIatZWtsEL5KXNQIp1XK5RBuPEEy4g4yvHdNJHg1eIbg/vLx+9WGwOJkLPrGDjoJCuy4+SDhmI523VgB2zu7gJXtRpZqfNz/Ns43Obm5NsOUFVXaDzk3EfRD4GGg4LnV2SrvaivmXt08M83tfhoEb0hk8GGSHHqmueGJVcAacfcxeAVLfsC/0ZKzVsGrar7mboIxxSbSfQBj00nHZi2KhuEEhC8BxMwODaAfmtGmuFxqufTaDH+H1vChH4I/gr5CH9pUo1jcAHLO33u5vA5Ip4ksnAAAA" alt="พื้นหลัง 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                    <div class="bg-label">พื้นหลัง 2</div>
-                </div>
-                <div class="bg-option" data-bg="data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" onclick="changeBackground('data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', this)">
-                    <img src="data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="พื้นหลัง 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                    <div class="bg-label">พื้นหลัง 3</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <!-- Photo Layout Selector -->
-            <div class="layout-picker-container" id="layoutPickerContainer" style="margin-bottom: 20px;">
-                <div class="layout-picker-header">
-                    <div class="layout-picker-title">
-                        <i class="fas fa-th-large"></i>
-                        <span>รูปแบบการจัดวางรูป (Layout)</span>
-                    </div>
-                    <div class="layout-fit-toggle hidden" id="layoutFitToggle" title="รูปแบบการแสดงภาพในช่อง">
-                        <button type="button" class="layout-fit-btn active" data-fit="cover">
-                            <i class="fas fa-expand"></i> เต็มกรอบ
-                        </button>
-                        <button type="button" class="layout-fit-btn" data-fit="contain">
-                            <i class="fas fa-compress"></i> เห็นครบทั้งรูป
-                        </button>
-                    </div>
-                </div>
-                <div class="layout-grid" id="layoutGrid" role="radiogroup" aria-label="รูปแบบการจัดวางรูป">
-                    <!-- Layout options populated dynamically -->
-                </div>
-                <p id="layoutHint" class="layout-hint hidden"></p>
-            </div>
-
-            <h2 class="section-title" style="margin-top: 4px;">
-                <i class="fas fa-images"></i>
-                เลือกรูปภาพ
-                <span style="font-size: 0.85rem; font-weight: 500; color: #6b7280;">(เลือกได้สูงสุด 5 รูป)</span>
-            </h2>
-            <div class="input-group">
-                <input type="file" id="fileInput" multiple accept="image/*">
-            </div>
-            <div class="input-group" style="margin-top: 12px;">
-                <button id="btnOpenCamera" class="btn-camera">
-                    <i class="fas fa-camera"></i>
-                    ถ่ายรูปด้วยกล้อง
+            <!-- 5-Button Modal Launcher Bar -->
+            <div class="editor-launcher-grid">
+                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalInfo')">
+                    <span class="editor-launcher-icon"><i class="fas fa-edit"></i></span>
+                    <span class="editor-launcher-title">กรอกข้อมูล</span>
+                    <span id="badgeInfo" class="editor-launcher-badge">ยังไม่กรอก</span>
                 </button>
-                <input type="file" id="cameraInput" accept="image/*" capture="camera" style="display: none;">
-                <input type="file" id="slotFileInput" accept="image/*" style="display: none;">
+                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalBg')">
+                    <span class="editor-launcher-icon"><i class="fas fa-image"></i></span>
+                    <span class="editor-launcher-title">ภาพพื้นหลัง</span>
+                    <span id="badgeBg" class="editor-launcher-badge info">พื้นหลัง 1</span>
+                </button>
+                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalLayout')">
+                    <span class="editor-launcher-icon"><i class="fas fa-th-large"></i></span>
+                    <span class="editor-launcher-title">จัดวางรูป (Layout)</span>
+                    <span id="badgeLayout" class="editor-launcher-badge info">อัตโนมัติ</span>
+                </button>
+                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalImages')">
+                    <span class="editor-launcher-icon"><i class="fas fa-images"></i></span>
+                    <span class="editor-launcher-title">เลือกรูปภาพ</span>
+                    <span id="badgeImages" class="editor-launcher-badge">0 / 5 รูป</span>
+                </button>
+                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalTeam')">
+                    <span class="editor-launcher-icon"><i class="fas fa-users"></i></span>
+                    <span class="editor-launcher-title">รูปทีมงาน</span>
+                    <span id="badgeTeam" class="editor-launcher-badge">ไม่บังคับ</span>
+                </button>
             </div>
-            <div id="selectedImagesOrderBar" class="image-order-strip hidden"></div>
-            <p id="statusMessage" class="hidden">โปรดเลือกรูปภาพหลักอย่างน้อย 1 รูป (สูงสุด 5 รูป)</p>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">
-                <i class="fas fa-users"></i>
-                รูปทีมงาน
-                <span style="font-size: 0.85rem; font-weight: 500; color: #6b7280;">(รูปเล็กล่างซ้าย สูงสุด 5 รูป - ไม่บังคับ)</span>
-            </h2>
-            <div class="input-group">
-                <input type="file" id="overlayInput" multiple accept="image/*">
-            </div>
-            <p style="font-size: 0.85rem; color: #6b7280; margin-top: 8px;">
-                * ถ้าไม่ใส่รูปทีมงาน จะไม่แสดงอะไรบน canvas
-            </p>
-        </div>
-
+            <input type="file" id="slotFileInput" accept="image/*" style="display: none;">
         <div class="canvas-section">
             <h2 class="canvas-title">
                 <i class="fas fa-eye"></i>
@@ -1475,6 +1600,207 @@
         
         <div style="text-align: right; margin-top: 16px; padding: 8px; color: #9ca3af; font-size: 0.75rem; font-style: italic;">
             by490047
+        </div>
+    </div>
+
+    <!-- Editor Modals (placed outside .container so position:fixed covers full viewport) -->
+    <!-- Modal 1: กรอกข้อมูล -->
+    <div id="modalInfo" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalInfo')">
+        <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalInfoTitle">
+            <div class="editor-modal-header">
+                <h3 id="modalInfoTitle"><i class="fas fa-edit"></i> กรอกข้อมูล</h3>
+                <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalInfo')" aria-label="ปิด">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="editor-modal-body">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="areaInput">Plant</label>
+                        <select id="areaInput">
+                            <option value="">-- เลือก Plant --</option>
+                            <option value="GSP1 [Process]">GSP1 [Process]</option>
+                            <option value="GSP1 [UT]">GSP1 [UT]</option>
+                            <option value="GSP2">GSP2</option>
+                            <option value="GSP3">GSP3</option>
+                            <option value="GSP5">GSP5</option>
+                            <option value="GSP6">GSP6</option>
+                            <option value="ESP">ESP</option>
+                            <option value="TANK FARM">TANK FARM</option>
+                            <option value="GPPP">GPPP</option>
+                        </select>
+                        <span id="plantError" class="text-xs text-red-500 font-semibold mt-1 hidden">* กรุณาเลือก Plant</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="areaTextInput">Area</label>
+                        <input type="text" id="areaTextInput" placeholder="กรอก Area">
+                        <span id="areaError" class="text-xs text-red-500 font-semibold mt-1 hidden">* กรุณากรอก Area</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="titleJobInput">Title job</label>
+                        <input type="text" id="titleJobInput" placeholder="กรอก Title job">
+                    </div>
+                    <div class="input-group">
+                        <label for="titleJopInput">Job Description</label>
+                        <textarea id="titleJopInput" placeholder="กรอก Job description" rows="1" style="resize: vertical; overflow: hidden; min-height: 42px;"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="sapNoInput">SAP No.</label>
+                        <input type="text" id="sapNoInput" inputmode="numeric" pattern="[0-9]*" placeholder="กรอกเฉพาะตัวเลข">
+                    </div>
+                    <div class="input-group">
+                        <label for="dateInput">Date</label>
+                        <input type="date" id="dateInput">
+                    </div>
+                    <div class="input-group">
+                        <label for="reportByInput">Report by</label>
+                        <input type="text" id="reportByInput" placeholder="กรอกชื่อผู้รายงาน">
+                    </div>
+                    <div class="input-group">
+                        <label for="shiftInput">Shift</label>
+                        <select id="shiftInput">
+                            <option value="">-- เลือก Shift --</option>
+                            <option value="Shift A">Shift A</option>
+                            <option value="Shift B">Shift B</option>
+                            <option value="Shift C">Shift C</option>
+                            <option value="Shift D">Shift D</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="editor-modal-footer">
+                <button type="button" class="btn-modal-ok" onclick="closeEditorModal('modalInfo')">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: เลือกภาพพื้นหลัง -->
+    <div id="modalBg" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalBg')">
+        <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalBgTitle">
+            <div class="editor-modal-header">
+                <h3 id="modalBgTitle"><i class="fas fa-image"></i> เลือกภาพพื้นหลัง</h3>
+                <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalBg')" aria-label="ปิด">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="editor-modal-body">
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+                    <div class="bg-option active" data-bg="pttp.png" onclick="changeBackground('pttp.png', this)">
+                        <img src="pttp.png" alt="พื้นหลัง 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                        <div class="bg-label">พื้นหลัง 1</div>
+                    </div>
+                    <div class="bg-option" data-bg="data:image/webp;base64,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" onclick="changeBackground('data:image/webp;base64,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', this)">
+                        <img src="data:image/webp;base64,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" alt="พื้นหลัง 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                        <div class="bg-label">พื้นหลัง 2</div>
+                    </div>
+                    <div class="bg-option" data-bg="data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" onclick="changeBackground('data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', this)">
+                        <img src="data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="พื้นหลัง 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                        <div class="bg-label">พื้นหลัง 3</div>
+                    </div>
+                </div>
+            </div>
+            <div class="editor-modal-footer">
+                <button type="button" class="btn-modal-ok" onclick="closeEditorModal('modalBg')">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: รูปแบบการจัดวางรูป (Layout) -->
+    <div id="modalLayout" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalLayout')">
+        <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalLayoutTitle">
+            <div class="editor-modal-header">
+                <h3 id="modalLayoutTitle"><i class="fas fa-th-large"></i> รูปแบบการจัดวางรูป (Layout)</h3>
+                <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalLayout')" aria-label="ปิด">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="editor-modal-body">
+                <div class="layout-picker-container" id="layoutPickerContainer" style="margin-bottom: 0;">
+                    <div class="layout-picker-header">
+                        <div class="layout-picker-title">
+                            <i class="fas fa-th-large"></i>
+                            <span>เลือกรูปแบบที่ต้องการ</span>
+                        </div>
+                        <div class="layout-fit-toggle hidden" id="layoutFitToggle" title="รูปแบบการแสดงภาพในช่อง">
+                            <button type="button" class="layout-fit-btn active" data-fit="cover">
+                                <i class="fas fa-expand"></i> เต็มกรอบ
+                            </button>
+                            <button type="button" class="layout-fit-btn" data-fit="contain">
+                                <i class="fas fa-compress"></i> เห็นครบทั้งรูป
+                            </button>
+                        </div>
+                    </div>
+                    <div class="layout-grid" id="layoutGrid" role="radiogroup" aria-label="รูปแบบการจัดวางรูป">
+                        <!-- Layout options populated dynamically -->
+                    </div>
+                    <p id="layoutHint" class="layout-hint hidden"></p>
+                </div>
+            </div>
+            <div class="editor-modal-footer">
+                <button type="button" class="btn-modal-ok" onclick="closeEditorModal('modalLayout')">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: เลือกรูปภาพ -->
+    <div id="modalImages" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalImages')">
+        <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalImagesTitle">
+            <div class="editor-modal-header">
+                <h3 id="modalImagesTitle"><i class="fas fa-images"></i> เลือกรูปภาพ <span style="font-size: 0.85rem; font-weight: 500; color: #6b7280;">(สูงสุด 5 รูป)</span></h3>
+                <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalImages')" aria-label="ปิด">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="editor-modal-body">
+                <div class="input-group">
+                    <input type="file" id="fileInput" multiple accept="image/*">
+                </div>
+                <div class="input-group" style="margin-top: 12px;">
+                    <button id="btnOpenCamera" class="btn-camera">
+                        <i class="fas fa-camera"></i>
+                        ถ่ายรูปด้วยกล้อง
+                    </button>
+                    <input type="file" id="cameraInput" accept="image/*" capture="camera" style="display: none;">
+                </div>
+                <div id="selectedImagesOrderBar" class="image-order-strip hidden"></div>
+                <p id="statusMessage" class="hidden">โปรดเลือกรูปภาพหลักอย่างน้อย 1 รูป (สูงสุด 5 รูป)</p>
+            </div>
+            <div class="editor-modal-footer">
+                <button type="button" class="btn-modal-ok" onclick="closeEditorModal('modalImages')">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: รูปทีมงาน -->
+    <div id="modalTeam" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalTeam')">
+        <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTeamTitle">
+            <div class="editor-modal-header">
+                <h3 id="modalTeamTitle"><i class="fas fa-users"></i> รูปทีมงาน <span style="font-size: 0.85rem; font-weight: 500; color: #6b7280;">(รูปเล็กล่างซ้าย สูงสุด 5 รูป - ไม่บังคับ)</span></h3>
+                <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalTeam')" aria-label="ปิด">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="editor-modal-body">
+                <div class="input-group">
+                    <input type="file" id="overlayInput" multiple accept="image/*">
+                </div>
+                <p style="font-size: 0.85rem; color: #6b7280; margin-top: 8px;">
+                    * ถ้าไม่ใส่รูปทีมงาน จะไม่แสดงอะไรบน canvas
+                </p>
+            </div>
+            <div class="editor-modal-footer">
+                <button type="button" class="btn-modal-ok" onclick="closeEditorModal('modalTeam')">
+                    <i class="fas fa-check"></i> OK
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1722,6 +2048,7 @@
             } else {
                 layoutAndSetMainImages(rawMainImages);
             }
+            updateLauncherBadges();
         }
 
         function openSlotFilePicker(slotIndex) {
@@ -1781,7 +2108,86 @@
             return { rot, drawW, drawH, maxPanX, maxPanY };
         }
 
+        // ควบคุม Modal สำหรับกรอกข้อมูล/เลือกพื้นหลัง/Layout/รูปภาพ/รูปทีมงาน
+        function openEditorModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        window.openEditorModal = openEditorModal;
+
+        function closeEditorModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('hidden');
+            const anyOpen = document.querySelector('.editor-modal-backdrop:not(.hidden)');
+            if (!anyOpen) {
+                document.body.style.overflow = '';
+            }
+            updateLauncherBadges();
+            redrawCanvas();
+        }
+        window.closeEditorModal = closeEditorModal;
+
+        function updateLauncherBadges() {
+            const badgeInfo = document.getElementById('badgeInfo');
+            if (badgeInfo) {
+                const plant = (document.getElementById('areaInput')?.value || '').trim();
+                const area = (document.getElementById('areaTextInput')?.value || '').trim();
+                if (plant && area) {
+                    badgeInfo.textContent = `${plant} / ${area}`;
+                    badgeInfo.className = 'editor-launcher-badge filled';
+                } else if (plant || area) {
+                    badgeInfo.textContent = plant || area;
+                    badgeInfo.className = 'editor-launcher-badge info';
+                } else {
+                    badgeInfo.textContent = 'ยังไม่กรอก';
+                    badgeInfo.className = 'editor-launcher-badge';
+                }
+            }
+
+            const badgeBg = document.getElementById('badgeBg');
+            if (badgeBg) {
+                const activeBg = document.querySelector('#modalBg .bg-option.active .bg-label');
+                badgeBg.textContent = activeBg ? activeBg.textContent.trim() : 'พื้นหลัง 1';
+                badgeBg.className = 'editor-launcher-badge info';
+            }
+
+            const badgeLayout = document.getElementById('badgeLayout');
+            if (badgeLayout) {
+                const layout = PHOTO_LAYOUTS.find(l => l.id === currentLayout);
+                badgeLayout.textContent = layout ? layout.label : 'อัตโนมัติ';
+                badgeLayout.className = 'editor-launcher-badge info';
+            }
+
+            const badgeImages = document.getElementById('badgeImages');
+            if (badgeImages) {
+                const count = rawMainImages.filter(Boolean).length;
+                badgeImages.textContent = `${count} / 5 รูป`;
+                badgeImages.className = count > 0 ? 'editor-launcher-badge filled' : 'editor-launcher-badge';
+            }
+
+            const badgeTeam = document.getElementById('badgeTeam');
+            if (badgeTeam) {
+                const teamCount = overlayImages.length;
+                badgeTeam.textContent = teamCount > 0 ? `${teamCount} / 5 รูป` : 'ไม่บังคับ';
+                badgeTeam.className = teamCount > 0 ? 'editor-launcher-badge filled' : 'editor-launcher-badge';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModals = document.querySelectorAll('.editor-modal-backdrop:not(.hidden)');
+                if (openModals.length > 0) {
+                    openModals.forEach(m => m.classList.add('hidden'));
+                    document.body.style.overflow = '';
+                    updateLauncherBadges();
+                }
+            }
+        });
+
         renderLayoutPicker();
+        updateLauncherBadges();
         
         // ตัวแปรสำหรับ drag & drop รูปภาพ
         let isDraggingImage = false;
@@ -1870,6 +2276,7 @@
             
             // โหลดภาพพื้นหลังใหม่
             loadBackgroundImage(imageSrc);
+            updateLauncherBadges();
         }
         
         // โหลดรูปโลโก้
@@ -3254,6 +3661,7 @@
 
                 renderSelectedImagesOrderBar();
                 updateLayoutHint();
+                updateLauncherBadges();
                 redrawCanvas();
                 return;
             }
@@ -3266,6 +3674,7 @@
             if (imgsToLayout.length === 0) {
                 mainImages = [];
                 updateLayoutHint();
+                updateLauncherBadges();
                 redrawCanvas();
                 return;
             }
@@ -3320,6 +3729,7 @@
             });
             
             updateLayoutHint();
+            updateLauncherBadges();
             redrawCanvas();
         }
 
@@ -3436,6 +3846,7 @@
                 loadedCount++;
                 if (loadedCount === totalFiles) {
                     overlayImages = tempOverlays.filter(Boolean);
+                    updateLauncherBadges();
                     redrawCanvas();
                 }
             };
@@ -3686,11 +4097,20 @@
             if (!plantEl.value) {
                 plantError.classList.remove('hidden');
                 plantEl.classList.add('is-invalid');
-                plantEl.focus();
                 isValid = false;
             } else {
                 plantError.classList.add('hidden');
                 plantEl.classList.remove('is-invalid');
+            }
+            
+            // หากกรอกไม่ครบ ให้เปิด Modal กรอกข้อมูลขึ้นมาอัตโนมัติพร้อม focus ช่องที่ขาด
+            if (!isValid) {
+                openEditorModal('modalInfo');
+                if (!plantEl.value) {
+                    plantEl.focus();
+                } else {
+                    areaEl.focus();
+                }
             }
             
             return isValid;
