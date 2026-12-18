@@ -254,126 +254,137 @@
         }
         
         .drawing-controls {
-            margin-top: 24px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            margin-top: 22px;
+            padding: 16px 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             border-radius: 20px;
-            border: 1px solid rgba(229, 231, 235, 0.8);
+            border: 1.5px solid #e2e8f0;
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+            gap: 14px;
+            box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
         }
         
-        .drawing-toolbar {
+        .drawing-toolbar-row {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
             width: 100%;
         }
         
-        .drawing-controls-left {
+        .drawing-toolbar-row.secondary {
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+            justify-content: flex-start;
+        }
+        
+        .drawing-toolbar-group {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
-            width: 100%;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .toolbar-group-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #64748b;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
         
         .drawing-controls-right {
             display: flex;
-            gap: 10px;
-            width: 100%;
-            justify-content: flex-start;
+            gap: 8px;
+            align-items: center;
+            margin-left: auto;
         }
         
-        @media (min-width: 1024px) {
-            .drawing-toolbar {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-            
-            .drawing-controls-left {
-                flex-direction: row;
-                align-items: center;
-                width: auto;
-            }
-            
-            .drawing-controls-right {
-                width: auto;
-                justify-content: flex-end;
-            }
-        }
-        
-        .mode-controls {
+        .mode-controls,
+        .line-style-controls {
             display: inline-flex;
-            background: #f3f4f6;
+            background: #f1f5f9;
             padding: 4px;
-            border-radius: 14px;
-            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
             gap: 4px;
         }
         
-        .mode-btn {
-            padding: 10px 18px;
+        .mode-btn,
+        .line-style-btn {
+            padding: 8px 14px;
             border: none;
-            border-radius: 10px;
+            border-radius: 9px;
             background: transparent;
-            color: #4b5563;
+            color: #475569;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 7px;
             font-weight: 600;
-            font-size: 0.9rem;
-            box-shadow: none;
-            position: relative;
+            font-size: 0.86rem;
+            white-space: nowrap;
+            font-family: inherit;
         }
         
-        .mode-btn:hover {
-            color: #1f2937;
-            background: rgba(0, 0, 0, 0.03);
+        .mode-btn:hover,
+        .line-style-btn:hover {
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.65);
         }
         
-        .mode-btn.active {
-            background: white;
+        .mode-btn.active,
+        .line-style-btn.active {
+            background: #ffffff;
             color: #4f46e5;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.12), 0 1px 2px rgba(79, 70, 229, 0.04);
+            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.16), 0 1px 2px rgba(15, 23, 42, 0.06);
         }
         
         .mode-btn i {
-            font-size: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .line-style-preview {
+            width: 24px;
+            height: 10px;
+            display: block;
+            flex-shrink: 0;
         }
         
         .color-picker-section {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
+            width: 100%;
         }
         
         .color-picker-label {
-            font-weight: 600;
-            color: #4b5563;
-            font-size: 0.9rem;
-            display: flex;
+            font-weight: 700;
+            color: #475569;
+            font-size: 0.84rem;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
+            white-space: nowrap;
         }
         
         /* Color Palette Styles */
         .color-palette {
             display: flex;
-            gap: 8px;
+            gap: 9px;
             flex-wrap: wrap;
             align-items: center;
-            background: #f9fafb;
-            padding: 6px 12px;
+            background: #f8fafc;
+            padding: 7px 14px;
             border-radius: 9999px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #e2e8f0;
         }
         
         .color-swatch {
@@ -483,18 +494,20 @@
         /* Action buttons: Undo / Clear */
         .btn-undo {
             background: #fffbeb;
-            border: 1px solid #fde68a;
+            border: 1.5px solid #fde68a;
             color: #d97706;
-            padding: 10px 20px;
-            border-radius: 12px;
+            padding: 8px 15px;
+            border-radius: 11px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 2px 4px rgba(217, 119, 6, 0.05);
-            display: flex;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(217, 119, 6, 0.06);
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
+            white-space: nowrap;
+            font-family: inherit;
         }
         
         .btn-undo:hover {
@@ -516,18 +529,20 @@
         
         .btn-clear {
             background: #fef2f2;
-            border: 1px solid #fecaca;
+            border: 1.5px solid #fecaca;
             color: #dc2626;
-            padding: 10px 20px;
-            border-radius: 12px;
+            padding: 8px 15px;
+            border-radius: 11px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.05);
-            display: flex;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.06);
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
+            white-space: nowrap;
+            font-family: inherit;
         }
         
         .btn-clear:hover {
@@ -1579,60 +1594,85 @@
             <canvas id="imageCanvas"></canvas>
 
             <div class="drawing-controls">
-                <div class="drawing-toolbar">
-                    <div class="drawing-controls-left">
+                <!-- Row 1: เครื่องมือวาด + รูปแบบเส้น + Undo/Clear -->
+                <div class="drawing-toolbar-row">
+                    <div class="drawing-toolbar-group">
                         <div class="mode-controls">
-                            <button id="modeRect" class="mode-btn">
+                            <button type="button" id="modeRect" class="mode-btn">
                                 <i class="fas fa-vector-square"></i>
                                 <span>สี่เหลี่ยม</span>
                             </button>
-                            <button id="modeCircle" class="mode-btn">
+                            <button type="button" id="modeCircle" class="mode-btn">
                                 <i class="far fa-circle"></i>
                                 <span>วงกลม</span>
                             </button>
-                            <button id="modeArrow" class="mode-btn">
+                            <button type="button" id="modeArrow" class="mode-btn">
                                 <i class="fas fa-long-arrow-alt-right"></i>
                                 <span>ลูกศร</span>
                             </button>
-                            <button id="modeText" class="mode-btn">
+                            <button type="button" id="modeText" class="mode-btn">
                                 <i class="fas fa-font"></i>
                                 <span>ข้อความ</span>
                             </button>
                         </div>
-                        
-                        <div class="color-picker-section">
-                            <label class="color-picker-label">
-                                <i class="fas fa-palette"></i> เลือกสี:
-                            </label>
-                            <div class="color-palette">
-                                <button class="color-swatch active" data-color="#ff0000" style="background: #ff0000;" title="แดง"></button>
-                                <button class="color-swatch" data-color="#006400" style="background: #006400;" title="เขียวเข้ม"></button>
-                                <button class="color-swatch" data-color="#0000ff" style="background: #0000ff;" title="น้ำเงิน"></button>
-                                <button class="color-swatch" data-color="#ffa500" style="background: #ffa500;" title="ส้ม"></button>
-                                <button class="color-swatch" data-color="#800080" style="background: #800080;" title="ม่วง"></button>
-                                <button class="color-swatch" data-color="#ff1493" style="background: #ff1493;" title="ชมพู"></button>
-                                <button class="color-swatch" data-color="#000000" style="background: #000000;" title="ดำ"></button>
-                                <button class="color-swatch" data-color="#ffff00" style="background: #ffff00;" title="เหลือง"></button>
-                                <button class="color-swatch" data-color="#00ffff" style="background: #00ffff;" title="ฟ้า"></button>
-                                <button class="color-swatch" data-color="#8b4513" style="background: #8b4513;" title="น้ำตาล"></button>
-                                
-                                <div class="custom-color-picker-container" title="เลือกสีเอง">
-                                    <input type="color" id="customColorPicker" value="#ff0000">
-                                    <i class="fas fa-eye-dropper"></i>
-                                </div>
-                            </div>
+
+                        <div class="line-style-controls" title="รูปแบบเส้นสำหรับสี่เหลี่ยม วงกลม และลูกศร">
+                            <button type="button" class="line-style-btn active" data-line-style="solid">
+                                <svg class="line-style-preview" viewBox="0 0 28 10" aria-hidden="true">
+                                    <line x1="1" y1="5" x2="27" y2="5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                                <span>เส้นทึบ</span>
+                            </button>
+                            <button type="button" class="line-style-btn" data-line-style="dashed">
+                                <svg class="line-style-preview" viewBox="0 0 28 10" aria-hidden="true">
+                                    <line x1="1" y1="5" x2="27" y2="5" stroke="currentColor" stroke-width="2.6" stroke-dasharray="6,4"/>
+                                </svg>
+                                <span>เส้นประ</span>
+                            </button>
+                            <button type="button" class="line-style-btn" data-line-style="dotted">
+                                <svg class="line-style-preview" viewBox="0 0 28 10" aria-hidden="true">
+                                    <line x1="2" y1="5" x2="26" y2="5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1,6"/>
+                                </svg>
+                                <span>เส้นจุด</span>
+                            </button>
                         </div>
                     </div>
-                    
+
                     <div class="drawing-controls-right">
-                        <button id="btnUndo" class="btn-undo">
+                        <button type="button" id="btnUndo" class="btn-undo">
                             <i class="fas fa-undo"></i>
                             <span>Undo</span>
                         </button>
-                        <button id="btnClear" class="btn-clear">
+                        <button type="button" id="btnClear" class="btn-clear">
                             <i class="fas fa-trash-alt"></i>
                             <span>ล้างรูปวาด</span>
                         </button>
+                    </div>
+                </div>
+
+                <!-- Row 2: เลือกสี -->
+                <div class="drawing-toolbar-row secondary">
+                    <div class="color-picker-section">
+                        <label class="color-picker-label">
+                            <i class="fas fa-palette text-indigo-500"></i> เลือกสี:
+                        </label>
+                        <div class="color-palette">
+                            <button type="button" class="color-swatch active" data-color="#ff0000" style="background: #ff0000;" title="แดง"></button>
+                            <button type="button" class="color-swatch" data-color="#006400" style="background: #006400;" title="เขียวเข้ม"></button>
+                            <button type="button" class="color-swatch" data-color="#0000ff" style="background: #0000ff;" title="น้ำเงิน"></button>
+                            <button type="button" class="color-swatch" data-color="#ffa500" style="background: #ffa500;" title="ส้ม"></button>
+                            <button type="button" class="color-swatch" data-color="#800080" style="background: #800080;" title="ม่วง"></button>
+                            <button type="button" class="color-swatch" data-color="#ff1493" style="background: #ff1493;" title="ชมพู"></button>
+                            <button type="button" class="color-swatch" data-color="#000000" style="background: #000000;" title="ดำ"></button>
+                            <button type="button" class="color-swatch" data-color="#ffff00" style="background: #ffff00;" title="เหลือง"></button>
+                            <button type="button" class="color-swatch" data-color="#00ffff" style="background: #00ffff;" title="ฟ้า"></button>
+                            <button type="button" class="color-swatch" data-color="#8b4513" style="background: #8b4513;" title="น้ำตาล"></button>
+                            
+                            <div class="custom-color-picker-container" title="เลือกสีเอง">
+                                <input type="color" id="customColorPicker" value="#ff0000">
+                                <i class="fas fa-eye-dropper"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
@@ -2063,6 +2103,7 @@
         let startX, startY;
         let currentMode = null;
         let currentColor = '#ff0000'; // สีเริ่มต้น = แดง
+        let currentLineStyle = 'solid'; // รูปแบบเส้น: 'solid' | 'dashed' | 'dotted'
         let shapes = [];
         let mainImages = [];
         let rawMainImages = []; // เก็บรูปต้นฉบับทั้งหมด (สูงสุด 5 รูป, รองรับช่องว่าง null ในโหมด Layout)
@@ -3669,11 +3710,27 @@
             }
         }
 
+        function applyStrokeLineStyle(lineStyle) {
+            if (lineStyle === 'dashed') {
+                ctx.setLineDash([28, 18]);
+                ctx.lineCap = 'butt';
+            } else if (lineStyle === 'dotted') {
+                ctx.setLineDash([4, 22]);
+                ctx.lineCap = 'round';
+            } else {
+                ctx.setLineDash([]);
+                ctx.lineCap = 'round';
+            }
+        }
+
         function drawShape(shape) {
             const shapeColor = shape.color || '#ff0000'; // ใช้สีจาก shape หรือ default แดง
+            const lineStyle = shape.lineStyle || 'solid';
             
+            ctx.save();
             ctx.strokeStyle = shapeColor;
             ctx.lineWidth = 12; // 6 * 2
+            applyStrokeLineStyle(lineStyle);
 
             switch (shape.type) {
                 case 'rect':
@@ -3688,9 +3745,10 @@
                     // ไม่ fill สี - เหลือแค่เส้นขอบ
                     break;
                 case 'arrow':
-                    drawArrow(shape.x, shape.y, shape.x + shape.width, shape.y + shape.height, shapeColor);
+                    drawArrow(shape.x, shape.y, shape.x + shape.width, shape.y + shape.height, shapeColor, lineStyle);
                     break;
                 case 'text':
+                    ctx.setLineDash([]);
                     // วัดขนาดข้อความ
                     ctx.font = 'bold 48px Inter'; // 24 * 2
                     const textMetrics = ctx.measureText(shape.text);
@@ -3711,19 +3769,28 @@
                     ctx.fillText(shape.text, shape.x, shape.y);
                     break;
             }
+            ctx.restore();
         }
 
-        function drawArrow(fromX, fromY, toX, toY, color = null) {
+        function drawArrow(fromX, fromY, toX, toY, color = null, lineStyle = null) {
             const arrowColor = color || currentColor || '#ff0000';
-            const headLength = 30; // 15 * 2
+            const style = lineStyle || currentLineStyle || 'solid';
+            const headLength = 34; // ขนาดหัวลูกศร
             const angle = Math.atan2(toY - fromY, toX - fromX);
+            const shaftEndX = toX - (headLength * 0.65) * Math.cos(angle);
+            const shaftEndY = toY - (headLength * 0.65) * Math.sin(angle);
 
+            ctx.save();
             ctx.strokeStyle = arrowColor;
+            ctx.lineWidth = 12;
+            applyStrokeLineStyle(style);
             ctx.beginPath();
             ctx.moveTo(fromX, fromY);
-            ctx.lineTo(toX, toY);
+            ctx.lineTo(shaftEndX, shaftEndY);
             ctx.stroke();
 
+            // หัวลูกศรเป็นเส้นทึบคมชัดเสมอ
+            ctx.setLineDash([]);
             ctx.beginPath();
             ctx.moveTo(toX, toY);
             ctx.lineTo(toX - headLength * Math.cos(angle - Math.PI / 6), toY - headLength * Math.sin(angle - Math.PI / 6));
@@ -3731,7 +3798,17 @@
             ctx.closePath();
             ctx.fillStyle = arrowColor;
             ctx.fill();
+            ctx.restore();
         }
+
+        // Line Style Picker (เส้นทึบ / เส้นประ / เส้นจุด)
+        document.querySelectorAll('.line-style-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentLineStyle = this.getAttribute('data-line-style') || 'solid';
+                document.querySelectorAll('.line-style-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
 
         document.getElementById('modeRect').addEventListener('click', function() {
             setMode('rect', this);
@@ -4087,8 +4164,10 @@
             
             redrawCanvas();
             
+            ctx.save();
             ctx.strokeStyle = currentColor;
             ctx.lineWidth = 12; // 6 * 2
+            applyStrokeLineStyle(currentLineStyle);
             
             switch (currentMode) {
                 case 'rect':
@@ -4101,9 +4180,10 @@
                     ctx.stroke();
                     break;
                 case 'arrow':
-                    drawArrow(startX, startY, currentX, currentY);
+                    drawArrow(startX, startY, currentX, currentY, currentColor, currentLineStyle);
                     break;
             }
+            ctx.restore();
         }
 
         function handleDrawEnd(e) {
@@ -4147,7 +4227,8 @@
                 y: startY,
                 width: endX - startX,
                 height: endY - startY,
-                color: currentColor
+                color: currentColor,
+                lineStyle: currentLineStyle
             });
             
             isDrawing = false;
