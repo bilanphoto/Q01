@@ -2006,23 +2006,23 @@
             <div id="sidebarReportControls">
                 <div class="studio-step-heading">ขั้นตอนจัดทำรายงาน</div>
                 <div class="studio-step-list">
-                    <button type="button" class="step-btn" data-modal="modalInfo" onclick="openEditorModal('modalInfo', this)">
+                    <button type="button" class="step-btn" data-modal="modalBg" onclick="openEditorModal('modalBg', this)">
                         <div class="step-btn-left">
-                            <span id="stepNumInfo" class="step-num">1</span>
+                            <span id="stepNumBg" class="step-num info">1</span>
                             <div class="step-meta">
-                                <div class="step-title">กรอกข้อมูล</div>
-                                <div id="badgeInfo" class="step-sub">ยังไม่กรอก</div>
+                                <div class="step-title">รูปแบบ / พื้นหลัง</div>
+                                <div id="badgeBg" class="step-sub info">พื้นหลัง 1</div>
                             </div>
                         </div>
                         <i class="fas fa-chevron-right step-chevron"></i>
                     </button>
 
-                    <button type="button" class="step-btn" data-modal="modalBg" onclick="openEditorModal('modalBg', this)">
+                    <button type="button" class="step-btn" data-modal="modalInfo" onclick="openEditorModal('modalInfo', this)">
                         <div class="step-btn-left">
-                            <span id="stepNumBg" class="step-num info">2</span>
+                            <span id="stepNumInfo" class="step-num">2</span>
                             <div class="step-meta">
-                                <div class="step-title">รูปแบบ / พื้นหลัง</div>
-                                <div id="badgeBg" class="step-sub info">พื้นหลัง 1</div>
+                                <div class="step-title">กรอกข้อมูล</div>
+                                <div id="badgeInfo" class="step-sub">ยังไม่กรอก</div>
                             </div>
                         </div>
                         <i class="fas fa-chevron-right step-chevron"></i>
@@ -3013,11 +3013,11 @@
                 } else if (plant || area) {
                     badgeInfo.textContent = plant || area;
                     badgeInfo.className = 'step-sub info';
-                    if (numInfo) { numInfo.textContent = '1'; numInfo.className = 'step-num info'; }
+                    if (numInfo) { numInfo.textContent = '2'; numInfo.className = 'step-num info'; }
                 } else {
                     badgeInfo.textContent = 'ยังไม่กรอก';
                     badgeInfo.className = 'step-sub';
-                    if (numInfo) { numInfo.textContent = '1'; numInfo.className = 'step-num'; }
+                    if (numInfo) { numInfo.textContent = '2'; numInfo.className = 'step-num'; }
                 }
             }
 
@@ -3032,7 +3032,7 @@
                     const activeBg = document.querySelector('#modalBg .bg-option.active .bg-label');
                     badgeBg.textContent = activeBg ? activeBg.textContent.trim() : 'พื้นหลัง 1';
                     badgeBg.className = 'step-sub info';
-                    if (numBg) { numBg.textContent = '2'; numBg.className = 'step-num info'; }
+                    if (numBg) { numBg.textContent = '1'; numBg.className = 'step-num info'; }
                 }
             }
 
