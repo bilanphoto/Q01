@@ -18,120 +18,291 @@
         
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #eef1f5;
+            color: #0f172a;
             min-height: 100vh;
-            padding: 20px;
+            margin: 0;
+            padding: 0;
             position: relative;
+            overflow-x: hidden;
         }
         
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.3), transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(72, 118, 255, 0.3), transparent 50%);
-            pointer-events: none;
-        }
-        
-        .container {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border-radius: 24px;
-            box-shadow: 
-                0 20px 60px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-            padding: 40px;
-            max-width: 1100px;
+        /* Concept 2: Split Studio Sidebar Shell (Desktop + Mobile-First Grid) */
+        .app-shell {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            grid-template-rows: 1fr auto;
+            grid-template-areas:
+                "nav main"
+                "actions main";
+            min-height: 100vh;
             width: 100%;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            animation: fadeInUp 0.6s ease-out;
         }
         
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .studio-sidebar-top {
+            grid-area: nav;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 20px 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
         
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
+        .studio-sidebar-actions {
+            grid-area: actions;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            border-top: 1px solid #f1f5f9;
+            padding: 14px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
         }
         
-        .header h1 {
-            font-size: 2.5rem;
+        .studio-main {
+            grid-area: main;
+            padding: 22px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+        }
+        
+        .studio-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .studio-brand-logo {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        
+        .studio-brand-text h1 {
+            font-size: 1rem;
             font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+        
+        .studio-brand-text p {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        
+        .studio-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            gap: 4px;
+        }
+        
+        .studio-tab-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.18s ease;
             display: inline-flex;
             align-items: center;
-            gap: 15px;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+        
+        .studio-tab-btn:hover {
+            color: #0f172a;
+        }
+        
+        .studio-tab-btn.active {
+            background: #ffffff;
+            color: #0c2454;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+        }
+        
+        .studio-step-heading {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
             margin-bottom: 8px;
         }
         
-        .header h1 .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .studio-step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         
-        .ptt-header-logo {
-            height: 2.5rem;
-            width: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+        .step-btn {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px 12px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            font-family: inherit;
+            min-height: 54px;
         }
         
-        .header .icon {
-            font-size: 2.5rem;
-            color: #667eea;
-            animation: pulse 2s ease-in-out infinite;
+        .step-btn:hover {
+            border-color: #0284c7;
+            background: #f8fbff;
+            transform: translateX(2px);
         }
         
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+        .step-btn:active {
+            transform: scale(0.985);
         }
         
-        .header .subtitle {
-            color: #6b7280;
+        .step-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .step-num.done {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        
+        .step-num.info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .step-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        
+        .step-sub {
+            font-size: 0.74rem;
+            color: #64748b;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .step-sub.filled {
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        .step-sub.info {
+            color: #0284c7;
+            font-weight: 600;
+        }
+        
+        .step-chevron {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        
+        .stage-header-bar {
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        
+        .stage-header-title {
             font-size: 0.95rem;
-            font-weight: 500;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stage-header-title i {
+            color: #0284c7;
+        }
+        
+        .stage-header-hint {
+            font-size: 0.76rem;
+            color: #64748b;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        
+        .studio-credit {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            font-style: italic;
+            margin-top: 4px;
         }
         
         .section {
-            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(102, 126, 234, 0.1);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.08);
-            transition: all 0.3s ease;
-        }
-        
-        .section:hover {
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
-            transform: translateY(-2px);
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
         
         .section-title {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 20px;
+            color: #0f172a;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -139,8 +310,123 @@
         
         .section-title i,
         .section-title .material-symbols-outlined {
-            color: #667eea;
-            font-size: 1.5rem;
+            color: #0284c7;
+            font-size: 1.3rem;
+        }
+        
+        /* Responsive Mobile & Tablet Layout (< 1024px) */
+        @media (max-width: 1023px) {
+            .app-shell {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto auto;
+                grid-template-areas:
+                    "nav"
+                    "main"
+                    "actions";
+                overflow-x: hidden;
+            }
+            
+            .studio-sidebar-top {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding: 14px 12px 12px;
+                gap: 10px;
+                min-width: 0;
+            }
+            
+            .studio-brand {
+                padding-bottom: 10px;
+            }
+            
+            .studio-step-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            
+            .step-btn {
+                padding: 8px 9px;
+                min-height: 48px;
+                min-width: 0;
+            }
+            
+            .step-title {
+                font-size: 0.82rem;
+            }
+            
+            .step-btn:last-child:nth-child(odd) {
+                grid-column: span 2;
+            }
+            
+            .studio-main {
+                padding: 12px 12px 16px;
+                min-width: 0;
+                width: 100%;
+            }
+            
+            .stage-header-hint {
+                display: none;
+            }
+            
+            .studio-sidebar-actions {
+                border-right: none;
+                border-top: 1px solid #e2e8f0;
+                padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 8px;
+                position: sticky;
+                bottom: 0;
+                z-index: 30;
+                box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+                min-width: 0;
+            }
+            
+            .studio-credit {
+                grid-column: span 2;
+                margin-top: 0;
+            }
+            
+            .drawing-controls {
+                padding: 12px;
+                border-radius: 14px;
+            }
+            
+            .drawing-toolbar-group {
+                width: 100%;
+            }
+            
+            .mode-controls,
+            .line-style-controls {
+                width: 100%;
+                flex-shrink: 1;
+            }
+            
+            .mode-btn,
+            .line-style-btn {
+                flex: 1;
+                padding: 7px 4px;
+                font-size: 0.78rem;
+                gap: 4px;
+            }
+            
+            .drawing-controls-right {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            .drawing-controls-right .btn-undo,
+            .drawing-controls-right .btn-clear {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .color-palette {
+                border-radius: 14px;
+                padding: 8px 10px;
+                width: 100%;
+                justify-content: flex-start;
+            }
         }
         
         .input-grid {
@@ -220,21 +506,23 @@
         }
         
         #imageCanvas {
-            border: 2px solid #e5e7eb;
-            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
             display: block;
             width: 100%;
             height: auto;
             touch-action: none;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
         }
         
         .canvas-section {
-            background: white;
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 980px;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
         }
         
         .canvas-title {
@@ -604,15 +892,15 @@
         }
         
         .btn-save {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border: 2px solid #059669;
+            background: #059669;
+            border: 1px solid #047857;
             color: white;
-            padding: 16px 32px;
-            font-size: 1.15rem;
+            padding: 12px 16px;
+            font-size: 0.92rem;
             font-weight: 700;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
-            transition: all 0.3s ease;
+            border-radius: 11px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+            transition: all 0.2s ease;
             position: relative;
             overflow: hidden;
             cursor: pointer;
@@ -620,8 +908,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin-top: 32px;
+            gap: 8px;
+            margin-top: 0;
+            font-family: inherit;
         }
         
         .btn-save::before {
@@ -674,28 +963,29 @@
         /* Teams Button */
         .btn-teams {
             width: 100%;
-            padding: 20px;
-            margin-top: 16px;
-            background: linear-gradient(135deg, #5b5ea6 0%, #464775 100%);
-            border: none;
+            padding: 12px 16px;
+            margin-top: 0;
+            background: #0c2454;
+            border: 1px solid #091b3f;
             color: white;
-            font-size: 1.1rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            border-radius: 16px;
+            border-radius: 11px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            box-shadow: 0 6px 20px rgba(91, 94, 166, 0.4);
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(12, 36, 84, 0.22);
             position: relative;
             overflow: hidden;
+            font-family: inherit;
         }
         .btn-teams:hover {
-            background: linear-gradient(135deg, #464775 0%, #363660 100%);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 28px rgba(91, 94, 166, 0.5);
+            background: #143678;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(12, 36, 84, 0.3);
         }
         .btn-teams:active {
             transform: translateY(0);
@@ -1225,42 +1515,71 @@
             color: #4f46e5;
         }
         
-        /* Editor Modals */
+        /* Editor Modals with macOS Zoom / Scale-from-Origin Effect */
         .editor-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             z-index: 60;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
+            opacity: 0;
+            transition: opacity 0.26s ease;
+        }
+        
+        .editor-modal-backdrop.is-visible {
+            opacity: 1;
         }
         
         .editor-modal-card {
-            background: white;
-            border-radius: 20px;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
             width: 100%;
             max-width: 740px;
             max-height: 88vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28);
-            animation: editorModalIn 0.18s ease-out;
+            box-shadow: 0 28px 65px -12px rgba(15, 23, 42, 0.35), 0 8px 20px -6px rgba(15, 23, 42, 0.14);
+            will-change: transform, opacity;
+            transform-origin: center center;
         }
         
-        @keyframes editorModalIn {
-            from {
-                opacity: 0;
-                transform: scale(0.96) translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+        .editor-modal-card.mac-opening {
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+        }
+        
+        .editor-modal-card.mac-closing {
+            transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease;
+        }
+        
+        .btn-modal-ok {
+            background: #0c2454;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(12, 36, 84, 0.25);
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .btn-modal-ok:hover {
+            background: #143678;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(12, 36, 84, 0.35);
         }
         
         .editor-modal-header {
@@ -1547,64 +1866,120 @@
             <span>วางรูปภาพ (Paste)</span>
         </button>
     </div>
-    <div class="container">
-        <div class="header">
-            <h1>
-                <img src="logoptt.png" alt="PTT Logo" class="ptt-header-logo" onerror="this.style.display='none'">
-                <span class="gradient-text">Smart Operation Report</span>
-            </h1>
-        </div>
+    <div class="app-shell">
+        <!-- Left Studio Sidebar (Top Bar on Mobile) -->
+        <aside class="studio-sidebar-top">
+            <div class="studio-brand">
+                <img src="logoptt.png" alt="PTT Logo" class="studio-brand-logo" onerror="this.style.display='none'">
+                <div class="studio-brand-text">
+                    <h1>Smart Operation Report</h1>
+                    <p>Report Builder Studio</p>
+                </div>
+            </div>
 
-        <!-- Page Navigation Tabs -->
-        <div class="flex justify-center mb-6 border-b border-gray-200">
-            <nav class="flex space-x-4 md:space-x-8" aria-label="Tabs">
-                <button id="tabReportCreator" class="border-indigo-500 text-indigo-600 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition-all duration-200 focus:outline-none">
+            <nav class="studio-tabs" aria-label="Tabs">
+                <button type="button" id="tabReportCreator" class="studio-tab-btn active">
                     <i class="fas fa-edit"></i>
-                    สร้างรายงาน
+                    <span>สร้างรายงาน</span>
                 </button>
-                <button id="tabCloudinaryGallery" class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm flex items-center gap-2 transition-all duration-200 focus:outline-none">
+                <button type="button" id="tabCloudinaryGallery" class="studio-tab-btn">
                     <i class="fas fa-images"></i>
-                    คลังรูปภาพ
+                    <span>คลังรูปภาพ</span>
                 </button>
             </nav>
-        </div>
 
-        <!-- Tab Content 1: Report Creator -->
-        <div id="reportPage" class="tab-content">
-            <!-- 5-Button Modal Launcher Bar -->
-            <div class="editor-launcher-grid">
-                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalInfo')">
-                    <span class="editor-launcher-icon"><i class="fas fa-edit"></i></span>
-                    <span class="editor-launcher-title">กรอกข้อมูล</span>
-                    <span id="badgeInfo" class="editor-launcher-badge">ยังไม่กรอก</span>
-                </button>
-                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalBg')">
-                    <span class="editor-launcher-icon"><i class="fas fa-palette"></i></span>
-                    <span class="editor-launcher-title">รูปแบบ / พื้นหลัง</span>
-                    <span id="badgeBg" class="editor-launcher-badge info">พื้นหลัง 1</span>
-                </button>
-                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalLayout')">
-                    <span class="editor-launcher-icon"><i class="fas fa-th-large"></i></span>
-                    <span class="editor-launcher-title">จัดวางรูป (Layout)</span>
-                    <span id="badgeLayout" class="editor-launcher-badge info">อัตโนมัติ</span>
-                </button>
-                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalImages')">
-                    <span class="editor-launcher-icon"><i class="fas fa-images"></i></span>
-                    <span class="editor-launcher-title">เลือกรูปภาพ</span>
-                    <span id="badgeImages" class="editor-launcher-badge">0 / 5 รูป</span>
-                </button>
-                <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalTeam')">
-                    <span class="editor-launcher-icon"><i class="fas fa-users"></i></span>
-                    <span class="editor-launcher-title">รูปทีมงาน</span>
-                    <span id="badgeTeam" class="editor-launcher-badge">ไม่บังคับ</span>
-                </button>
+            <!-- 5-Step Report Controls -->
+            <div id="sidebarReportControls">
+                <div class="studio-step-heading">ขั้นตอนจัดทำรายงาน</div>
+                <div class="studio-step-list">
+                    <button type="button" class="step-btn" data-modal="modalInfo" onclick="openEditorModal('modalInfo', this)">
+                        <div class="step-btn-left">
+                            <span id="stepNumInfo" class="step-num">1</span>
+                            <div class="step-meta">
+                                <div class="step-title">กรอกข้อมูล</div>
+                                <div id="badgeInfo" class="step-sub">ยังไม่กรอก</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right step-chevron"></i>
+                    </button>
+
+                    <button type="button" class="step-btn" data-modal="modalBg" onclick="openEditorModal('modalBg', this)">
+                        <div class="step-btn-left">
+                            <span id="stepNumBg" class="step-num info">2</span>
+                            <div class="step-meta">
+                                <div class="step-title">รูปแบบ / พื้นหลัง</div>
+                                <div id="badgeBg" class="step-sub info">พื้นหลัง 1</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right step-chevron"></i>
+                    </button>
+
+                    <button type="button" class="step-btn" data-modal="modalLayout" onclick="openEditorModal('modalLayout', this)">
+                        <div class="step-btn-left">
+                            <span id="stepNumLayout" class="step-num info">3</span>
+                            <div class="step-meta">
+                                <div class="step-title">จัดวางรูป (Layout)</div>
+                                <div id="badgeLayout" class="step-sub info">อัตโนมัติ</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right step-chevron"></i>
+                    </button>
+
+                    <button type="button" class="step-btn" data-modal="modalImages" onclick="openEditorModal('modalImages', this)">
+                        <div class="step-btn-left">
+                            <span id="stepNumImages" class="step-num">4</span>
+                            <div class="step-meta">
+                                <div class="step-title">เลือกรูปภาพ</div>
+                                <div id="badgeImages" class="step-sub">0 / 5 รูป</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right step-chevron"></i>
+                    </button>
+
+                    <button type="button" class="step-btn" data-modal="modalTeam" onclick="openEditorModal('modalTeam', this)">
+                        <div class="step-btn-left">
+                            <span id="stepNumTeam" class="step-num">5</span>
+                            <div class="step-meta">
+                                <div class="step-title">รูปทีมงาน</div>
+                                <div id="badgeTeam" class="step-sub">ไม่บังคับ</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right step-chevron"></i>
+                    </button>
+                </div>
             </div>
             <input type="file" id="slotFileInput" accept="image/*" style="display: none;">
-        <div class="canvas-section">
-            <h2 class="canvas-title">
-                <i class="fas fa-eye"></i>
-                ตัวอย่าง Report
-            </h2>
+        </aside>
+
+        <!-- Sidebar Bottom Actions (Sticky Bottom Bar on Mobile) -->
+        <div class="studio-sidebar-actions" id="sidebarReportActions">
+            <button type="button" id="saveButton" class="btn-save">
+                <span id="saveButtonContent">
+                    <i class="fas fa-save"></i>
+                    Save
+                </span>
+            </button>
+            <button type="button" id="teamsButton" class="btn-teams">
+                <span id="teamsButtonContent">
+                    <i class="fas fa-paper-plane"></i>
+                    ส่งเข้า Teams
+                </span>
+            </button>
+            <div class="studio-credit">by490047</div>
+        </div>
+
+        <!-- Right Main Workspace -->
+        <main class="studio-main">
+        <!-- Tab Content 1: Report Creator -->
+        <div id="reportPage" class="tab-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="stage-header-bar">
+                <div class="stage-header-title">
+                    <i class="fas fa-eye"></i>
+                    <span>ตัวอย่าง Report แบบ Real-time</span>
+                </div>
+                <div class="stage-header-hint">คลิกช่องว่าง (+) เพื่อเพิ่มรูป • คลิกรูปเพื่อจัดมุม / ซูม / สลับช่อง</div>
+            </div>
+            <div class="canvas-section">
 
             <canvas id="imageCanvas"></canvas>
 
@@ -1694,24 +2069,10 @@
                 <textarea id="textDrawingInput" placeholder="พิมพ์ข้อความที่ต้องการ... (กดคลิกบน canvas)" class="hidden" rows="1"></textarea>
             </div>
         </div>
-
-        <button id="saveButton" class="btn-save">
-            <span id="saveButtonContent">
-                <i class="fas fa-save"></i>
-                Save
-            </span>
-        </button>
-
-        <button id="teamsButton" class="btn-teams">
-            <span id="teamsButtonContent">
-                <i class="fas fa-paper-plane"></i>
-                ส่งเข้า Teams
-            </span>
-        </button>
         </div> <!-- End #reportPage -->
 
         <!-- Tab Content 2: Cloudinary Gallery -->
-        <div id="galleryPage" class="tab-content hidden">
+        <div id="galleryPage" class="tab-content hidden" style="width: 100%; max-width: 1120px;">
             <!-- Gallery Login Card -->
             <div id="galleryLoginSection" class="max-w-md mx-auto my-12 bg-white rounded-2xl border border-gray-150 shadow-xl p-8 transition duration-300">
                 <div class="text-center mb-6">
@@ -1838,15 +2199,10 @@
             </div>
         </div>
     </div>
-
-
-        
-        <div style="text-align: right; margin-top: 16px; padding: 8px; color: #9ca3af; font-size: 0.75rem; font-style: italic;">
-            by490047
-        </div>
+        </main>
     </div>
 
-    <!-- Editor Modals (placed outside .container so position:fixed covers full viewport) -->
+    <!-- Editor Modals (placed outside .app-shell so position:fixed covers full viewport) -->
     <!-- Modal 1: กรอกข้อมูล -->
     <div id="modalInfo" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalInfo')">
         <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalInfoTitle">
@@ -2399,21 +2755,92 @@
             return { rot, drawW, drawH, maxPanX, maxPanY };
         }
 
-        // ควบคุม Modal สำหรับกรอกข้อมูล/เลือกพื้นหลัง/Layout/รูปภาพ/รูปทีมงาน
-        function openEditorModal(modalId) {
+        // ควบคุม Modal พร้อมเอฟเฟคย่อ-ขยายแบบ macOS (Zoom from trigger button)
+        const modalTriggerMap = {};
+
+        function getModalOriginDelta(modal, triggerEl) {
+            const card = modal.querySelector('.editor-modal-card');
+            if (!card) return { dx: 0, dy: 0 };
+            const targetBtn = triggerEl || modalTriggerMap[modal.id] || document.querySelector(`.step-btn[data-modal="${modal.id}"]`);
+            if (!targetBtn) return { dx: 0, dy: 24 };
+            const btnRect = targetBtn.getBoundingClientRect();
+            const cardRect = card.getBoundingClientRect();
+            if (btnRect.width === 0 || cardRect.width === 0) return { dx: 0, dy: 24 };
+            const btnCx = btnRect.left + btnRect.width / 2;
+            const btnCy = btnRect.top + btnRect.height / 2;
+            const cardCx = cardRect.left + cardRect.width / 2;
+            const cardCy = cardRect.top + cardRect.height / 2;
+            return {
+                dx: Math.round(btnCx - cardCx),
+                dy: Math.round(btnCy - cardCy)
+            };
+        }
+
+        function openEditorModal(modalId, triggerEl = null) {
             const modal = document.getElementById(modalId);
             if (!modal) return;
-            modal.classList.remove('hidden');
+            if (triggerEl) {
+                modalTriggerMap[modalId] = triggerEl;
+            }
+            const card = modal.querySelector('.editor-modal-card');
+
+            modal.classList.remove('hidden', 'is-visible');
             document.body.style.overflow = 'hidden';
+
+            if (card) {
+                card.classList.remove('mac-opening', 'mac-closing');
+                card.style.transition = 'none';
+                card.style.transform = 'none';
+                card.style.opacity = '0';
+
+                const { dx, dy } = getModalOriginDelta(modal, triggerEl);
+                card.style.transform = `translate(${dx}px, ${dy}px) scale(0.16)`;
+                // Force reflow so browser registers starting transform
+                void card.offsetWidth;
+
+                card.style.transition = '';
+                card.classList.add('mac-opening');
+                requestAnimationFrame(() => {
+                    modal.classList.add('is-visible');
+                    card.style.transform = 'translate(0px, 0px) scale(1)';
+                    card.style.opacity = '1';
+                });
+            } else {
+                requestAnimationFrame(() => modal.classList.add('is-visible'));
+            }
         }
         window.openEditorModal = openEditorModal;
 
         function closeEditorModal(modalId) {
             const modal = document.getElementById(modalId);
-            if (modal) modal.classList.add('hidden');
-            const anyOpen = document.querySelector('.editor-modal-backdrop:not(.hidden)');
-            if (!anyOpen) {
-                document.body.style.overflow = '';
+            if (!modal || modal.classList.contains('hidden')) return;
+            const card = modal.querySelector('.editor-modal-card');
+
+            if (card) {
+                const { dx, dy } = getModalOriginDelta(modal, modalTriggerMap[modalId]);
+                card.classList.remove('mac-opening');
+                card.classList.add('mac-closing');
+                modal.classList.remove('is-visible');
+                card.style.transform = `translate(${dx}px, ${dy}px) scale(0.16)`;
+                card.style.opacity = '0';
+
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    card.classList.remove('mac-closing');
+                    card.style.transform = '';
+                    card.style.opacity = '';
+                    const anyOpen = document.querySelector('.editor-modal-backdrop:not(.hidden)');
+                    if (!anyOpen) {
+                        document.body.style.overflow = '';
+                    }
+                }, 240);
+            } else {
+                modal.classList.remove('is-visible');
+                modal.classList.add('hidden');
+                const anyOpen = document.querySelector('.editor-modal-backdrop:not(.hidden)');
+                if (!anyOpen) {
+                    document.body.style.overflow = '';
+                }
             }
             updateLauncherBadges();
             redrawCanvas();
@@ -2422,63 +2849,81 @@
 
         function updateLauncherBadges() {
             const badgeInfo = document.getElementById('badgeInfo');
+            const numInfo = document.getElementById('stepNumInfo');
             if (badgeInfo) {
                 const plant = (document.getElementById('areaInput')?.value || '').trim();
                 const area = (document.getElementById('areaTextInput')?.value || '').trim();
                 if (plant && area) {
                     badgeInfo.textContent = `${plant} / ${area}`;
-                    badgeInfo.className = 'editor-launcher-badge filled';
+                    badgeInfo.className = 'step-sub filled';
+                    if (numInfo) { numInfo.textContent = '✓'; numInfo.className = 'step-num done'; }
                 } else if (plant || area) {
                     badgeInfo.textContent = plant || area;
-                    badgeInfo.className = 'editor-launcher-badge info';
+                    badgeInfo.className = 'step-sub info';
+                    if (numInfo) { numInfo.textContent = '1'; numInfo.className = 'step-num info'; }
                 } else {
                     badgeInfo.textContent = 'ยังไม่กรอก';
-                    badgeInfo.className = 'editor-launcher-badge';
+                    badgeInfo.className = 'step-sub';
+                    if (numInfo) { numInfo.textContent = '1'; numInfo.className = 'step-num'; }
                 }
             }
 
             const badgeBg = document.getElementById('badgeBg');
+            const numBg = document.getElementById('stepNumBg');
             if (badgeBg) {
                 if (currentReportTemplate === 'modern_ptt') {
                     badgeBg.textContent = 'Modern PTT';
-                    badgeBg.className = 'editor-launcher-badge filled';
+                    badgeBg.className = 'step-sub filled';
+                    if (numBg) { numBg.textContent = '✓'; numBg.className = 'step-num done'; }
                 } else {
                     const activeBg = document.querySelector('#modalBg .bg-option.active .bg-label');
                     badgeBg.textContent = activeBg ? activeBg.textContent.trim() : 'พื้นหลัง 1';
-                    badgeBg.className = 'editor-launcher-badge info';
+                    badgeBg.className = 'step-sub info';
+                    if (numBg) { numBg.textContent = '2'; numBg.className = 'step-num info'; }
                 }
             }
 
             const badgeLayout = document.getElementById('badgeLayout');
+            const numLayout = document.getElementById('stepNumLayout');
             if (badgeLayout) {
                 const layout = PHOTO_LAYOUTS.find(l => l.id === currentLayout);
                 badgeLayout.textContent = layout ? layout.label : 'อัตโนมัติ';
-                badgeLayout.className = 'editor-launcher-badge info';
+                badgeLayout.className = currentLayout !== 'auto' ? 'step-sub filled' : 'step-sub info';
+                if (numLayout) {
+                    numLayout.textContent = currentLayout !== 'auto' ? '✓' : '3';
+                    numLayout.className = currentLayout !== 'auto' ? 'step-num done' : 'step-num info';
+                }
             }
 
             const badgeImages = document.getElementById('badgeImages');
+            const numImages = document.getElementById('stepNumImages');
             if (badgeImages) {
                 const count = rawMainImages.filter(Boolean).length;
                 badgeImages.textContent = `${count} / 5 รูป`;
-                badgeImages.className = count > 0 ? 'editor-launcher-badge filled' : 'editor-launcher-badge';
+                badgeImages.className = count > 0 ? 'step-sub filled' : 'step-sub';
+                if (numImages) {
+                    numImages.textContent = count > 0 ? '✓' : '4';
+                    numImages.className = count > 0 ? 'step-num done' : 'step-num';
+                }
             }
 
             const badgeTeam = document.getElementById('badgeTeam');
+            const numTeam = document.getElementById('stepNumTeam');
             if (badgeTeam) {
                 const teamCount = overlayImages.length;
                 badgeTeam.textContent = teamCount > 0 ? `${teamCount} / 5 รูป` : 'ไม่บังคับ';
-                badgeTeam.className = teamCount > 0 ? 'editor-launcher-badge filled' : 'editor-launcher-badge';
+                badgeTeam.className = teamCount > 0 ? 'step-sub filled' : 'step-sub';
+                if (numTeam) {
+                    numTeam.textContent = teamCount > 0 ? '✓' : '5';
+                    numTeam.className = teamCount > 0 ? 'step-num done' : 'step-num';
+                }
             }
         }
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 const openModals = document.querySelectorAll('.editor-modal-backdrop:not(.hidden)');
-                if (openModals.length > 0) {
-                    openModals.forEach(m => m.classList.add('hidden'));
-                    document.body.style.overflow = '';
-                    updateLauncherBadges();
-                }
+                openModals.forEach(m => closeEditorModal(m.id));
             }
         });
 
@@ -5507,16 +5952,20 @@
 
         function switchTab(activeTab, activePage) {
             [tabReportCreator, tabCloudinaryGallery].forEach(tab => {
-                tab.classList.remove('border-indigo-500', 'text-indigo-600');
-                tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                tab.classList.remove('active');
             });
             [reportPage, galleryPage].forEach(page => {
                 page.classList.add('hidden');
             });
 
-            activeTab.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
-            activeTab.classList.add('border-indigo-500', 'text-indigo-600');
+            activeTab.classList.add('active');
             activePage.classList.remove('hidden');
+
+            const sideControls = document.getElementById('sidebarReportControls');
+            const sideActions = document.getElementById('sidebarReportActions');
+            const isReport = activePage === reportPage;
+            if (sideControls) sideControls.classList.toggle('hidden', !isReport);
+            if (sideActions) sideActions.classList.toggle('hidden', !isReport);
 
             if (activePage === galleryPage) {
                 checkGalleryAuth();
