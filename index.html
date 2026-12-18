@@ -267,24 +267,37 @@
         
         .drawing-toolbar-row {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
             width: 100%;
+        }
+        
+        @media (max-width: 820px) {
+            .drawing-toolbar-row {
+                flex-wrap: wrap;
+            }
         }
         
         .drawing-toolbar-row.secondary {
             padding-top: 12px;
             border-top: 1px dashed #e2e8f0;
             justify-content: flex-start;
+            flex-wrap: wrap;
         }
         
         .drawing-toolbar-group {
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+        }
+        
+        @media (max-width: 820px) {
+            .drawing-toolbar-group {
+                flex-wrap: wrap;
+            }
         }
         
         .toolbar-group-label {
@@ -299,26 +312,28 @@
         
         .drawing-controls-right {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
             margin-left: auto;
+            flex-shrink: 0;
         }
         
         .mode-controls,
         .line-style-controls {
             display: inline-flex;
             background: #f1f5f9;
-            padding: 4px;
-            border-radius: 13px;
+            padding: 3px;
+            border-radius: 12px;
             border: 1px solid #e2e8f0;
-            gap: 4px;
+            gap: 3px;
+            flex-shrink: 0;
         }
         
         .mode-btn,
         .line-style-btn {
-            padding: 8px 14px;
+            padding: 7px 10px;
             border: none;
-            border-radius: 9px;
+            border-radius: 8px;
             background: transparent;
             color: #475569;
             cursor: pointer;
@@ -326,9 +341,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 5px;
             font-weight: 600;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             white-space: nowrap;
             font-family: inherit;
         }
@@ -347,11 +362,11 @@
         }
         
         .mode-btn i {
-            font-size: 0.95rem;
+            font-size: 0.88rem;
         }
         
         .line-style-preview {
-            width: 24px;
+            width: 20px;
             height: 10px;
             display: block;
             flex-shrink: 0;
@@ -496,16 +511,16 @@
             background: #fffbeb;
             border: 1.5px solid #fde68a;
             color: #d97706;
-            padding: 8px 15px;
-            border-radius: 11px;
+            padding: 7px 11px;
+            border-radius: 10px;
             font-weight: 600;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 2px 4px rgba(217, 119, 6, 0.06);
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
             white-space: nowrap;
             font-family: inherit;
         }
@@ -531,16 +546,16 @@
             background: #fef2f2;
             border: 1.5px solid #fecaca;
             color: #dc2626;
-            padding: 8px 15px;
-            border-radius: 11px;
+            padding: 7px 11px;
+            border-radius: 10px;
             font-weight: 600;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             cursor: pointer;
             transition: all 0.2s ease;
             box-shadow: 0 2px 4px rgba(220, 38, 38, 0.06);
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
             white-space: nowrap;
             font-family: inherit;
         }
