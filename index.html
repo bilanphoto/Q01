@@ -76,55 +76,24 @@
         .studio-brand {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid #f1f5f9;
-        }
-        
-        .studio-logo-info-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px 6px;
-            border-radius: 10px;
-            border: 1px solid transparent;
+            gap: 11px;
+            width: 100%;
+            text-align: left;
             background: transparent;
+            border: none;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 4px 4px 14px;
+            border-radius: 10px 10px 0 0;
             cursor: pointer;
-            flex-shrink: 0;
-            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+            transition: background 0.18s ease, transform 0.15s ease;
         }
         
-        .studio-logo-info-btn:hover {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+        .studio-brand:hover {
+            background: #f8fafc;
         }
         
-        .studio-logo-info-btn:active {
-            transform: scale(0.96);
-        }
-        
-        .studio-logo-info-dot {
-            position: absolute;
-            right: -2px;
-            bottom: -2px;
-            width: 15px;
-            height: 15px;
-            border-radius: 999px;
-            background: #0284c7;
-            color: #ffffff;
-            font-size: 0.6rem;
-            font-weight: 800;
-            font-style: italic;
-            font-family: Georgia, serif;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1.5px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(2, 132, 199, 0.35);
-            line-height: 1;
+        .studio-brand:active {
+            transform: scale(0.99);
         }
         
         .studio-brand-logo {
@@ -146,6 +115,7 @@
             color: #0f172a;
             line-height: 1.2;
             letter-spacing: -0.01em;
+            white-space: nowrap;
         }
         
         .studio-brand-subrow {
@@ -153,7 +123,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            margin-top: 3px;
+            margin-top: 2px;
         }
         
         .studio-brand-text p {
@@ -166,17 +136,24 @@
             text-overflow: ellipsis;
         }
         
+        .app-version-text {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: #64748b;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
         .app-version-tag {
-            font-size: 0.66rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #0369a1;
             background: #e0f2fe;
             border: 1px solid #bae6fd;
-            padding: 1px 6px;
+            padding: 1px 8px;
             border-radius: 999px;
             white-space: nowrap;
             flex-shrink: 0;
-            letter-spacing: 0.01em;
         }
         
         /* App Info Modal */
@@ -2129,19 +2106,16 @@
     <div class="app-shell">
         <!-- Left Studio Sidebar (Top Bar on Mobile) -->
         <aside class="studio-sidebar-top">
-            <div class="studio-brand">
-                <button type="button" class="studio-logo-info-btn" data-modal="modalAppInfo" onclick="openEditorModal('modalAppInfo', this)" title="ข้อมูลแอปพลิเคชัน" aria-label="ข้อมูลแอปพลิเคชัน">
-                    <img src="logoptt.png" alt="PTT Logo" class="studio-brand-logo" onerror="this.style.display='none'">
-                    <span class="studio-logo-info-dot" aria-hidden="true">i</span>
-                </button>
+            <button type="button" class="studio-brand" data-modal="modalAppInfo" onclick="openEditorModal('modalAppInfo', this)" title="ข้อมูลแอปพลิเคชัน" aria-label="ข้อมูลแอปพลิเคชัน">
+                <img src="logoptt.png" alt="PTT Logo" class="studio-brand-logo" onerror="this.style.display='none'">
                 <div class="studio-brand-text">
                     <h1>Smart Operation Report</h1>
                     <div class="studio-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="app-version-tag" data-app-version>V2.0.1</span>
+                        <span class="app-version-text" data-app-version>V2.0.1</span>
                     </div>
                 </div>
-            </div>
+            </button>
 
             <nav class="studio-tabs" aria-label="Tabs">
                 <button type="button" id="tabReportCreator" class="studio-tab-btn active">
