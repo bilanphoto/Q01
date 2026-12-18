@@ -1019,6 +1019,100 @@
             }
         }
         
+        /* Template Selector Cards inside Modal */
+        .template-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 560px) {
+            .template-picker-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .template-card {
+            background: white;
+            border: 2.5px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            font-family: inherit;
+        }
+        
+        .template-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.18);
+        }
+        
+        .template-card.active {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+        }
+        
+        .template-card.active::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .template-card-preview {
+            width: 100%;
+            height: 76px;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid #dbeafe;
+        }
+        
+        .template-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .template-card-desc {
+            font-size: 0.78rem;
+            color: #6b7280;
+            line-height: 1.35;
+        }
+        
+        .bg-section-divider {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 16px;
+            margin-top: 4px;
+        }
+        
+        .bg-section-subtitle {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
         @media (max-width: 560px) {
             .editor-launcher-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -1226,6 +1320,100 @@
             transform: translateY(0);
         }
         
+        /* Template Selector Cards inside Modal */
+        .template-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 560px) {
+            .template-picker-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .template-card {
+            background: white;
+            border: 2.5px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            font-family: inherit;
+        }
+        
+        .template-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.18);
+        }
+        
+        .template-card.active {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+        }
+        
+        .template-card.active::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4f46e5;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .template-card-preview {
+            width: 100%;
+            height: 76px;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid #dbeafe;
+        }
+        
+        .template-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .template-card-desc {
+            font-size: 0.78rem;
+            color: #6b7280;
+            line-height: 1.35;
+        }
+        
+        .bg-section-divider {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 16px;
+            margin-top: 4px;
+        }
+        
+        .bg-section-subtitle {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
         @media (max-width: 560px) {
             .editor-modal-header,
             .editor-modal-body,
@@ -1361,8 +1549,8 @@
                     <span id="badgeInfo" class="editor-launcher-badge">ยังไม่กรอก</span>
                 </button>
                 <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalBg')">
-                    <span class="editor-launcher-icon"><i class="fas fa-image"></i></span>
-                    <span class="editor-launcher-title">ภาพพื้นหลัง</span>
+                    <span class="editor-launcher-icon"><i class="fas fa-palette"></i></span>
+                    <span class="editor-launcher-title">รูปแบบ / พื้นหลัง</span>
                     <span id="badgeBg" class="editor-launcher-badge info">พื้นหลัง 1</span>
                 </button>
                 <button type="button" class="editor-launcher-btn" onclick="openEditorModal('modalLayout')">
@@ -1676,17 +1864,59 @@
         </div>
     </div>
 
-    <!-- Modal 2: เลือกภาพพื้นหลัง -->
+    <!-- Modal 2: รูปแบบรีพอร์ต / ภาพพื้นหลัง -->
     <div id="modalBg" class="editor-modal-backdrop hidden" onclick="if (event.target === this) closeEditorModal('modalBg')">
         <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalBgTitle">
             <div class="editor-modal-header">
-                <h3 id="modalBgTitle"><i class="fas fa-image"></i> เลือกภาพพื้นหลัง</h3>
+                <h3 id="modalBgTitle"><i class="fas fa-palette"></i> รูปแบบหน้ารีพอร์ต และภาพพื้นหลัง</h3>
                 <button type="button" class="editor-modal-close" onclick="closeEditorModal('modalBg')" aria-label="ปิด">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             <div class="editor-modal-body">
-                <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+                <div class="bg-section-subtitle">
+                    <i class="fas fa-file-alt text-indigo-600"></i> เลือกหน้าตารีพอร์ต (Report Template)
+                </div>
+                <div class="template-picker-grid">
+                    <button type="button" class="template-card active" data-template="classic" onclick="selectReportTemplate('classic')">
+                        <div class="template-card-preview" style="background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%); padding: 8px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="width: 48%; height: 22px; background: rgba(15,23,42,0.12); border-radius: 4px;"></div>
+                                <div style="width: 30%; height: 18px; background: rgba(37,99,235,0.22); border-radius: 4px;"></div>
+                            </div>
+                            <div style="display: flex; gap: 5px; height: 32px;">
+                                <div style="flex: 1; background: rgba(255,255,255,0.85); border-radius: 4px; border: 1px solid #cbd5e1;"></div>
+                                <div style="flex: 1; background: rgba(255,255,255,0.85); border-radius: 4px; border: 1px solid #cbd5e1;"></div>
+                            </div>
+                        </div>
+                        <div class="template-card-title">แบบมาตรฐาน (Classic)</div>
+                        <div class="template-card-desc">หน้าตาเดิม เลือกเปลี่ยนภาพพื้นหลังได้ 3 แบบ</div>
+                    </button>
+                    <button type="button" class="template-card" data-template="modern_ptt" onclick="selectReportTemplate('modern_ptt')">
+                        <div class="template-card-preview" style="background: linear-gradient(160deg, #eff6ff 0%, #ffffff 100%); display: flex; flex-direction: column; justify-content: space-between;">
+                            <div style="height: 22px; background: linear-gradient(90deg, #ffffff 0%, #dbeafe 45%, #0284c7 100%); border-bottom: 2px solid #0284c7; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px;">
+                                <div style="width: 38px; height: 12px; border-radius: 99px; background: #0f2957;"></div>
+                            </div>
+                            <div style="display: flex; gap: 3px; padding: 0 6px;">
+                                <div style="flex: 1; height: 10px; background: white; border: 1px solid #bfdbfe; border-radius: 3px;"></div>
+                                <div style="flex: 1; height: 10px; background: white; border: 1px solid #bfdbfe; border-radius: 3px;"></div>
+                                <div style="flex: 1; height: 10px; background: white; border: 1px solid #bfdbfe; border-radius: 3px;"></div>
+                            </div>
+                            <div style="display: flex; gap: 4px; padding: 0 6px 6px; height: 30px;">
+                                <div style="flex: 1.5; background: #e2e8f0; border: 1.5px solid #2563eb; border-radius: 4px;"></div>
+                                <div style="flex: 1; background: #e2e8f0; border: 1.5px solid #2563eb; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div class="template-card-title">แบบ Modern PTT (ใหม่)</div>
+                        <div class="template-card-desc">หัวรายงานรูปแพลนท์ + การ์ดข้อมูล 5 ช่อง + กรอบรูปขอบมนสีน้ำเงิน</div>
+                    </button>
+                </div>
+
+                <div id="classicBgSection" class="bg-section-divider">
+                    <div class="bg-section-subtitle">
+                        <i class="fas fa-image text-indigo-600"></i> เลือกภาพพื้นหลัง (สำหรับแบบมาตรฐาน)
+                    </div>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
                     <div class="bg-option active" data-bg="pttp.png" onclick="changeBackground('pttp.png', this)">
                         <img src="pttp.png" alt="พื้นหลัง 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
                         <div class="bg-label">พื้นหลัง 1</div>
@@ -1699,6 +1929,7 @@
                         <img src="data:image/webp;base64,UklGRiwEAABXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgIAADBCAJ0BKtAClQE+USiSRyOioaEgCABwCglpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+sAAA/v/v0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" alt="พื้นหลัง 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
                         <div class="bg-label">พื้นหลัง 3</div>
                     </div>
+                </div>
                 </div>
             </div>
             <div class="editor-modal-footer">
@@ -1841,9 +2072,12 @@
         let isExporting = false; // ซ่อนกรอบ placeholder และปุ่มควบคุมตอน Save / ส่ง Teams
         let currentLayout = 'auto'; // Layout ปัจจุบัน
         let currentLayoutFit = 'cover'; // 'cover' = เต็มกรอบ, 'contain' = เห็นครบทั้งรูป
+        let currentReportTemplate = 'classic'; // 'classic' | 'modern_ptt'
         let overlayImages = []; // รูป Overlay ล่างซ้าย (สูงสุด 5 รูป)
         let backgroundImage = null; // เก็บภาพพื้นหลัง
         let logoImage = null; // เก็บรูปโลโก้
+        let plantBannerImage = null; // รูปแพลนท์ด้านบนสำหรับ Modern PTT Template
+        const PLANT_BANNER_DATA_URI = 'data:image/jpeg;base64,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';
 
         // รายการ Layout การจัดวางรูปภาพ
         const PHOTO_LAYOUTS = [
@@ -2149,9 +2383,14 @@
 
             const badgeBg = document.getElementById('badgeBg');
             if (badgeBg) {
-                const activeBg = document.querySelector('#modalBg .bg-option.active .bg-label');
-                badgeBg.textContent = activeBg ? activeBg.textContent.trim() : 'พื้นหลัง 1';
-                badgeBg.className = 'editor-launcher-badge info';
+                if (currentReportTemplate === 'modern_ptt') {
+                    badgeBg.textContent = 'Modern PTT';
+                    badgeBg.className = 'editor-launcher-badge filled';
+                } else {
+                    const activeBg = document.querySelector('#modalBg .bg-option.active .bg-label');
+                    badgeBg.textContent = activeBg ? activeBg.textContent.trim() : 'พื้นหลัง 1';
+                    badgeBg.className = 'editor-launcher-badge info';
+                }
             }
 
             const badgeLayout = document.getElementById('badgeLayout');
@@ -2267,6 +2506,21 @@
             bgImg.src = imageSrc; // ชื่อไฟล์ภาพพื้นหลัง
         }
         
+        // ฟังก์ชันเลือกหน้าตารีพอร์ต (Classic / Modern PTT)
+        function selectReportTemplate(templateId) {
+            currentReportTemplate = templateId === 'modern_ptt' ? 'modern_ptt' : 'classic';
+            document.querySelectorAll('.template-card').forEach((card) => {
+                card.classList.toggle('active', card.getAttribute('data-template') === currentReportTemplate);
+            });
+            const classicBgSec = document.getElementById('classicBgSection');
+            if (classicBgSec) {
+                classicBgSec.style.opacity = currentReportTemplate === 'modern_ptt' ? '0.55' : '1';
+            }
+            layoutAndSetMainImages(rawMainImages);
+            updateLauncherBadges();
+        }
+        window.selectReportTemplate = selectReportTemplate;
+
         // ฟังก์ชันเปลี่ยนภาพพื้นหลัง
         function changeBackground(imageSrc, element) {
             // ลบ active จากทุก option
@@ -2275,11 +2529,35 @@
             // เพิ่ม active ให้ option ที่เลือก
             element.classList.add('active');
             
+            // หากกำลังใช้ Modern PTT อยู่และผู้ใช้กดเลือกพื้นหลัง Classic ให้สลับกลับเป็น Classic
+            if (currentReportTemplate !== 'classic') {
+                currentReportTemplate = 'classic';
+                document.querySelectorAll('.template-card').forEach((card) => {
+                    card.classList.toggle('active', card.getAttribute('data-template') === 'classic');
+                });
+                const classicBgSec = document.getElementById('classicBgSection');
+                if (classicBgSec) classicBgSec.style.opacity = '1';
+                layoutAndSetMainImages(rawMainImages);
+            }
+            
             // โหลดภาพพื้นหลังใหม่
             loadBackgroundImage(imageSrc);
             updateLauncherBadges();
         }
         
+        // โหลดรูปแพลนท์สำหรับหัวรายงาน Modern PTT
+        function loadPlantBannerImage() {
+            if (!PLANT_BANNER_DATA_URI || PLANT_BANNER_DATA_URI.startsWith('__')) return;
+            const pImg = new Image();
+            pImg.onload = function() {
+                plantBannerImage = pImg;
+                if (currentReportTemplate === 'modern_ptt') {
+                    redrawCanvas();
+                }
+            };
+            pImg.src = PLANT_BANNER_DATA_URI;
+        }
+
         // โหลดรูปโลโก้
         function loadLogoImage() {
             const logoImg = new Image();
@@ -2293,9 +2571,10 @@
             logoImg.src = 'logoptt.png'; // ชื่อไฟล์รูปโลโก้
         }
         
-        // เรียกใช้ฟังก์ชันโหลดภาพพื้นหลังและโลโก้
+        // เรียกใช้ฟังก์ชันโหลดภาพพื้นหลัง, โลโก้ และรูปแพลนท์
         loadBackgroundImage();
         loadLogoImage();
+        loadPlantBannerImage();
 
         function getCanvasCoordinates(e) {
             const rect = canvas.getBoundingClientRect();
@@ -2321,43 +2600,509 @@
             };
         }
 
+        // Helper วาดสี่เหลี่ยมมุมโค้ง (รองรับทุกเบราว์เซอร์)
+        function traceRoundedRect(c, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            c.beginPath();
+            c.moveTo(x + radius, y);
+            c.lineTo(x + w - radius, y);
+            c.quadraticCurveTo(x + w, y, x + w, y + radius);
+            c.lineTo(x + w, y + h - radius);
+            c.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            c.lineTo(x + radius, y + h);
+            c.quadraticCurveTo(x, y + h, x, y + h - radius);
+            c.lineTo(x, y + radius);
+            c.quadraticCurveTo(x, y, x + radius, y);
+            c.closePath();
+        }
+
+        // Helper แบ่งบรรทัดข้อความพร้อมจำกัดจำนวนบรรทัดสูงสุด
+        function wrapTextLines(text, maxWidth, maxLines = 3) {
+            if (!text) return [];
+            const rawLines = String(text).split(/\r?\n/);
+            const lines = [];
+            for (const raw of rawLines) {
+                const words = raw.split(' ');
+                let current = '';
+                for (const word of words) {
+                    const test = current ? current + ' ' + word : word;
+                    if (ctx.measureText(test).width > maxWidth && current) {
+                        lines.push(current);
+                        current = word;
+                    } else {
+                        current = test;
+                    }
+                    while (ctx.measureText(current).width > maxWidth && current.length > 1) {
+                        let cut = current.length - 1;
+                        while (cut > 1 && ctx.measureText(current.slice(0, cut)).width > maxWidth) {
+                            cut--;
+                        }
+                        lines.push(current.slice(0, cut));
+                        current = current.slice(cut);
+                    }
+                }
+                if (current) lines.push(current);
+            }
+            if (lines.length > maxLines) {
+                const trimmed = lines.slice(0, maxLines);
+                let last = trimmed[maxLines - 1];
+                while (last.length > 1 && ctx.measureText(last + '...').width > maxWidth) {
+                    last = last.slice(0, -1);
+                }
+                trimmed[maxLines - 1] = last + '...';
+                return trimmed;
+            }
+            return lines;
+        }
+
+        // วาดพื้นหลัง, หัวรายงานรูปแพลนท์, การ์ดข้อมูล 5 ช่อง และแถบล่าง สำหรับ Modern PTT Template
+        function drawModernPttBackdropAndHeader() {
+            const W = canvas.width;
+            const H = canvas.height;
+            const headerH = 226;
+
+            // 1. พื้นหลังหน้ากระดาษโทนฟ้า-ขาว Modern Corporate
+            const pageGrad = ctx.createLinearGradient(0, 0, W, H);
+            pageGrad.addColorStop(0, '#eef6ff');
+            pageGrad.addColorStop(0.45, '#ffffff');
+            pageGrad.addColorStop(1, '#e5f1ff');
+            ctx.fillStyle = pageGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. แถบหัวรายงานฝั่งซ้าย (ขาว -> ฟ้าอ่อน)
+            ctx.save();
+            const leftHeadGrad = ctx.createLinearGradient(0, 0, 1400, 0);
+            leftHeadGrad.addColorStop(0, '#ffffff');
+            leftHeadGrad.addColorStop(0.65, '#f0f7ff');
+            leftHeadGrad.addColorStop(1, '#cce7ff');
+            ctx.fillStyle = leftHeadGrad;
+            ctx.fillRect(0, 0, W, headerH);
+
+            // 3. ฝั่งขวา: ภาพแพลนท์โรงแยกก๊าซในกรอบเฉียงโค้งมน + ไล่สีน้ำเงิน PTT
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(1370, 0);
+            ctx.lineTo(W, 0);
+            ctx.lineTo(W, headerH);
+            ctx.lineTo(1210, headerH);
+            ctx.quadraticCurveTo(1275, headerH * 0.55, 1370, 0);
+            ctx.closePath();
+            ctx.clip();
+
+            // พื้นฟ้าเข้มฝั่งขวา
+            const rightSkyGrad = ctx.createLinearGradient(1210, 0, W, 0);
+            rightSkyGrad.addColorStop(0, '#38bdf8');
+            rightSkyGrad.addColorStop(0.55, '#0284c7');
+            rightSkyGrad.addColorStop(1, '#0369a1');
+            ctx.fillStyle = rightSkyGrad;
+            ctx.fillRect(1200, 0, W - 1200, headerH);
+
+            // วาดรูปแพลนท์โรงแยกก๊าซ (cover พอดีความสูง header)
+            if (plantBannerImage) {
+                const pRatio = plantBannerImage.width / plantBannerImage.height;
+                const drawH = headerH;
+                const drawW = drawH * pRatio;
+                const drawX = 1235;
+                ctx.drawImage(plantBannerImage, drawX, 0, drawW, drawH);
+
+                // ไล่สีกลมกลืนด้านขวารูปแพลนท์เข้าสู่ป้าย SAP No.
+                const fadeRight = ctx.createLinearGradient(drawX + drawW - 180, 0, drawX + drawW + 60, 0);
+                fadeRight.addColorStop(0, 'rgba(2, 132, 199, 0)');
+                fadeRight.addColorStop(0.75, 'rgba(2, 132, 199, 0.85)');
+                fadeRight.addColorStop(1, 'rgba(3, 105, 161, 1)');
+                ctx.fillStyle = fadeRight;
+                ctx.fillRect(drawX + drawW - 180, 0, W - (drawX + drawW - 180), headerH);
+            }
+            ctx.restore();
+
+            // 4. เส้นริบบิ้นเฉียงสีน้ำเงินตัดระหว่างฝั่งซ้ายกับรูปแพลนท์ (clip ให้อยู่ในกรอบ header)
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, W, headerH);
+            ctx.clip();
+            const ribbonGrad = ctx.createLinearGradient(1210, headerH, 1380, 0);
+            ribbonGrad.addColorStop(0, '#0284c7');
+            ribbonGrad.addColorStop(0.5, '#2563eb');
+            ribbonGrad.addColorStop(1, '#38bdf8');
+            ctx.strokeStyle = ribbonGrad;
+            ctx.lineWidth = 22;
+            ctx.beginPath();
+            ctx.moveTo(1376, -8);
+            ctx.quadraticCurveTo(1280, headerH * 0.55, 1214, headerH + 8);
+            ctx.stroke();
+
+            // เส้นไฮไลต์ขาวบางๆ ข้างริบบิ้น
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(1360, -8);
+            ctx.quadraticCurveTo(1264, headerH * 0.55, 1198, headerH + 8);
+            ctx.stroke();
+            ctx.restore();
+
+            // 5. แถบเส้นขอบล่างของ Header
+            const barGrad = ctx.createLinearGradient(0, 0, W, 0);
+            barGrad.addColorStop(0, '#0ea5e9');
+            barGrad.addColorStop(0.5, '#0284c7');
+            barGrad.addColorStop(1, '#1d4ed8');
+            ctx.fillStyle = barGrad;
+            ctx.fillRect(0, headerH - 8, W, 8);
+
+            // 6. โลโก้ PTT ฝั่งซ้าย
+            if (logoImage) {
+                const maxW = 285;
+                const maxH = 148;
+                const ratio = logoImage.width / logoImage.height;
+                let lw, lh;
+                if (ratio > maxW / maxH) {
+                    lw = maxW;
+                    lh = maxW / ratio;
+                } else {
+                    lh = maxH;
+                    lw = maxH * ratio;
+                }
+                const lx = 48;
+                const ly = (headerH - 8 - lh) / 2;
+                ctx.drawImage(logoImage, lx, ly, lw, lh);
+            }
+
+            // เส้นคั่นแนวตั้งหลังโลโก้ PTT
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(356, 44);
+            ctx.lineTo(356, headerH - 44);
+            ctx.stroke();
+
+            // 7. ชื่อรายงาน Operation Report + คำขวัญ
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#142359';
+            ctx.font = 'italic bold 82px Inter';
+            ctx.fillText('Operation Report', 384, 122);
+
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'italic 600 28px Inter';
+            ctx.fillText('Safe Operation  •  Reliable Supply  •  Sustainable Future', 386, 172);
+
+            // 8. ป้ายแคปซูล SAP No. มุมขวาบน
+            const sapNo = document.getElementById('sapNoInput').value || '-';
+            const pillW = 456;
+            const pillH = 128;
+            const pillX = W - pillW - 44;
+            const pillY = (headerH - 8 - pillH) / 2;
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(12, 36, 84, 0.38)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 8;
+            const pillGrad = ctx.createLinearGradient(pillX, pillY, pillX + pillW, pillY + pillH);
+            pillGrad.addColorStop(0, '#0d2659');
+            pillGrad.addColorStop(1, '#153b80');
+            traceRoundedRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+            ctx.fillStyle = pillGrad;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            traceRoundedRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // ไอคอนคลิปบอร์ดในป้าย SAP No.
+            const icX = pillX + 36;
+            const icY = pillY + 28;
+            ctx.fillStyle = '#ffffff';
+            traceRoundedRect(ctx, icX, icY + 8, 54, 64, 8);
+            ctx.fill();
+            traceRoundedRect(ctx, icX + 14, icY, 26, 14, 5);
+            ctx.fill();
+            ctx.strokeStyle = '#0d2659';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(icX + 12, icY + 30);
+            ctx.lineTo(icX + 42, icY + 30);
+            ctx.moveTo(icX + 12, icY + 44);
+            ctx.lineTo(icX + 36, icY + 44);
+            ctx.moveTo(icX + 12, icY + 58);
+            ctx.lineTo(icX + 30, icY + 58);
+            ctx.stroke();
+
+            // วงกลมติ๊กถูกสีน้ำเงินมุมล่างขวาของคลิปบอร์ด
+            ctx.fillStyle = '#0ea5e9';
+            ctx.beginPath();
+            ctx.arc(icX + 46, icY + 58, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(icX + 39, icY + 58);
+            ctx.lineTo(icX + 44, icY + 63);
+            ctx.lineTo(icX + 54, icY + 52);
+            ctx.stroke();
+
+            // ข้อความ SAP No. และตัวเลขสีเหลืองทอง
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#dbeafe';
+            ctx.font = 'bold 28px Inter';
+            ctx.fillText('SAP No.', pillX + 114, pillY + 52);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 46px Inter';
+            ctx.fillText(sapNo, pillX + 114, pillY + 104);
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        // วาดแถบการ์ดข้อมูล 5 ช่อง และส่วนท้าย Report by / Shift สำหรับ Modern PTT
+        function drawModernPttInfoAndFooter() {
+            const W = canvas.width;
+            const H = canvas.height;
+
+            const plant = document.getElementById('areaInput').value || '-';
+            const areaText = document.getElementById('areaTextInput').value || '-';
+            const titleJob = document.getElementById('titleJobInput').value || '-';
+            const jobDescription = document.getElementById('titleJopInput').value || '-';
+            const dateValue = document.getElementById('dateInput').value;
+            let dateStr = '-';
+            if (dateValue) {
+                const dp = dateValue.split('-');
+                if (dp.length === 3) dateStr = `${dp[2]}/${dp[1]}/${dp[0]}`;
+            }
+
+            // 5 การ์ดข้อมูล
+            const rowY = 248;
+            const cardH = 132;
+            const gap = 20;
+            const cards = [
+                { label: 'Plant', value: plant, width: 345, icon: 'plant' },
+                { label: 'Area', value: areaText, width: 245, icon: 'pin' },
+                { label: 'Title job', value: titleJob, width: 645, icon: 'job' },
+                { label: 'Date', value: dateStr, width: 325, icon: 'date' },
+                { label: 'Job description', value: jobDescription, width: 648, icon: 'desc' }
+            ];
+
+            let cx = 56;
+            cards.forEach((card) => {
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 58, 122, 0.08)';
+                ctx.shadowBlur = 16;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 5;
+                traceRoundedRect(ctx, cx, rowY, card.width, cardH, 20);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                traceRoundedRect(ctx, cx, rowY, card.width, cardH, 20);
+                ctx.strokeStyle = '#cfe2ff';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // กล่องไอคอนสีฟ้าอ่อนด้านซ้าย
+                const ibSize = 62;
+                const ibX = cx + 18;
+                const ibY = rowY + (cardH - ibSize) / 2;
+                traceRoundedRect(ctx, ibX, ibY, ibSize, ibSize, 14);
+                ctx.fillStyle = '#e0f2fe';
+                ctx.fill();
+
+                // วาดไอคอนเวกเตอร์แบบเรียบหรู
+                const ix = ibX + ibSize / 2;
+                const iy = ibY + ibSize / 2;
+                ctx.fillStyle = '#0369a1';
+                ctx.strokeStyle = '#0369a1';
+                ctx.lineWidth = 3.5;
+                if (card.icon === 'plant') {
+                    ctx.beginPath();
+                    ctx.moveTo(ix - 16, iy + 14);
+                    ctx.lineTo(ix - 16, iy - 4);
+                    ctx.lineTo(ix - 4, iy + 2);
+                    ctx.lineTo(ix - 4, iy - 6);
+                    ctx.lineTo(ix + 6, iy + 2);
+                    ctx.lineTo(ix + 6, iy - 14);
+                    ctx.lineTo(ix + 16, iy - 14);
+                    ctx.lineTo(ix + 16, iy + 14);
+                    ctx.closePath();
+                    ctx.fill();
+                } else if (card.icon === 'pin') {
+                    ctx.beginPath();
+                    ctx.arc(ix, iy - 4, 11, Math.PI, 0, false);
+                    ctx.lineTo(ix, iy + 16);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.beginPath();
+                    ctx.arc(ix, iy - 4, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (card.icon === 'job') {
+                    traceRoundedRect(ctx, ix - 15, iy - 7, 30, 22, 4);
+                    ctx.fill();
+                    ctx.strokeRect(ix - 7, iy - 13, 14, 7);
+                } else if (card.icon === 'date') {
+                    traceRoundedRect(ctx, ix - 14, iy - 11, 28, 25, 4);
+                    ctx.stroke();
+                    ctx.fillRect(ix - 14, iy - 11, 28, 8);
+                    ctx.fillRect(ix - 8, iy - 16, 4, 7);
+                    ctx.fillRect(ix + 4, iy - 16, 4, 7);
+                } else {
+                    traceRoundedRect(ctx, ix - 12, iy - 15, 24, 30, 4);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(ix - 6, iy - 4);
+                    ctx.lineTo(ix + 6, iy - 4);
+                    ctx.moveTo(ix - 6, iy + 4);
+                    ctx.lineTo(ix + 6, iy + 4);
+                    ctx.moveTo(ix - 6, iy + 11);
+                    ctx.lineTo(ix + 2, iy + 11);
+                    ctx.stroke();
+                }
+
+                // Label + Value
+                const tx = ibX + ibSize + 16;
+                const maxTextW = card.width - (ibSize + 50);
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#1e40af';
+                ctx.font = 'bold 23px Inter';
+                ctx.fillText(card.label, tx, rowY + 38);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 28px Inter';
+                const valLines = wrapTextLines(card.value, maxTextW, 2);
+                valLines.forEach((line, li) => {
+                    ctx.fillText(line, tx, rowY + 76 + (li * 34));
+                });
+
+                ctx.restore();
+                cx += card.width + gap;
+            });
+
+            // แถบคลื่นสีน้ำเงินมุมขวาล่าง
+            ctx.save();
+            const waveGrad = ctx.createLinearGradient(W - 640, H - 36, W, H);
+            waveGrad.addColorStop(0, '#0ea5e9');
+            waveGrad.addColorStop(1, '#1d4ed8');
+            ctx.fillStyle = waveGrad;
+            ctx.beginPath();
+            ctx.moveTo(W - 600, H);
+            ctx.quadraticCurveTo(W - 540, H - 32, W - 440, H - 32);
+            ctx.lineTo(W, H - 32);
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            // ป้าย Report by / Shift มุมขวาล่าง
+            const reportBy = document.getElementById('reportByInput').value;
+            const shift = document.getElementById('shiftInput').value;
+            if (reportBy || shift) {
+                let bottomText = '';
+                if (reportBy) bottomText += 'Report by : ' + reportBy;
+                if (shift) {
+                    if (bottomText) bottomText += '   ';
+                    bottomText += shift;
+                }
+
+                ctx.save();
+                ctx.font = 'bold 34px Inter';
+                const textW = ctx.measureText(bottomText).width;
+                const badgeW = textW + 108;
+                const badgeH = 74;
+                const badgeX = W - badgeW - 56;
+                const badgeY = H - badgeH - 46;
+
+                ctx.shadowColor = 'rgba(37, 99, 235, 0.16)';
+                ctx.shadowBlur = 16;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 5;
+                traceRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 20);
+                ctx.fillStyle = '#e0f2fe';
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                traceRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 20);
+                ctx.strokeStyle = '#93c5fd';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // ไอคอนโล่ติ๊กถูกด้านซ้ายป้าย
+                const sx = badgeX + 38;
+                const sy = badgeY + badgeH / 2;
+                ctx.fillStyle = '#0f2957';
+                ctx.beginPath();
+                ctx.moveTo(sx, sy - 18);
+                ctx.lineTo(sx + 16, sy - 12);
+                ctx.lineTo(sx + 16, sy + 2);
+                ctx.quadraticCurveTo(sx + 16, sy + 14, sx, sy + 20);
+                ctx.quadraticCurveTo(sx - 16, sy + 14, sx - 16, sy + 2);
+                ctx.lineTo(sx - 16, sy - 12);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(sx - 7, sy);
+                ctx.lineTo(sx - 1, sy + 6);
+                ctx.lineTo(sx + 8, sy - 5);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f2957';
+                ctx.font = 'bold 34px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText(bottomText, badgeX + 74, badgeY + 49);
+                ctx.restore();
+            }
+        }
+
         function redrawCanvas() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isModern = currentReportTemplate === 'modern_ptt';
             
-            // วาดภาพพื้นหลังก่อน (ถ้ามี)
-            if (backgroundImage) {
-                // วาดภาพพื้นหลังให้เต็ม canvas
-                ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
+            if (isModern) {
+                drawModernPttBackdropAndHeader();
             } else {
-                // ถ้าไม่มีภาพพื้นหลัง ใช้สีเทาอ่อนแทน
-                ctx.fillStyle = '#F5F5F5';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-            
-            // วาดรูปโลโก้ (ถ้ามี) - อยู่ด้านบนสุด ชิดขวา
-            if (logoImage) {
-                // คำนวณขนาดโลโก้ (ปรับขนาดเป็น 2 เท่า)
-                const logoMaxWidth = 320; // 160 * 2
-                const logoMaxHeight = 160; // 80 * 2
-                const logoRatio = logoImage.width / logoImage.height;
-                
-                let logoWidth, logoHeight;
-                if (logoRatio > logoMaxWidth / logoMaxHeight) {
-                    logoWidth = logoMaxWidth;
-                    logoHeight = logoMaxWidth / logoRatio;
+                // วาดภาพพื้นหลังก่อน (ถ้ามี)
+                if (backgroundImage) {
+                    // วาดภาพพื้นหลังให้เต็ม canvas
+                    ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
                 } else {
-                    logoHeight = logoMaxHeight;
-                    logoWidth = logoMaxHeight * logoRatio;
+                    // ถ้าไม่มีภาพพื้นหลัง ใช้สีเทาอ่อนแทน
+                    ctx.fillStyle = '#F5F5F5';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
                 }
                 
-                // วาดโลโก้ที่มุมขวาบน
-                const logoX = canvas.width - logoWidth - 40; // ห่างขอบขวา 40px (20 * 2)
-                const logoY = window.logoStartY !== undefined ? window.logoStartY : 26; // อยู่ด้านบนสุด
-                
-                // เพิ่มความโปร่งใสให้โลโก้เล็กน้อย (ถ้าต้องการ)
-                ctx.globalAlpha = 0.9;
-                ctx.drawImage(logoImage, logoX, logoY, logoWidth, logoHeight);
-                ctx.globalAlpha = 1.0; // รีเซ็ตความโปร่งใส
+                // วาดรูปโลโก้ (ถ้ามี) - อยู่ด้านบนสุด ชิดขวา
+                if (logoImage) {
+                    // คำนวณขนาดโลโก้ (ปรับขนาดเป็น 2 เท่า)
+                    const logoMaxWidth = 320; // 160 * 2
+                    const logoMaxHeight = 160; // 80 * 2
+                    const logoRatio = logoImage.width / logoImage.height;
+                    
+                    let logoWidth, logoHeight;
+                    if (logoRatio > logoMaxWidth / logoMaxHeight) {
+                        logoWidth = logoMaxWidth;
+                        logoHeight = logoMaxWidth / logoRatio;
+                    } else {
+                        logoHeight = logoMaxHeight;
+                        logoWidth = logoMaxHeight * logoRatio;
+                    }
+                    
+                    // วาดโลโก้ที่มุมขวาบน
+                    const logoX = canvas.width - logoWidth - 40; // ห่างขอบขวา 40px (20 * 2)
+                    const logoY = window.logoStartY !== undefined ? window.logoStartY : 26; // อยู่ด้านบนสุด
+                    
+                    // เพิ่มความโปร่งใสให้โลโก้เล็กน้อย (ถ้าต้องการ)
+                    ctx.globalAlpha = 0.9;
+                    ctx.drawImage(logoImage, logoX, logoY, logoWidth, logoHeight);
+                    ctx.globalAlpha = 1.0; // รีเซ็ตความโปร่งใส
+                }
             }
             
             // วาดช่องว่างที่คลิกเพิ่มรูปได้ (เฉพาะโหมด Layout และไม่ได้กำลัง Export)
@@ -2366,31 +3111,42 @@
                     if (rawMainImages[slot.slotIndex]) return;
 
                     ctx.save();
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
-                    ctx.fillRect(slot.x, slot.y, slot.width, slot.height);
+                    if (isModern) {
+                        traceRoundedRect(ctx, slot.x, slot.y, slot.width, slot.height, 22);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                        ctx.fill();
+                        ctx.strokeStyle = '#3b82f6';
+                        ctx.lineWidth = 5;
+                        ctx.setLineDash([18, 12]);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    } else {
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+                        ctx.fillRect(slot.x, slot.y, slot.width, slot.height);
 
-                    ctx.strokeStyle = '#818cf8';
-                    ctx.lineWidth = 5;
-                    ctx.setLineDash([18, 12]);
-                    ctx.strokeRect(slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
-                    ctx.setLineDash([]);
+                        ctx.strokeStyle = '#818cf8';
+                        ctx.lineWidth = 5;
+                        ctx.setLineDash([18, 12]);
+                        ctx.strokeRect(slot.x + 3, slot.y + 3, slot.width - 6, slot.height - 6);
+                        ctx.setLineDash([]);
+                    }
 
                     const cx = slot.x + slot.width / 2;
                     const cy = slot.y + slot.height / 2;
                     const circleR = Math.min(48, Math.min(slot.width, slot.height) * 0.14);
 
                     // วงกลมปุ่ม +
-                    ctx.fillStyle = '#eef2ff';
+                    ctx.fillStyle = isModern ? '#dbeafe' : '#eef2ff';
                     ctx.beginPath();
                     ctx.arc(cx, cy - 26, circleR, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.strokeStyle = '#6366f1';
+                    ctx.strokeStyle = isModern ? '#2563eb' : '#6366f1';
                     ctx.lineWidth = 4;
                     ctx.stroke();
 
                     // เครื่องหมาย +
                     const plusLen = circleR * 0.45;
-                    ctx.strokeStyle = '#4f46e5';
+                    ctx.strokeStyle = isModern ? '#1d4ed8' : '#4f46e5';
                     ctx.lineWidth = 6;
                     ctx.lineCap = 'round';
                     ctx.beginPath();
@@ -2401,7 +3157,7 @@
                     ctx.stroke();
 
                     // ข้อความแนะนำ
-                    ctx.fillStyle = '#4f46e5';
+                    ctx.fillStyle = isModern ? '#1e40af' : '#4f46e5';
                     ctx.font = 'bold 34px Inter';
                     ctx.textAlign = 'center';
                     ctx.fillText('คลิกเพื่อเพิ่มรูป', cx, cy + circleR + 18);
@@ -2421,18 +3177,27 @@
 
                     // วาดเงาและพื้นหลังกรอบก่อน clip
                     ctx.save();
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+                    ctx.shadowColor = isModern ? 'rgba(15, 58, 122, 0.2)' : 'rgba(0, 0, 0, 0.25)';
                     ctx.shadowBlur = 24;
                     ctx.shadowOffsetX = 6;
                     ctx.shadowOffsetY = 6;
                     ctx.fillStyle = currentLayoutFit === 'contain' ? '#ffffff' : '#e5e7eb';
-                    ctx.fillRect(img.x, img.y, img.width, img.height);
+                    if (isModern) {
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 22);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(img.x, img.y, img.width, img.height);
+                    }
                     ctx.restore();
 
                     // Clip ให้อยู่ในช่อง Layout แล้ววาดรูป
                     ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(img.x, img.y, img.width, img.height);
+                    if (isModern) {
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 22);
+                    } else {
+                        ctx.beginPath();
+                        ctx.rect(img.x, img.y, img.width, img.height);
+                    }
                     ctx.clip();
 
                     const centerX = img.x + img.width / 2 + img.panX;
@@ -2443,26 +3208,55 @@
                     }
                     ctx.drawImage(img.image, -drawW / 2, -drawH / 2, drawW, drawH);
                     ctx.restore();
+
+                    // ขอบสีน้ำเงินมนสไตล์ Modern PTT
+                    if (isModern) {
+                        ctx.save();
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 22);
+                        ctx.strokeStyle = '#1d6fd8';
+                        ctx.lineWidth = 5;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
                 } else {
                     ctx.save();
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+                    ctx.shadowColor = isModern ? 'rgba(15, 58, 122, 0.22)' : 'rgba(0, 0, 0, 0.3)';
                     ctx.shadowBlur = 30; // 15 * 2
                     ctx.shadowOffsetX = 10; // 5 * 2
                     ctx.shadowOffsetY = 10; // 5 * 2
                     
-                    // หมุนรูปถ้ามีมุมหมุน
-                    if (img.rotation) {
-                        const centerX = img.x + img.width / 2;
-                        const centerY = img.y + img.height / 2;
-                        ctx.translate(centerX, centerY);
-                        ctx.rotate(img.rotation * Math.PI / 180);
-                        ctx.drawImage(img.image, -img.width / 2, -img.height / 2, img.width, img.height);
-                        ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
-                    } else {
+                    if (isModern && !img.rotation) {
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 20);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.save();
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 20);
+                        ctx.clip();
                         ctx.drawImage(img.image, img.x, img.y, img.width, img.height);
+                        ctx.restore();
+
+                        ctx.save();
+                        traceRoundedRect(ctx, img.x, img.y, img.width, img.height, 20);
+                        ctx.strokeStyle = '#1d6fd8';
+                        ctx.lineWidth = 5;
+                        ctx.stroke();
+                        ctx.restore();
+                    } else {
+                        // หมุนรูปถ้ามีมุมหมุน
+                        if (img.rotation) {
+                            const centerX = img.x + img.width / 2;
+                            const centerY = img.y + img.height / 2;
+                            ctx.translate(centerX, centerY);
+                            ctx.rotate(img.rotation * Math.PI / 180);
+                            ctx.drawImage(img.image, -img.width / 2, -img.height / 2, img.width, img.height);
+                            ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+                        } else {
+                            ctx.drawImage(img.image, img.x, img.y, img.width, img.height);
+                        }
+                        ctx.restore();
                     }
-                    
-                    ctx.restore();
                 }
                 
                 // วาดกรอบและปุ่มถ้ารูปนี้ถูกเลือก (ซ่อนตอน Export)
@@ -2471,7 +3265,11 @@
                 }
             });
             
-            drawTemplateData();
+            if (isModern) {
+                drawModernPttInfoAndFooter();
+            } else {
+                drawTemplateData();
+            }
             
             shapes.forEach(shape => {
                 drawShape(shape);
@@ -2485,10 +3283,11 @@
         function drawOverlayImages() {
             if (overlayImages.length === 0) return; // ถ้าไม่มีรูปก็ไม่วาดอะไร
             
-            const overlaySize = 168; // 84 * 2 (ขนาดแต่ละรูป)
+            const isModern = currentReportTemplate === 'modern_ptt';
+            const overlaySize = isModern ? 112 : 168; // ปรับขนาดให้พอดีแถบล่างในโหมด Modern PTT
             const gap = 20; // 10 * 2 (ระยะห่างระหว่างรูป)
-            const startX = 20; // 10 * 2 (ห่างจากขอบซ้าย)
-            const startY = canvas.height - overlaySize - 20; // 10 * 2 (ห่างจากขอบล่าง)
+            const startX = isModern ? 56 : 20; // ห่างจากขอบซ้าย
+            const startY = canvas.height - overlaySize - (isModern ? 24 : 20); // ห่างจากขอบล่าง
             
             overlayImages.forEach((imgData, index) => {
                 const x = startX + (overlaySize + gap) * index;
@@ -3612,9 +4411,10 @@
                 rawMainImages.pop();
             }
 
-            const canvasMargin = 80; // 40 * 2
-            const startY = 450; // ขยับขึ้นจาก 500 เพื่อให้มีระยะห่างด้านล่างไม่เบียด Report by / Shift
-            const bottomMargin = 130; // เว้นขอบล่างสำหรับข้อความ Report by / Shift
+            const isModern = currentReportTemplate === 'modern_ptt';
+            const canvasMargin = isModern ? 56 : 80; // ระยะขอบซ้าย-ขวา
+            const startY = isModern ? 404 : 450; // ตำแหน่งเริ่มพื้นที่รูปภาพ
+            const bottomMargin = isModern ? 148 : 130; // เว้นขอบล่างสำหรับข้อความ Report by / Shift
             const maxHeight = canvas.height - startY - bottomMargin;
             const maxWidth = canvas.width - (canvasMargin * 2);
 
