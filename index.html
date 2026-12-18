@@ -178,6 +178,19 @@
             transform: scale(0.985);
         }
         
+        .step-btn.dock-receive {
+            animation: macDockReceive 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+        
+        @keyframes macDockReceive {
+            0% { transform: scale(1); }
+            45% { transform: scale(0.94); }
+            75% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
         .step-btn-left {
             display: flex;
             align-items: center;
@@ -2755,17 +2768,22 @@
             return { rot, drawW, drawH, maxPanX, maxPanY };
         }
 
-        // ควบคุม Modal พร้อมเอฟเฟคย่อ-ขยายแบบ macOS (Zoom from trigger button)
+        // ควบคุม Modal พร้อมเอฟเฟคย่อหน้าต่างลง Sidebar แบบ macOS Minimize (Scale Effect)
         const modalTriggerMap = {};
+        const modalAnimMap = {};
+
+        function getModalTargetButton(modalId, triggerEl = null) {
+            return triggerEl || modalTriggerMap[modalId] || document.querySelector(`.step-btn[data-modal="${modalId}"]`);
+        }
 
         function getModalOriginDelta(modal, triggerEl) {
             const card = modal.querySelector('.editor-modal-card');
             if (!card) return { dx: 0, dy: 0 };
-            const targetBtn = triggerEl || modalTriggerMap[modal.id] || document.querySelector(`.step-btn[data-modal="${modal.id}"]`);
-            if (!targetBtn) return { dx: 0, dy: 24 };
+            const targetBtn = getModalTargetButton(modal.id, triggerEl);
+            if (!targetBtn) return { dx: -260, dy: 0 };
             const btnRect = targetBtn.getBoundingClientRect();
             const cardRect = card.getBoundingClientRect();
-            if (btnRect.width === 0 || cardRect.width === 0) return { dx: 0, dy: 24 };
+            if (btnRect.width === 0 || cardRect.width === 0) return { dx: -260, dy: 0 };
             const btnCx = btnRect.left + btnRect.width / 2;
             const btnCy = btnRect.top + btnRect.height / 2;
             const cardCx = cardRect.left + cardRect.width / 2;
@@ -2784,27 +2802,38 @@
             }
             const card = modal.querySelector('.editor-modal-card');
 
+            // ยกเลิก animation เก่าถ้ามีค้างอยู่
+            if (modalAnimMap[modalId]) {
+                modalAnimMap[modalId].cancel();
+                modalAnimMap[modalId] = null;
+            }
+
             modal.classList.remove('hidden', 'is-visible');
             document.body.style.overflow = 'hidden';
 
-            if (card) {
-                card.classList.remove('mac-opening', 'mac-closing');
-                card.style.transition = 'none';
+            if (card && typeof card.animate === 'function') {
                 card.style.transform = 'none';
-                card.style.opacity = '0';
-
+                card.style.opacity = '1';
                 const { dx, dy } = getModalOriginDelta(modal, triggerEl);
-                card.style.transform = `translate(${dx}px, ${dy}px) scale(0.16)`;
-                // Force reflow so browser registers starting transform
-                void card.offsetWidth;
 
-                card.style.transition = '';
-                card.classList.add('mac-opening');
-                requestAnimationFrame(() => {
-                    modal.classList.add('is-visible');
-                    card.style.transform = 'translate(0px, 0px) scale(1)';
-                    card.style.opacity = '1';
+                requestAnimationFrame(() => modal.classList.add('is-visible'));
+
+                const anim = card.animate([
+                    { transform: `translate(${dx}px, ${dy}px) scale(0.05)`, opacity: 0.15, offset: 0 },
+                    { transform: `translate(${Math.round(dx * 0.45)}px, ${Math.round(dy * 0.45)}px) scale(0.55)`, opacity: 0.96, offset: 0.35 },
+                    { transform: 'translate(0px, 0px) scale(1)', opacity: 1, offset: 1 }
+                ], {
+                    duration: 360,
+                    easing: 'cubic-bezier(0.2, 0.85, 0.25, 1)',
+                    fill: 'forwards'
                 });
+                modalAnimMap[modalId] = anim;
+                anim.onfinish = () => {
+                    card.style.transform = '';
+                    card.style.opacity = '';
+                    anim.cancel();
+                    if (modalAnimMap[modalId] === anim) modalAnimMap[modalId] = null;
+                };
             } else {
                 requestAnimationFrame(() => modal.classList.add('is-visible'));
             }
@@ -2815,25 +2844,48 @@
             const modal = document.getElementById(modalId);
             if (!modal || modal.classList.contains('hidden')) return;
             const card = modal.querySelector('.editor-modal-card');
+            const targetBtn = getModalTargetButton(modalId);
 
-            if (card) {
-                const { dx, dy } = getModalOriginDelta(modal, modalTriggerMap[modalId]);
-                card.classList.remove('mac-opening');
-                card.classList.add('mac-closing');
+            if (modalAnimMap[modalId]) {
+                modalAnimMap[modalId].cancel();
+                modalAnimMap[modalId] = null;
+            }
+
+            if (card && typeof card.animate === 'function') {
+                const { dx, dy } = getModalOriginDelta(modal, targetBtn);
                 modal.classList.remove('is-visible');
-                card.style.transform = `translate(${dx}px, ${dy}px) scale(0.16)`;
-                card.style.opacity = '0';
 
-                setTimeout(() => {
+                // macOS Scale Effect: คงความชัดเจนของหน้าต่างไว้ขณะย่อและลอยเข้าปุ่มใน Sidebar
+                const anim = card.animate([
+                    { transform: 'translate(0px, 0px) scale(1)', opacity: 1, offset: 0 },
+                    { transform: `translate(${Math.round(dx * 0.78)}px, ${Math.round(dy * 0.78)}px) scale(0.24)`, opacity: 0.92, offset: 0.72 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(0.04)`, opacity: 0, offset: 1 }
+                ], {
+                    duration: 340,
+                    easing: 'cubic-bezier(0.32, 0, 0.2, 1)',
+                    fill: 'forwards'
+                });
+                modalAnimMap[modalId] = anim;
+                anim.onfinish = () => {
                     modal.classList.add('hidden');
-                    card.classList.remove('mac-closing');
                     card.style.transform = '';
                     card.style.opacity = '';
+                    anim.cancel();
+                    if (modalAnimMap[modalId] === anim) modalAnimMap[modalId] = null;
+
+                    // จังหวะรับหน้าต่างลง Sidebar เหมือน Dock ของ macOS
+                    if (targetBtn) {
+                        targetBtn.classList.remove('dock-receive');
+                        void targetBtn.offsetWidth;
+                        targetBtn.classList.add('dock-receive');
+                        setTimeout(() => targetBtn.classList.remove('dock-receive'), 300);
+                    }
+
                     const anyOpen = document.querySelector('.editor-modal-backdrop:not(.hidden)');
                     if (!anyOpen) {
                         document.body.style.overflow = '';
                     }
-                }, 240);
+                };
             } else {
                 modal.classList.remove('is-visible');
                 modal.classList.add('hidden');
