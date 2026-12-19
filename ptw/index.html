@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTW — Permit Proof (บันทึก Work Permit 1-Click)</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=4">
+  <link rel="apple-touch-icon" sizes="512x512" href="../icon.png?v=4">
+  <link rel="stylesheet" href="webapp.css">
+</head>
+<body>
+  <div class="page">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">✓</div>
+          <div>
+            <h1>Permit Proof</h1>
+            <p>GSP Daily Report → PTW Monitoring (1-Click)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a href="../index.html" class="link-pill" style="background: rgba(255,255,255,0.22); font-weight: 700;">← หน้าหลัก</a>
+          <a href="../operation-report.html" class="link-pill">Operation Report</a>
+          <a
+            href="https://gspdailyreport.pttplc.com/DailyReport/Index"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-pill"
+          >เปิดหน้า Report ↗</a>
+          <a
+            href="https://ptt-gsp.github.io/PTW-Monitoring/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-pill"
+          >เปิดหน้า PTW ↗</a>
+          <a
+            href="https://pttplc-my.sharepoint.com/:f:/p/490047/IgDiOiOmJUm9R5PREWmUMHTCAUtDiuiC1Z0zDKhyUgnCTCA?e=0bgPFC"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-pill link-pill-onedrive"
+          >OneDrive (Permit_proof) ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- CARD 1: SETTINGS -->
+      <section class="card" aria-labelledby="settings-title">
+        <div class="card-head">
+          <div>
+            <h2 id="settings-title">1. ข้อมูลผู้ตรวจประเมิน</h2>
+            <p class="card-sub">กรอกหรือเลือกครั้งเดียว ระบบจำค่าให้อัตโนมัติในเบราว์เซอร์</p>
+          </div>
+          <span id="save-badge" class="badge badge-success" aria-live="polite">จำค่าอัตโนมัติ</span>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="work-area">พื้นที่ปฏิบัติงาน <span class="req">*</span></label>
+            <select id="work-area" class="control" required></select>
+          </div>
+
+          <div class="field">
+            <label for="auditor-dept">หน่วยงานผู้ตรวจประเมิน <span class="req">*</span></label>
+            <select id="auditor-dept" class="control" required></select>
+            <span id="dept-hint" class="hint"></span>
+          </div>
+
+          <div class="field">
+            <label for="auditor-name">ชื่อผู้ตรวจประเมิน <span class="req">*</span></label>
+            <input
+              type="text"
+              id="auditor-name"
+              class="control"
+              placeholder="ระบุชื่อผู้ตรวจประเมิน"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="audit-date">วันที่ตรวจประเมิน <span class="req">*</span></label>
+            <input type="date" id="audit-date" class="control" required>
+          </div>
+        </div>
+
+        <div class="options-bar">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="is-ta">
+            <span>ใบอนุญาตทำงานตรวจช่วงซ่อมบำรุงใหญ่ (TA)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- CARD 2: IMPORT FROM REPORT -->
+      <section class="card" aria-labelledby="import-title">
+        <div class="card-head">
+          <div>
+            <h2 id="import-title">2. นำเข้าข้อมูล Work Permit จากหน้า Report</h2>
+            <p class="card-sub">
+              ไปที่หน้า Report แท็บ <strong>Work Permit</strong> → ลากคลุมตารางกด <code>Ctrl+C</code> (หรือ <code>Cmd+C</code>) แล้วกดวางด้านล่างได้เลย <strong>(ระบบจะกรองดึงเฉพาะสถานะ Close เท่านั้น)</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="import-actions">
+          <button type="button" id="btn-paste-clipboard" class="btn btn-primary">
+            วางข้อมูลจาก Clipboard
+          </button>
+          <button type="button" id="btn-parse-text" class="btn btn-secondary">
+            ตรวจสอบข้อความที่วาง
+          </button>
+          <button type="button" id="btn-clear-paste" class="btn btn-ghost">
+            ล้างช่องวาง
+          </button>
+        </div>
+
+        <textarea
+          id="paste-area"
+          class="paste-area"
+          rows="4"
+          placeholder="กด Ctrl+V / Cmd+V วางตารางจากแท็บ Work Permit ที่นี่... ระบบจะแกะเลขที่ใบอนุญาต (เช่น N/SAP/ตร.วบก./06088/69) และประเภทใบอนุญาตให้อัตโนมัติทันที"
+        ></textarea>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- COLLAPSIBLE: BOOKMARKLET & MANUAL ADD -->
+        <div class="extras-row">
+          <details class="extra-box">
+            <summary>ปุ่ม Bookmarklet ดึงอัตโนมัติ 1 คลิก (ไม่ต้องก๊อปวาง)</summary>
+            <div class="extra-body">
+              <p class="hint">
+                ลากปุ่มสีน้ำเงินด้านล่างไปวางบนแถบ Bookmark ของ Chrome ครั้งเดียว — เวลาอยู่หน้า Report แท็บ Work Permit แค่กดปุ่มนั้น ระบบจะดึงตารางให้ทันที:
+              </p>
+              <div class="bookmarklet-row">
+                <a id="bookmarklet-link" class="bookmarklet-btn" href="#">
+                  ★ ดึง Work Permit → Permit Proof
+                </a>
+                <span id="bookmarklet-mode-hint" class="hint"></span>
+              </div>
+            </div>
+          </details>
+
+          <details class="extra-box">
+            <summary>เพิ่มเลขที่ใบอนุญาตเอง (Manual)</summary>
+            <div class="extra-body">
+              <div class="manual-grid">
+                <input
+                  type="text"
+                  id="manual-permit-no"
+                  class="control"
+                  placeholder="เช่น N/SAP/ตร.วบก./06088/69"
+                >
+                <select id="manual-permit-type" class="control"></select>
+                <button type="button" id="btn-add-manual" class="btn btn-secondary">
+                  + เพิ่มรายการ
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CARD 3: DETECTED PERMITS & 1-CLICK SUBMIT -->
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-head">
+          <div>
+            <h2 id="list-title">3. รายการ Work Permit ที่พร้อมบันทึก</h2>
+            <p class="card-sub">ค่าเริ่มต้น Checklist 18 ข้อ และสรุปผลประเมินจะเป็น <strong>สอดคล้อง (Conformance)</strong> ตามหน้า PTW</p>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span id="ptw-sync-badge" class="badge badge-success">กำลังเช็ค PTW...</span>
+            <span id="permit-count-badge" class="badge badge-primary" hidden>0 รายการ</span>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          ยังไม่มีรายการ Work Permit — วางตารางจากหน้า Report ด้านบน หรือเพิ่มรายการเองเพื่อเริ่มต้น
+        </div>
+
+        <div id="permit-section" hidden>
+          <div class="list-toolbar">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="select-all-permits">
+              <span>เลือกทั้งหมด</span>
+            </label>
+            <span id="selected-summary" class="selected-summary">เลือก 0 รายการ</span>
+          </div>
+
+          <ul id="permit-list" class="permit-list" aria-label="รายการใบอนุญาตทำงาน"></ul>
+
+          <div id="progress-wrap" class="progress-wrap" hidden>
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <p id="progress-text" class="progress-text"></p>
+          </div>
+
+          <button type="button" id="btn-submit-all" class="btn btn-success btn-lg btn-full">
+            บันทึกผลการตรวจประเมิน (0 รายการ)
+          </button>
+        </div>
+      </section>
+
+      <!-- HISTORY FOOTER -->
+      <details class="card history-card">
+        <summary class="history-summary">
+          ประวัติที่ส่งบันทึกแล้ว (<span id="history-count">0</span> รายการ)
+        </summary>
+        <div class="history-body">
+          <p class="hint">
+            ระบบจะจำเลขที่ใบอนุญาตที่ส่งบันทึกแล้วในวันที่เดียวกันเพื่อป้องกันการส่งซ้ำอัตโนมัติ
+          </p>
+          <button type="button" id="btn-clear-history" class="btn btn-danger-outline">
+            ล้างประวัติที่ส่งแล้วทั้งหมด
+          </button>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <!-- Firebase Compat SDKs (same backend as PTW-Monitoring) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  <!-- JSZip + Embedded PTW Audit Form (.docx) template -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="ptw-form-template.js"></script>
+  <script src="webapp.js"></script>
+</body>
+</html>
