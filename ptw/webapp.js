@@ -610,6 +610,34 @@
   // ==========================================
   // 6.5 APPROVAL STATISTICS BY AREA
   // ==========================================
+  const STATS_DEFAULT_AREAS = [
+    'GSP#1 [Process]',
+    'GSP#1 [UT]',
+    'GSP#2',
+    'GSP#3',
+    'ESP',
+    'GSP#5',
+    'GSP#6',
+    'GPPP',
+    'Tank Farm',
+    'CWWTP',
+    'Lab',
+    'คลังสารเคมี'
+  ];
+
+  function resolveStatsAreaBucket(rec) {
+    const rawArea = String(rec.workArea || '').trim();
+    const rawDept = String(rec.auditorDept || '').trim();
+    const combined = `${rawArea} ${rawDept}`.toLowerCase();
+
+    if (/^gsp\s*#?\s*1\b/i.test(rawArea)) {
+      if (/\butility\b|\but\b/i.test(combined)) return 'GSP#1 [UT]';
+      if (/\bprocess\b/i.test(combined)) return 'GSP#1 [Process]';
+      return 'GSP#1 (อื่นๆ)';
+    }
+    return rawArea || 'ไม่ระบุพื้นที่';
+  }
+
   function formatIsoDateShort(iso) {
     const parts = String(iso || '').split('-');
     if (parts.length !== 3) return iso || '-';
@@ -652,13 +680,13 @@
     const countsByArea = new Map();
     const recordsByArea = new Map();
 
-    WORK_AREAS.forEach((area) => {
+    STATS_DEFAULT_AREAS.forEach((area) => {
       countsByArea.set(area, 0);
       recordsByArea.set(area, []);
     });
 
     records.forEach((rec) => {
-      const area = rec.workArea || 'ไม่ระบุพื้นที่';
+      const area = resolveStatsAreaBucket(rec);
       if (!countsByArea.has(area)) {
         countsByArea.set(area, 0);
         recordsByArea.set(area, []);
