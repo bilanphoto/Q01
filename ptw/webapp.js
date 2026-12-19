@@ -250,6 +250,7 @@
     renderApprovalStats();
     subscribeAllPtwAudits();
     checkUrlHashImport();
+    window.addEventListener('hashchange', checkUrlHashImport);
   }
 
   function normalizePermitKey(rawNo) {
@@ -1007,13 +1008,29 @@
     // Compact self-contained bookmarklet script (filters strictly for status = Close)
     const scriptBody = isHttp
       ? `(function(){
-          var plantSel=[].slice.call(document.querySelectorAll('select')).find(function(s){
-            return [].slice.call(s.options||[]).some(function(o){
-              return /select\\s*plant|utilities\\s*gsp1|\\bgsp\\s*1\\b|\\bgsp\\s*3\\b/i.test(o.text||'');
+          function findPlant(doc){
+            var sels=[].slice.call(doc.querySelectorAll('select'));
+            var ps=sels.find(function(s){
+              return [].slice.call(s.options||[]).some(function(o){
+                return /select\\s*plant|utilities\\s*gsp\\s*1|\\bgsp\\s*#?\\s*[12356]\\b|tank\\s*farm/i.test((o.text||o.textContent||'').trim());
+              });
             });
-          });
-          var plant=plantSel&&plantSel.selectedIndex>=0?(plantSel.options[plantSel.selectedIndex].text||'').trim():'';
-          if(/^select\\s*plant$/i.test(plant)) plant='';
+            if(ps&&ps.selectedIndex>=0){
+              var txt=(ps.options[ps.selectedIndex].text||ps.options[ps.selectedIndex].textContent||'').trim();
+              if(txt&&!/^select\\s*plant$/i.test(txt)) return txt;
+            }
+            var s2=[].slice.call(doc.querySelectorAll('.select2-selection__rendered,[id*="plant" i],[name*="plant" i]')).find(function(el){
+              return /utilities\\s*gsp\\s*1|\\bgsp\\s*#?\\s*[12356]\\b|\\besp\\b|\\bgppp\\b|tank\\s*farm|cwwtp/i.test((el.value||el.textContent||'').trim());
+            });
+            if(s2) return (s2.value||s2.textContent||'').trim();
+            return '';
+          }
+          var plant=findPlant(document);
+          if(!plant){
+            [].slice.call(document.querySelectorAll('iframe')).forEach(function(f){
+              try{if(!plant&&f.contentDocument)plant=findPlant(f.contentDocument);}catch(e){}
+            });
+          }
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
           var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
