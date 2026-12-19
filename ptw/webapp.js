@@ -610,6 +610,8 @@
   // ==========================================
   // 6.5 APPROVAL STATISTICS BY AREA
   // ==========================================
+  const MONTHLY_TARGET_LIMIT = 40;
+
   const STATS_DEFAULT_AREAS = [
     'GSP#1 [Process]',
     'GSP#1 [UT]',
@@ -698,28 +700,43 @@
     const totalCount = records.length;
     const activeAreasCount = Array.from(countsByArea.values()).filter((c) => c > 0).length;
     const maxCount = Math.max(1, ...Array.from(countsByArea.values()));
+    const isMonthMode = statsMode === 'month';
 
     if (elStatsTotalBadge) {
       elStatsTotalBadge.textContent = `รวม ${totalCount.toLocaleString('th-TH')} ครั้ง`;
     }
     if (elStatsPeriodLabel) {
-      elStatsPeriodLabel.textContent = ptwSyncReady ? label : `${label} (กำลังซิงก์ข้อมูล...)`;
+      const monthTargetSuffix = isMonthMode ? ` • เป้า ${MONTHLY_TARGET_LIMIT} ครั้ง/เดือน` : '';
+      elStatsPeriodLabel.textContent = ptwSyncReady
+        ? `${label}${monthTargetSuffix}`
+        : `${label}${monthTargetSuffix} (กำลังซิงก์ข้อมูล...)`;
     }
     if (elStatsActiveAreas) {
-      elStatsActiveAreas.textContent = activeAreasCount > 0
-        ? `ส่งแล้ว ${activeAreasCount} พื้นที่`
-        : 'ยังไม่มีการส่งในช่วงนี้';
+      if (isMonthMode) {
+        const metCount = Array.from(countsByArea.values()).filter((c) => c >= MONTHLY_TARGET_LIMIT).length;
+        elStatsActiveAreas.textContent = `ถึงเป้า ${metCount}/${countsByArea.size} พื้นที่`;
+      } else {
+        elStatsActiveAreas.textContent = activeAreasCount > 0
+          ? `ส่งแล้ว ${activeAreasCount} พื้นที่`
+          : 'ยังไม่มีการส่งในช่วงนี้';
+      }
     }
 
     elStatsAreaGrid.replaceChildren();
     countsByArea.forEach((count, area) => {
       const tile = document.createElement('button');
       tile.type = 'button';
+      const monthClass = isMonthMode
+        ? (count < MONTHLY_TARGET_LIMIT ? ' below-target' : ' meets-target')
+        : '';
       tile.className = 'stats-area-tile' +
         (count > 0 ? ' has-data' : '') +
+        monthClass +
         (statsSelectedArea === area ? ' selected' : '');
 
-      const pct = count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 0;
+      const pct = isMonthMode
+        ? (count > 0 ? Math.min(100, Math.max(6, Math.round((count / MONTHLY_TARGET_LIMIT) * 100))) : 0)
+        : (count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 0);
 
       const nameEl = document.createElement('div');
       nameEl.className = 'stats-area-name';
@@ -734,7 +751,7 @@
 
       const unitEl = document.createElement('span');
       unitEl.className = 'stats-area-unit';
-      unitEl.textContent = 'ครั้ง';
+      unitEl.textContent = isMonthMode ? `/ ${MONTHLY_TARGET_LIMIT} ครั้ง` : 'ครั้ง';
 
       countRow.append(countEl, unitEl);
 

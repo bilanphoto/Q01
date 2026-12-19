@@ -941,6 +941,32 @@ code {
   color: var(--primary);
 }
 
+.stats-area-tile.below-target {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+}
+
+.stats-area-tile.below-target .stats-area-count {
+  color: var(--danger);
+}
+
+.stats-area-tile.below-target .stats-area-bar-fill {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.stats-area-tile.meets-target {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+}
+
+.stats-area-tile.meets-target .stats-area-count {
+  color: var(--primary);
+}
+
+.stats-area-tile.meets-target .stats-area-bar-fill {
+  background: linear-gradient(90deg, #1d4ed8, #059669);
+}
+
 .stats-area-unit {
   font-size: 11.5px;
   font-weight: 600;
