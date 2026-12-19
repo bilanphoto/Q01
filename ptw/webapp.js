@@ -1008,7 +1008,7 @@
     const scriptBody = isHttp
       ? `(function(){
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
-          var wp=tabs.find(function(e){return /work\\s*permit/i.test(e.textContent||'');});
+          var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
           setTimeout(function(){
             var re=/[A-Z0-9]+\\/[A-Z0-9\\u0E00-\\u0E7F.\\s-]+\\/\\d+\\/\\d+/i;
@@ -1038,7 +1038,7 @@
         })();`
       : `(function(){
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
-          var wp=tabs.find(function(e){return /work\\s*permit/i.test(e.textContent||'');});
+          var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
           setTimeout(function(){
             var re=/[A-Z0-9]+\\/[A-Z0-9\\u0E00-\\u0E7F.\\s-]+\\/\\d+\\/\\d+/i;
@@ -1071,6 +1071,14 @@
 
     const minified = 'javascript:' + scriptBody.replace(/\s+/g, ' ').trim();
     elBookmarkletLink.setAttribute('href', minified);
+    elBookmarkletLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast(
+        'ปุ่มนี้ไม่ต้องกดในหน้านี้ครับ — ให้คลิกค้างแล้ว "ลากขึ้นไปวางบนแถบ Bookmark ของ Chrome" จากนั้นค่อยไปกดตอนเปิดหน้า GSP Daily Report',
+        'warning',
+        6500
+      );
+    });
     elBookmarkletHint.textContent = isHttp
       ? '(โหมดเว็บ: กดที่หน้า Report แล้วเด้งเปิดหน้านี้พร้อมข้อมูลทันที)'
       : '(โหมดไฟล์ในเครื่อง: กดที่หน้า Report เพื่อคัดลอกอัตโนมัติ แล้วกลับมาวาง Ctrl+V)';
