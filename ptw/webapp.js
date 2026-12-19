@@ -207,12 +207,28 @@
   const btnClearHistory = document.getElementById('btn-clear-history');
   const elToastContainer = document.getElementById('toast-container');
 
+  // Stats Card DOM refs
+  const elStatsTotalBadge = document.getElementById('stats-total-badge');
+  const elStatsModeBtns = document.querySelectorAll('.stats-mode-btn');
+  const elStatsDatePicker = document.getElementById('stats-date-picker');
+  const elStatsPeriodLabel = document.getElementById('stats-period-label');
+  const elStatsActiveAreas = document.getElementById('stats-active-areas');
+  const elStatsAreaGrid = document.getElementById('stats-area-grid');
+  const elStatsDetailBox = document.getElementById('stats-detail-box');
+  const elStatsDetailTitle = document.getElementById('stats-detail-title');
+  const elStatsDetailList = document.getElementById('stats-detail-list');
+  const btnCloseStatsDetail = document.getElementById('btn-close-stats-detail');
+
   // ==========================================
   // 4. STATE
   // ==========================================
   let permits = [];
   let submittedKeys = new Set();
   let ptwExistingMap = new Map(); // normalizedPermitNo -> { auditorName, auditorDept }
+  let ptwAuditRecords = []; // all Firestore audit records for real-time area stats
+  let statsMode = 'today'; // 'today' | 'date' | 'month' | 'all'
+  let statsSelectedDate = '';
+  let statsSelectedArea = null;
   let unsubscribePtwListener = null;
   let ptwSyncReady = false;
   let isBusy = false;
@@ -223,11 +239,15 @@
   // ==========================================
   function init() {
     populateStaticSelects();
-    elAuditDate.value = getTodayDateString();
+    const today = getTodayDateString();
+    elAuditDate.value = today;
+    statsSelectedDate = today;
+    if (elStatsDatePicker) elStatsDatePicker.value = today;
     loadSettings();
     loadHistory();
     setupBookmarklet();
     bindEvents();
+    renderApprovalStats();
     subscribeAllPtwAudits();
     checkUrlHashImport();
   }
@@ -269,15 +289,26 @@
       .onSnapshot(
         (snapshot) => {
           const nextMap = new Map();
+          const nextRecords = [];
           snapshot.forEach((doc) => {
             const data = doc.data() || {};
             const rawNo = typeof data.permitNo === 'string' ? data.permitNo.trim() : '';
+            const rawArea = typeof data.workArea === 'string' ? data.workArea.trim() : '';
+            const rawDate = typeof data.date === 'string' ? data.date.trim() : '';
+            nextRecords.push({
+              permitNo: rawNo || '(ไม่ระบุเลขที่)',
+              workArea: rawArea || 'ไม่ระบุพื้นที่',
+              date: rawDate,
+              auditorName: data.auditorName || 'ไม่ระบุชื่อ',
+              auditorDept: data.auditorDept || '',
+              permitType: data.permitType || ''
+            });
             if (!rawNo) return;
             const info = {
               permitNo: rawNo,
               auditorName: data.auditorName || 'ไม่ระบุชื่อ',
               auditorDept: data.auditorDept || '',
-              date: data.date || ''
+              date: rawDate
             };
             const fullKey = normalizePermitKey(rawNo);
             const shortKey = stripLeadingN(fullKey);
@@ -285,17 +316,20 @@
             if (!nextMap.has(shortKey)) nextMap.set(shortKey, info);
           });
           ptwExistingMap = nextMap;
+          ptwAuditRecords = nextRecords;
           ptwSyncReady = true;
           if (elPtwSyncBadge) {
             elPtwSyncBadge.textContent = `เช็ค PTW แล้ว (${snapshot.size} ใบ)`;
           }
           refreshDuplicateStatuses();
           renderPermitList();
+          renderApprovalStats();
         },
         (err) => {
           console.error('PTW live check failed:', err);
           ptwSyncReady = false;
           if (elPtwSyncBadge) elPtwSyncBadge.textContent = 'เช็ค PTW ไม่สำเร็จ';
+          renderApprovalStats();
         }
       );
   }
@@ -534,6 +568,195 @@
       renderPermitList();
       setBanner('ล้างประวัติใบอนุญาตที่ส่งแล้วเรียบร้อย', 'info');
     });
+
+    // Stats filter events
+    elStatsModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        statsMode = btn.dataset.statsMode || 'today';
+        statsSelectedArea = null;
+        if (statsMode === 'today') {
+          const today = getTodayDateString();
+          statsSelectedDate = today;
+          if (elStatsDatePicker) elStatsDatePicker.value = today;
+        }
+        elStatsModeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        renderApprovalStats();
+      });
+    });
+
+    if (elStatsDatePicker) {
+      elStatsDatePicker.addEventListener('change', () => {
+        const picked = elStatsDatePicker.value;
+        if (!picked) return;
+        statsSelectedDate = picked;
+        const today = getTodayDateString();
+        statsMode = picked === today ? 'today' : 'date';
+        statsSelectedArea = null;
+        elStatsModeBtns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.statsMode === statsMode);
+        });
+        renderApprovalStats();
+      });
+    }
+
+    if (btnCloseStatsDetail) {
+      btnCloseStatsDetail.addEventListener('click', () => {
+        statsSelectedArea = null;
+        renderApprovalStats();
+      });
+    }
+  }
+
+  // ==========================================
+  // 6.5 APPROVAL STATISTICS BY AREA
+  // ==========================================
+  function formatIsoDateShort(iso) {
+    const parts = String(iso || '').split('-');
+    if (parts.length !== 3) return iso || '-';
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+
+  function getFilteredStatsRecords() {
+    const today = getTodayDateString();
+    if (statsMode === 'today') {
+      return {
+        label: `สถิติวันนี้ (${formatIsoDateShort(today)})`,
+        records: ptwAuditRecords.filter((r) => r.date === today)
+      };
+    }
+    if (statsMode === 'date') {
+      const target = statsSelectedDate || today;
+      return {
+        label: `สถิติวันที่ ${formatIsoDateShort(target)}`,
+        records: ptwAuditRecords.filter((r) => r.date === target)
+      };
+    }
+    if (statsMode === 'month') {
+      const ym = today.slice(0, 7);
+      const [y, m] = ym.split('-');
+      return {
+        label: `สถิติเดือน ${m}/${y}`,
+        records: ptwAuditRecords.filter((r) => r.date && r.date.startsWith(ym))
+      };
+    }
+    return {
+      label: 'สถิติสะสมทั้งหมด',
+      records: ptwAuditRecords.slice()
+    };
+  }
+
+  function renderApprovalStats() {
+    if (!elStatsAreaGrid) return;
+
+    const { label, records } = getFilteredStatsRecords();
+    const countsByArea = new Map();
+    const recordsByArea = new Map();
+
+    WORK_AREAS.forEach((area) => {
+      countsByArea.set(area, 0);
+      recordsByArea.set(area, []);
+    });
+
+    records.forEach((rec) => {
+      const area = rec.workArea || 'ไม่ระบุพื้นที่';
+      if (!countsByArea.has(area)) {
+        countsByArea.set(area, 0);
+        recordsByArea.set(area, []);
+      }
+      countsByArea.set(area, countsByArea.get(area) + 1);
+      recordsByArea.get(area).push(rec);
+    });
+
+    const totalCount = records.length;
+    const activeAreasCount = Array.from(countsByArea.values()).filter((c) => c > 0).length;
+    const maxCount = Math.max(1, ...Array.from(countsByArea.values()));
+
+    if (elStatsTotalBadge) {
+      elStatsTotalBadge.textContent = `รวม ${totalCount.toLocaleString('th-TH')} ครั้ง`;
+    }
+    if (elStatsPeriodLabel) {
+      elStatsPeriodLabel.textContent = ptwSyncReady ? label : `${label} (กำลังซิงก์ข้อมูล...)`;
+    }
+    if (elStatsActiveAreas) {
+      elStatsActiveAreas.textContent = activeAreasCount > 0
+        ? `ส่งแล้ว ${activeAreasCount} พื้นที่`
+        : 'ยังไม่มีการส่งในช่วงนี้';
+    }
+
+    elStatsAreaGrid.replaceChildren();
+    countsByArea.forEach((count, area) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'stats-area-tile' +
+        (count > 0 ? ' has-data' : '') +
+        (statsSelectedArea === area ? ' selected' : '');
+
+      const pct = count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 0;
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'stats-area-name';
+      nameEl.textContent = area;
+
+      const countRow = document.createElement('div');
+      countRow.className = 'stats-area-count-row';
+
+      const countEl = document.createElement('span');
+      countEl.className = 'stats-area-count';
+      countEl.textContent = count.toLocaleString('th-TH');
+
+      const unitEl = document.createElement('span');
+      unitEl.className = 'stats-area-unit';
+      unitEl.textContent = 'ครั้ง';
+
+      countRow.append(countEl, unitEl);
+
+      const bar = document.createElement('div');
+      bar.className = 'stats-area-bar';
+      const fill = document.createElement('div');
+      fill.className = 'stats-area-bar-fill';
+      fill.style.width = `${pct}%`;
+      bar.appendChild(fill);
+
+      tile.append(nameEl, countRow, bar);
+
+      if (count > 0) {
+        tile.title = `คลิกดูรายการ Work Permit ของ ${area}`;
+        tile.addEventListener('click', () => {
+          statsSelectedArea = statsSelectedArea === area ? null : area;
+          renderApprovalStats();
+        });
+      }
+
+      elStatsAreaGrid.appendChild(tile);
+    });
+
+    // Render drill-down detail list if an area is selected
+    if (elStatsDetailBox && elStatsDetailTitle && elStatsDetailList) {
+      const areaRecords = statsSelectedArea ? (recordsByArea.get(statsSelectedArea) || []) : [];
+      if (statsSelectedArea && areaRecords.length > 0) {
+        elStatsDetailBox.hidden = false;
+        elStatsDetailTitle.textContent = `${statsSelectedArea} — ${areaRecords.length.toLocaleString('th-TH')} ครั้ง (${label})`;
+        elStatsDetailList.replaceChildren();
+        areaRecords.forEach((rec) => {
+          const li = document.createElement('li');
+          li.className = 'stats-detail-item';
+
+          const left = document.createElement('span');
+          left.className = 'stats-detail-permit';
+          left.textContent = rec.permitNo;
+
+          const right = document.createElement('span');
+          right.className = 'stats-detail-meta';
+          const metaParts = [rec.permitType, rec.auditorName, formatIsoDateShort(rec.date)].filter(Boolean);
+          right.textContent = metaParts.join(' • ');
+
+          li.append(left, right);
+          elStatsDetailList.appendChild(li);
+        });
+      } else {
+        elStatsDetailBox.hidden = true;
+      }
+    }
   }
 
   function setBanner(message, type) {

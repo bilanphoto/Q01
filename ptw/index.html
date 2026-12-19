@@ -204,6 +204,44 @@
         </div>
       </section>
 
+      <!-- CARD 4: APPROVAL STATISTICS BY AREA -->
+      <section class="card stats-card" aria-labelledby="stats-title">
+        <div class="card-head">
+          <div>
+            <h2 id="stats-title">4. สถิติการส่ง Work Permit Approve แยกตามพื้นที่</h2>
+            <p class="card-sub">นับจำนวนการส่ง Approve แบบ Real-time จากฐานข้อมูล PTW — เลือกดูรายวัน เดือนนี้ หรือยอดสะสมได้</p>
+          </div>
+          <span id="stats-total-badge" class="badge badge-primary">รวม 0 ครั้ง</span>
+        </div>
+
+        <div class="stats-controls">
+          <div class="stats-mode-tabs" role="tablist" aria-label="ช่วงเวลาสถิติ">
+            <button type="button" class="stats-mode-btn active" data-stats-mode="today">วันนี้</button>
+            <button type="button" class="stats-mode-btn" data-stats-mode="month">เดือนนี้</button>
+            <button type="button" class="stats-mode-btn" data-stats-mode="all">ทั้งหมด</button>
+          </div>
+          <div class="stats-date-wrap">
+            <label for="stats-date-picker" class="stats-date-label">เลือกวันที่:</label>
+            <input type="date" id="stats-date-picker" class="control stats-date-input">
+          </div>
+        </div>
+
+        <div class="stats-summary-bar">
+          <span id="stats-period-label" class="stats-period-label">กำลังโหลดสถิติจาก PTW...</span>
+          <span id="stats-active-areas" class="stats-active-areas">0 พื้นที่</span>
+        </div>
+
+        <div id="stats-area-grid" class="stats-area-grid" aria-live="polite"></div>
+
+        <div id="stats-detail-box" class="stats-detail-box" hidden>
+          <div class="stats-detail-head">
+            <strong id="stats-detail-title">รายละเอียด</strong>
+            <button type="button" id="btn-close-stats-detail" class="stats-detail-close" aria-label="ปิดรายละเอียด">✕</button>
+          </div>
+          <ul id="stats-detail-list" class="stats-detail-list"></ul>
+        </div>
+      </section>
+
       <!-- HISTORY FOOTER -->
       <details class="card history-card">
         <summary class="history-summary">
