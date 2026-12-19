@@ -1058,6 +1058,18 @@ code {
   font-size: 12px;
 }
 
+.link-pill-manual {
+  background: rgba(254, 243, 199, 0.24) !important;
+  border-color: rgba(253, 224, 71, 0.55) !important;
+  color: #fef9c3 !important;
+  font-weight: 700 !important;
+}
+
+.link-pill-manual:hover {
+  background: rgba(254, 243, 199, 0.36) !important;
+  color: #ffffff !important;
+}
+
 @media (max-width: 540px) {
   .stats-controls {
     flex-direction: column;
