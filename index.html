@@ -268,27 +268,23 @@
             margin-bottom: 18px;
         }
 
-        .menu-icon-box {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.45rem;
+        .menu-icon-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            object-fit: cover;
             flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+            border: 2px solid #ffffff;
+            display: block;
         }
 
-        .card-report .menu-icon-box {
-            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
-            color: #0369a1;
-            border: 1px solid #bae6fd;
+        .card-report .menu-icon-img {
+            box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22);
         }
 
-        .card-ptw .menu-icon-box {
-            background: linear-gradient(135deg, #d1fae5 0%, #ccfbf1 100%);
-            color: #047857;
-            border: 1px solid #a7f3d0;
+        .card-ptw .menu-icon-img {
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.22);
         }
 
         .menu-badge {
@@ -585,11 +581,10 @@
                 border-radius: 16px;
             }
 
-            .menu-icon-box {
-                width: 48px;
-                height: 48px;
-                border-radius: 14px;
-                font-size: 1.25rem;
+            .menu-icon-img {
+                width: 60px;
+                height: 60px;
+                border-radius: 15px;
             }
 
             .menu-card-title {
@@ -607,7 +602,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="hub-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="hub-version-text" data-app-version>V2.0.11</span>
+                        <span class="hub-version-text" data-app-version>V2.0.12</span>
                     </div>
                 </div>
             </button>
@@ -619,22 +614,11 @@
     </header>
 
     <main class="hub-main">
-        <div class="hub-intro">
-            <div class="hub-eyebrow">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                <span>เมนูหลัก (Main Menu)</span>
-            </div>
-            <h2>เลือกระบบที่ต้องการใช้งาน</h2>
-            <p>รวมเครื่องมือจัดทำรายงานปฏิบัติงานและบันทึกการตรวจประเมิน Work Permit ไว้ในที่เดียว</p>
-        </div>
-
         <section class="menu-grid" aria-label="เมนูหลัก">
             <!-- Menu 1: Operation Report -->
             <a href="operation-report.html" class="menu-card card-report">
                 <div class="menu-card-top">
-                    <div class="menu-icon-box" aria-hidden="true">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="10" cy="13" r="1.5"/><path d="m20 17-3.5-3.5L11 19"/></svg>
-                    </div>
+                    <img src="icon.png?v=4" alt="Operation Report Icon" class="menu-icon-img">
                     <span class="menu-badge">REPORT STUDIO</span>
                 </div>
                 <div class="menu-card-title">Operation Report</div>
@@ -655,9 +639,7 @@
             <!-- Menu 2: PTW -->
             <a href="ptw/index.html" class="menu-card card-ptw">
                 <div class="menu-card-top">
-                    <div class="menu-icon-box" aria-hidden="true">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
-                    </div>
+                    <img src="ptw_icon.png?v=1" alt="PTW Permit Proof Icon" class="menu-icon-img">
                     <span class="menu-badge">PERMIT PROOF</span>
                 </div>
                 <div class="menu-card-title">PTW</div>
@@ -666,7 +648,7 @@
                 </p>
                 <div class="menu-chips">
                     <span class="menu-chip">1-Click Sync</span>
-                    <span class="menu-chip">Checklist 18 ข้อ</span>
+                    <span class="menu-chip">สถิติรายพื้นที่</span>
                     <span class="menu-chip">Export .docx</span>
                 </div>
                 <div class="menu-card-footer">
@@ -678,7 +660,7 @@
     </main>
 
     <footer class="hub-footer">
-        Smart Operation Report &amp; PTW • <span data-app-version>V2.0.11</span> • by 490047
+        Smart Operation Report &amp; PTW • <span data-app-version>V2.0.12</span> • by 490047
     </footer>
 
     <!-- App Info Modal -->
@@ -705,7 +687,7 @@
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">เวอร์ชัน</span>
-                        <span class="info-ver-pill" data-app-version>V2.0.11</span>
+                        <span class="info-ver-pill" data-app-version>V2.0.12</span>
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">ผู้พัฒนา</span>
@@ -722,7 +704,7 @@
     </div>
 
     <script>
-        const APP_VERSION = 'V2.0.11';
+        const APP_VERSION = 'V2.0.12';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });
