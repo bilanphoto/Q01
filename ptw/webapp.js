@@ -1007,6 +1007,13 @@
     // Compact self-contained bookmarklet script (filters strictly for status = Close)
     const scriptBody = isHttp
       ? `(function(){
+          var plantSel=[].slice.call(document.querySelectorAll('select')).find(function(s){
+            return [].slice.call(s.options||[]).some(function(o){
+              return /select\\s*plant|utilities\\s*gsp1|\\bgsp\\s*1\\b|\\bgsp\\s*3\\b/i.test(o.text||'');
+            });
+          });
+          var plant=plantSel&&plantSel.selectedIndex>=0?(plantSel.options[plantSel.selectedIndex].text||'').trim():'';
+          if(/^select\\s*plant$/i.test(plant)) plant='';
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
           var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
@@ -1033,7 +1040,8 @@
               });
             });
             if(!out.length){alert('ไม่พบรายการ Work Permit สถานะ Close ในหน้านี้');return;}
-            window.open(${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out)),'_blank');
+            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'');
+            window.open(url,'_blank');
           },500);
         })();`
       : `(function(){
@@ -1084,16 +1092,79 @@
       : '(โหมดไฟล์ในเครื่อง: กดที่หน้า Report เพื่อคัดลอกอัตโนมัติ แล้วกลับมาวาง Ctrl+V)';
   }
 
+  function mapImportedPlantToAreaAndDept(rawPlant) {
+    const clean = String(rawPlant || '').trim();
+    if (!clean) return null;
+    const lower = clean.toLowerCase();
+
+    if (/utilit|gsp\s*#?\s*1.*ut\b|\but\b.*gsp\s*#?\s*1/i.test(lower)) {
+      return { workArea: 'GSP#1', auditorDept: 'GSP#1 Utility (ปผ.)' };
+    }
+    if (/^gsp\s*#?\s*1\b/i.test(lower)) {
+      return { workArea: 'GSP#1', auditorDept: 'GSP#1 Process (ปผ.)' };
+    }
+    if (/^gsp\s*#?\s*2\b/i.test(lower)) {
+      return { workArea: 'GSP#2', auditorDept: 'GSP#2 (ปผ.)' };
+    }
+    if (/^gsp\s*#?\s*3\b/i.test(lower)) {
+      return { workArea: 'GSP#3', auditorDept: 'GSP#3 (ปผ.)' };
+    }
+    if (/^esp\b/i.test(lower)) {
+      return { workArea: 'ESP', auditorDept: 'ESP (ปอ.)' };
+    }
+    if (/^gsp\s*#?\s*5\b/i.test(lower)) {
+      return { workArea: 'GSP#5', auditorDept: 'GSP#5 (ปต.)' };
+    }
+    if (/^gsp\s*#?\s*6\b/i.test(lower)) {
+      return { workArea: 'GSP#6', auditorDept: 'GSP#6 (ปล.)' };
+    }
+    if (/^gppp\b/i.test(lower)) {
+      return { workArea: 'GPPP', auditorDept: 'GPPP (ปก.)' };
+    }
+    if (/tank\s*farm/i.test(lower)) {
+      return { workArea: 'Tank Farm', auditorDept: 'Tank Farm & CWWTP (คธ.)' };
+    }
+    if (/cwwtp/i.test(lower)) {
+      return { workArea: 'CWWTP', auditorDept: 'Tank Farm & CWWTP (คธ.)' };
+    }
+    if (/^lab\b/i.test(lower)) {
+      return { workArea: 'Lab', auditorDept: null };
+    }
+    if (/คลังสารเคมี/.test(clean)) {
+      return { workArea: 'คลังสารเคมี', auditorDept: null };
+    }
+    return null;
+  }
+
+  function applyImportedPlant(rawPlant) {
+    const mapped = mapImportedPlantToAreaAndDept(rawPlant);
+    if (!mapped || !WORK_AREAS.includes(mapped.workArea)) return false;
+
+    elWorkArea.value = mapped.workArea;
+    syncDepartmentsForArea(mapped.workArea, mapped.auditorDept || elAuditorDept.value);
+    persistSettings();
+    const deptLabel = elAuditorDept.value ? ` (${elAuditorDept.value})` : '';
+    showToast(`เลือกพื้นที่อัตโนมัติจาก Daily Report: ${mapped.workArea}${deptLabel}`, 'success', 4500);
+    return true;
+  }
+
   function checkUrlHashImport() {
     const hash = window.location.hash || '';
-    if (!hash.startsWith('#permits=')) return;
+    if (!hash || (!hash.includes('permits=') && !hash.includes('plant='))) return;
     try {
-      const jsonStr = decodeURIComponent(hash.slice('#permits='.length));
-      const data = JSON.parse(jsonStr);
-      if (Array.isArray(data) && data.length > 0) {
-        loadExtractedPermits(data);
-        history.replaceState(null, '', window.location.pathname + window.location.search);
+      const params = new URLSearchParams(hash.slice(1));
+      const plantParam = params.get('plant');
+      if (plantParam) {
+        applyImportedPlant(plantParam);
       }
+      const permitsParam = params.get('permits');
+      if (permitsParam) {
+        const data = JSON.parse(permitsParam);
+        if (Array.isArray(data) && data.length > 0) {
+          loadExtractedPermits(data);
+        }
+      }
+      history.replaceState(null, '', window.location.pathname + window.location.search);
     } catch (err) {
       console.error('Hash import failed:', err);
     }
