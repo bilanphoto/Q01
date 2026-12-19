@@ -1155,7 +1155,16 @@
 
   function applyImportedPlant(rawPlant) {
     const mapped = mapImportedPlantToAreaAndDept(rawPlant);
-    if (!mapped || !WORK_AREAS.includes(mapped.workArea)) return false;
+    if (!mapped || !WORK_AREAS.includes(mapped.workArea)) {
+      if (rawPlant && String(rawPlant).trim()) {
+        showToast(
+          `ดึง Plant "${String(rawPlant).trim()}" จาก Daily Report แล้ว แต่ไม่มีตัวเลือกนี้ในระบบ PTW — กรุณาเลือกพื้นที่ปฏิบัติงานด้วยตนเอง`,
+          'warning',
+          6000
+        );
+      }
+      return false;
+    }
 
     elWorkArea.value = mapped.workArea;
     syncDepartmentsForArea(mapped.workArea, mapped.auditorDept || elAuditorDept.value);
