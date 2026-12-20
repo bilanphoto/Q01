@@ -497,27 +497,6 @@ code {
   line-height: 1;
 }
 
-.bm-copy-btn {
-  padding: 8px 13px;
-  font-size: 12.5px;
-  border-radius: 999px;
-}
-
-.bm-copy-btn.copied {
-  background: #ecfdf5;
-  border-color: #6ee7b7;
-  color: #047857;
-}
-
-.bm-alt-note {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: #64748b;
-  line-height: 1.5;
-  padding-top: 8px;
-  border-top: 1px dashed #cbd5e1;
-}
-
 .manual-grid {
   display: grid;
   grid-template-columns: 1.4fr 1.1fr auto;

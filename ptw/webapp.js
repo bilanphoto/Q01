@@ -186,7 +186,6 @@
 
   const elBookmarkletLink = document.getElementById('bookmarklet-link');
   const elBookmarkletHint = document.getElementById('bookmarklet-mode-hint');
-  const btnCopyBookmarklet = document.getElementById('btn-copy-bookmarklet');
   const elBmShortcutKey = document.getElementById('bm-shortcut-key');
 
   const elManualPermitNo = document.getElementById('manual-permit-no');
@@ -1101,7 +1100,7 @@
     elBookmarkletLink.addEventListener('click', (e) => {
       e.preventDefault();
       showToast(
-        'ปุ่มนี้ไม่ต้องกดในหน้านี้ครับ — ให้คลิกค้างแล้ว "ลากขึ้นไปวางบนแถบ Bookmark" หรือกดปุ่ม "คัดลอกโค้ด" ข้างๆ ได้เลย',
+        'ปุ่มนี้ไม่ต้องกดในหน้านี้ครับ — ให้คลิกค้างแล้ว "ลากขึ้นไปวางบนแถบ Bookmark" จากนั้นค่อยไปกดตอนเปิดหน้า GSP Daily Report',
         'warning',
         6500
       );
@@ -1110,38 +1109,6 @@
     if (elBmShortcutKey) {
       const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
       elBmShortcutKey.textContent = isMac ? 'Cmd+Shift+B' : 'Ctrl+Shift+B';
-    }
-
-    if (btnCopyBookmarklet) {
-      btnCopyBookmarklet.addEventListener('click', async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(minified);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = minified;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          }
-          btnCopyBookmarklet.textContent = 'คัดลอกแล้ว ✓';
-          btnCopyBookmarklet.classList.add('copied');
-          setTimeout(() => {
-            btnCopyBookmarklet.textContent = 'คัดลอกโค้ด';
-            btnCopyBookmarklet.classList.remove('copied');
-          }, 2200);
-          showToast(
-            'คัดลอกโค้ดแล้ว! คลิกขวาบนแถบ Bookmark → Add page → วางในช่อง URL → Save ได้เลยครับ',
-            'success',
-            6000
-          );
-        } catch {
-          showToast('คัดลอกไม่สำเร็จ กรุณาลากปุ่มสีน้ำเงินขึ้นแถบ Bookmark แทนครับ', 'warning', 5000);
-        }
-      });
     }
 
     elBookmarkletHint.textContent = isHttp
