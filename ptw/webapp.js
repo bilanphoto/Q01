@@ -186,7 +186,6 @@
 
   const elBookmarkletLink = document.getElementById('bookmarklet-link');
   const elBookmarkletHint = document.getElementById('bookmarklet-mode-hint');
-  const elBmShortcutKey = document.getElementById('bm-shortcut-key');
 
   const elManualPermitNo = document.getElementById('manual-permit-no');
   const elManualPermitType = document.getElementById('manual-permit-type');
@@ -1105,11 +1104,6 @@
         6500
       );
     });
-
-    if (elBmShortcutKey) {
-      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
-      elBmShortcutKey.textContent = isMac ? 'Cmd+Shift+B' : 'Ctrl+Shift+B';
-    }
 
     elBookmarkletHint.textContent = isHttp
       ? '(โหมดเว็บ: กดที่หน้า Report แล้วเด้งเปิดหน้านี้พร้อมข้อมูลทันที)'
