@@ -944,7 +944,7 @@
       renderPermitList();
       if (skippedNotClose > 0) {
         setBanner(
-          `ไม่พบรายการที่มีสถานะ Close (ข้ามสถานะอื่นไปทั้งหมด ${skippedNotClose} รายการ)`,
+          `ไม่พบสถานะ Close (ข้ามไป ${skippedNotClose} รายการ) — กรุณาลากคลุม "ทั้งบรรทัด" ตั้งแต่ลำดับจนถึงช่อง Close แล้วคัดลอกมาวางใหม่ครับ`,
           'warning'
         );
       } else {
