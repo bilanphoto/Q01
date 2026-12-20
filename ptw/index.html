@@ -6,7 +6,7 @@
   <title>PTW — Permit Proof (บันทึก Work Permit 1-Click)</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=4">
   <link rel="apple-touch-icon" sizes="512x512" href="../icon.png?v=4">
-  <link rel="stylesheet" href="webapp.css?v=2.0.21">
+  <link rel="stylesheet" href="webapp.css?v=2.0.22">
 </head>
 <body>
   <div class="page">
@@ -218,7 +218,15 @@
             <h2 id="stats-title">4. สถิติการส่ง Work Permit Approve แยกตามพื้นที่</h2>
             <p class="card-sub">นับจำนวนการส่ง Approve แบบ Real-time จากฐานข้อมูล PTW — เลือกดูรายวัน เดือนนี้ หรือยอดสะสมได้</p>
           </div>
-          <span id="stats-total-badge" class="badge badge-primary">รวม 0 ครั้ง</span>
+          <div class="stats-head-right">
+            <label class="view-toggle-switch" title="สลับมุมมองการ์ด / กราฟแท่ง">
+              <span class="vts-label" data-view-label="cards">การ์ด</span>
+              <input type="checkbox" id="stats-view-toggle" aria-label="สลับมุมมองกราฟแท่ง">
+              <span class="vts-slider" aria-hidden="true"></span>
+              <span class="vts-label" data-view-label="chart">กราฟแท่ง</span>
+            </label>
+            <span id="stats-total-badge" class="badge badge-primary">รวม 0 ครั้ง</span>
+          </div>
         </div>
 
         <div class="stats-controls">
@@ -235,15 +243,11 @@
 
         <div class="stats-summary-bar">
           <span id="stats-period-label" class="stats-period-label">กำลังโหลดสถิติจาก PTW...</span>
-          <div class="stats-legend-group">
-            <span class="stats-legend-item"><span class="stats-legend-dot is-green"></span><span id="stats-legend-green">ถึงเป้า (≥ 40)</span></span>
-            <span class="stats-legend-item"><span class="stats-legend-dot is-red"></span><span id="stats-legend-red">ต่ำกว่าเป้า (&lt; 40)</span></span>
-            <span class="stats-legend-sep">•</span>
-            <span id="stats-active-areas" class="stats-active-areas">0 พื้นที่</span>
-          </div>
+          <span id="stats-active-areas" class="stats-active-areas">0 พื้นที่</span>
         </div>
 
         <div id="stats-area-grid" class="stats-area-grid" aria-live="polite"></div>
+        <div id="stats-chart-wrap" class="stats-chart-wrap" aria-live="polite" hidden></div>
 
         <div id="stats-detail-box" class="stats-detail-box" hidden>
           <div class="stats-detail-head">
@@ -280,6 +284,6 @@
   <!-- JSZip + Embedded PTW Audit Form (.docx) template -->
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="ptw-form-template.js"></script>
-  <script src="webapp.js?v=2.0.21"></script>
+  <script src="webapp.js?v=2.0.22"></script>
 </body>
 </html>

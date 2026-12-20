@@ -209,11 +209,14 @@
 
   // Stats Card DOM refs
   const elStatsTotalBadge = document.getElementById('stats-total-badge');
+  const elStatsViewToggle = document.getElementById('stats-view-toggle');
+  const elStatsViewLabels = document.querySelectorAll('[data-view-label]');
   const elStatsModeBtns = document.querySelectorAll('.stats-mode-btn');
   const elStatsDatePicker = document.getElementById('stats-date-picker');
   const elStatsPeriodLabel = document.getElementById('stats-period-label');
   const elStatsActiveAreas = document.getElementById('stats-active-areas');
   const elStatsAreaGrid = document.getElementById('stats-area-grid');
+  const elStatsChartWrap = document.getElementById('stats-chart-wrap');
   const elStatsDetailBox = document.getElementById('stats-detail-box');
   const elStatsDetailTitle = document.getElementById('stats-detail-title');
   const elStatsDetailList = document.getElementById('stats-detail-list');
@@ -227,6 +230,14 @@
   let ptwExistingMap = new Map(); // normalizedPermitNo -> { auditorName, auditorDept }
   let ptwAuditRecords = []; // all Firestore audit records for real-time area stats
   let statsMode = 'today'; // 'today' | 'date' | 'month' | 'all'
+  let statsViewMode = 'cards'; // 'cards' | 'chart'
+  try {
+    if (localStorage.getItem('permit_proof_stats_view_v1') === 'chart') {
+      statsViewMode = 'chart';
+    }
+  } catch {
+    statsViewMode = 'cards';
+  }
   let statsSelectedDate = '';
   let statsSelectedArea = null;
   let unsubscribePtwListener = null;
@@ -606,6 +617,19 @@
         renderApprovalStats();
       });
     }
+
+    if (elStatsViewToggle) {
+      elStatsViewToggle.checked = statsViewMode === 'chart';
+      elStatsViewToggle.addEventListener('change', () => {
+        statsViewMode = elStatsViewToggle.checked ? 'chart' : 'cards';
+        try {
+          localStorage.setItem('permit_proof_stats_view_v1', statsViewMode);
+        } catch {
+          // ignore
+        }
+        renderApprovalStats();
+      });
+    }
   }
 
   // ==========================================
@@ -700,104 +724,96 @@
 
     const totalCount = records.length;
     const activeAreasCount = Array.from(countsByArea.values()).filter((c) => c > 0).length;
-    const rawMaxCount = Math.max(0, ...Array.from(countsByArea.values()));
+    const maxCount = Math.max(1, ...Array.from(countsByArea.values()));
     const isMonthMode = statsMode === 'month';
-    const useMonthlyTarget = statsMode !== 'today';
-    const threshold = useMonthlyTarget ? MONTHLY_TARGET_LIMIT : 1;
-
-    const elLegendGreen = document.getElementById('stats-legend-green');
-    const elLegendRed = document.getElementById('stats-legend-red');
 
     if (elStatsTotalBadge) {
       elStatsTotalBadge.textContent = `รวม ${totalCount.toLocaleString('th-TH')} ครั้ง`;
     }
     if (elStatsPeriodLabel) {
-      const targetSuffix = isMonthMode
-        ? ` • เป้าหมาย ${MONTHLY_TARGET_LIMIT} ครั้ง/เดือน`
-        : (useMonthlyTarget ? ` • เกณฑ์สี ${MONTHLY_TARGET_LIMIT} ครั้ง` : '');
+      const monthTargetSuffix = isMonthMode ? ` • เป้า ${MONTHLY_TARGET_LIMIT} ครั้ง/เดือน` : '';
       elStatsPeriodLabel.textContent = ptwSyncReady
-        ? `${label}${targetSuffix}`
-        : `${label}${targetSuffix} (กำลังซิงก์ข้อมูล...)`;
-    }
-    if (elLegendGreen && elLegendRed) {
-      if (useMonthlyTarget) {
-        elLegendGreen.textContent = `ถึงเป้า (≥ ${MONTHLY_TARGET_LIMIT})`;
-        elLegendRed.textContent = `ต่ำกว่าเป้า (< ${MONTHLY_TARGET_LIMIT})`;
-      } else {
-        elLegendGreen.textContent = 'มีการส่ง (> 0)';
-        elLegendRed.textContent = 'ยังไม่ส่ง (0)';
-      }
+        ? `${label}${monthTargetSuffix}`
+        : `${label}${monthTargetSuffix} (กำลังซิงก์ข้อมูล...)`;
     }
     if (elStatsActiveAreas) {
-      if (useMonthlyTarget) {
+      if (isMonthMode) {
         const metCount = Array.from(countsByArea.values()).filter((c) => c >= MONTHLY_TARGET_LIMIT).length;
         elStatsActiveAreas.textContent = `ถึงเป้า ${metCount}/${countsByArea.size} พื้นที่`;
       } else {
         elStatsActiveAreas.textContent = activeAreasCount > 0
-          ? `ส่งแล้ว ${activeAreasCount}/${countsByArea.size} พื้นที่`
+          ? `ส่งแล้ว ${activeAreasCount} พื้นที่`
           : 'ยังไม่มีการส่งในช่วงนี้';
       }
     }
 
-    function getBentoSizeTier(count, maxVal) {
-      if (count <= 0) return 'tier-xs';
-      const ratio = maxVal > 0 ? count / maxVal : 0;
-      if (ratio >= 0.85) return 'tier-xl';
-      if (ratio >= 0.65) return 'tier-l';
-      if (ratio >= 0.42) return 'tier-m';
-      return 'tier-s';
+    elStatsViewLabels.forEach((lbl) => {
+      lbl.classList.toggle('active', lbl.dataset.viewLabel === statsViewMode);
+    });
+    if (elStatsViewToggle) {
+      elStatsViewToggle.checked = statsViewMode === 'chart';
     }
 
-    elStatsAreaGrid.replaceChildren();
-    countsByArea.forEach((count, area) => {
-      const tile = document.createElement('button');
-      tile.type = 'button';
-      const isPass = count >= threshold;
-      const isLeader = rawMaxCount > 0 && count === rawMaxCount;
-      const tier = getBentoSizeTier(count, rawMaxCount);
+    const showChart = statsViewMode === 'chart' && Boolean(elStatsChartWrap);
+    elStatsAreaGrid.hidden = showChart;
+    if (elStatsChartWrap) elStatsChartWrap.hidden = !showChart;
 
-      tile.className = 'stats-area-tile ' + tier +
-        (count > 0 ? ' has-data' : '') +
-        (isPass ? ' meets-target' : ' below-target') +
-        (isLeader ? ' is-leader' : '') +
-        (statsSelectedArea === area ? ' selected' : '');
+    if (showChart) {
+      renderStatsBarChart(countsByArea, isMonthMode, maxCount);
+    } else {
+      elStatsAreaGrid.replaceChildren();
+      countsByArea.forEach((count, area) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        const monthClass = isMonthMode
+          ? (count < MONTHLY_TARGET_LIMIT ? ' below-target' : ' meets-target')
+          : '';
+        tile.className = 'stats-area-tile' +
+          (count > 0 ? ' has-data' : '') +
+          monthClass +
+          (statsSelectedArea === area ? ' selected' : '');
 
-      const nameEl = document.createElement('div');
-      nameEl.className = 'stats-area-name';
-      if (isLeader) {
-        const crownEl = document.createElement('span');
-        crownEl.className = 'stats-area-crown';
-        crownEl.textContent = '👑';
-        crownEl.setAttribute('aria-label', 'อันดับ 1');
-        nameEl.appendChild(crownEl);
-      }
-      const labelSpan = document.createElement('span');
-      labelSpan.textContent = area;
-      nameEl.appendChild(labelSpan);
+        const pct = isMonthMode
+          ? (count > 0 ? Math.min(100, Math.max(6, Math.round((count / MONTHLY_TARGET_LIMIT) * 100))) : 0)
+          : (count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 0);
 
-      const countEl = document.createElement('div');
-      countEl.className = 'stats-area-count';
-      countEl.textContent = count.toLocaleString('th-TH');
+        const nameEl = document.createElement('div');
+        nameEl.className = 'stats-area-name';
+        nameEl.textContent = area;
 
-      tile.append(nameEl, countEl);
+        const countRow = document.createElement('div');
+        countRow.className = 'stats-area-count-row';
 
-      const pctText = useMonthlyTarget
-        ? ` (${Math.round((count / MONTHLY_TARGET_LIMIT) * 100)}% ของเป้า)`
-        : '';
-      const leaderText = isLeader ? ' • อันดับ 1' : '';
-      tile.title = count > 0
-        ? `${area}: ${count} ครั้ง${pctText}${leaderText} — คลิกดูรายละเอียด`
-        : `${area}: 0 ครั้ง${pctText}`;
+        const countEl = document.createElement('span');
+        countEl.className = 'stats-area-count';
+        countEl.textContent = count.toLocaleString('th-TH');
 
-      if (count > 0) {
-        tile.addEventListener('click', () => {
-          statsSelectedArea = statsSelectedArea === area ? null : area;
-          renderApprovalStats();
-        });
-      }
+        const unitEl = document.createElement('span');
+        unitEl.className = 'stats-area-unit';
+        unitEl.textContent = isMonthMode ? `/ ${MONTHLY_TARGET_LIMIT} ครั้ง` : 'ครั้ง';
 
-      elStatsAreaGrid.appendChild(tile);
-    });
+        countRow.append(countEl, unitEl);
+
+        const bar = document.createElement('div');
+        bar.className = 'stats-area-bar';
+        const fill = document.createElement('div');
+        fill.className = 'stats-area-bar-fill';
+        fill.style.width = `${pct}%`;
+        bar.appendChild(fill);
+
+        tile.append(nameEl, countRow, bar);
+
+        if (count > 0) {
+          tile.title = `คลิกดูรายการ Work Permit ของ ${area}`;
+          tile.addEventListener('click', () => {
+            statsSelectedArea = statsSelectedArea === area ? null : area;
+            renderApprovalStats();
+          });
+        }
+
+        elStatsAreaGrid.appendChild(tile);
+      });
+    }
 
     // Render drill-down detail list if an area is selected
     if (elStatsDetailBox && elStatsDetailTitle && elStatsDetailList) {
@@ -826,6 +842,134 @@
         elStatsDetailBox.hidden = true;
       }
     }
+  }
+
+  function renderStatsBarChart(countsByArea, isMonthMode, maxCount) {
+    if (!elStatsChartWrap) return;
+
+    const rawTop = isMonthMode ? Math.max(MONTHLY_TARGET_LIMIT, maxCount) : Math.max(1, maxCount);
+    const step = rawTop <= 10 ? 2 : rawTop <= 25 ? 5 : rawTop <= 100 ? 10 : rawTop <= 250 ? 25 : Math.ceil(rawTop / 5 / 10) * 10;
+    const yMax = Math.ceil((rawTop + (isMonthMode ? step : 0)) / step) * step;
+
+    const scroll = document.createElement('div');
+    scroll.className = 'stats-chart-scroll';
+
+    const inner = document.createElement('div');
+    inner.className = 'stats-chart-inner';
+
+    const plot = document.createElement('div');
+    plot.className = 'stats-chart-plot';
+
+    // Horizontal gridlines & Y ticks
+    for (let v = 0; v <= yMax; v += step) {
+      const pctFromBottom = (v / yMax) * 100;
+      const line = document.createElement('div');
+      line.className = 'stats-chart-gridline';
+      line.style.bottom = `${pctFromBottom}%`;
+      const tick = document.createElement('span');
+      tick.className = 'stats-chart-ytick';
+      tick.textContent = v.toLocaleString('th-TH');
+      line.appendChild(tick);
+      plot.appendChild(line);
+    }
+
+    // Dashed red target line at 40 (monthly mode ONLY)
+    if (isMonthMode) {
+      const tLine = document.createElement('div');
+      tLine.className = 'stats-chart-target-line';
+      tLine.style.bottom = `${(MONTHLY_TARGET_LIMIT / yMax) * 100}%`;
+      plot.appendChild(tLine);
+    }
+
+    const xRow = document.createElement('div');
+    xRow.className = 'stats-chart-xlabels';
+
+    countsByArea.forEach((count, area) => {
+      const col = document.createElement('div');
+      col.className = 'stats-chart-col';
+
+      const heightPct = count > 0 ? Math.max(2, (count / yMax) * 100) : 0;
+      const bar = document.createElement('button');
+      bar.type = 'button';
+      const toneClass = isMonthMode
+        ? (count < MONTHLY_TARGET_LIMIT ? ' bar-below' : ' bar-met')
+        : ' bar-normal';
+      bar.className = 'stats-chart-bar' +
+        toneClass +
+        (count > 0 ? ' has-data' : '') +
+        (statsSelectedArea === area ? ' selected' : '');
+      bar.style.height = `${heightPct}%`;
+
+      if (count > 0) {
+        const val = document.createElement('span');
+        val.className = 'stats-chart-val';
+        val.textContent = count.toLocaleString('th-TH');
+        bar.appendChild(val);
+        bar.addEventListener('click', () => {
+          statsSelectedArea = statsSelectedArea === area ? null : area;
+          renderApprovalStats();
+        });
+      }
+
+      // Hover tooltip
+      const tt = document.createElement('div');
+      tt.className = 'stats-chart-tooltip';
+      const ttTitle = document.createElement('div');
+      ttTitle.className = 'stats-chart-tt-title';
+      ttTitle.textContent = area;
+      const ttRow = document.createElement('div');
+      ttRow.className = 'stats-chart-tt-row';
+      const ttDot = document.createElement('span');
+      ttDot.className = 'stats-chart-tt-dot';
+      ttDot.style.background = isMonthMode
+        ? (count < MONTHLY_TARGET_LIMIT ? '#e11d48' : '#7c3aed')
+        : '#4f46e5';
+      const ttText = document.createElement('span');
+      if (isMonthMode) {
+        const pctTarget = Math.round((count / MONTHLY_TARGET_LIMIT) * 100);
+        ttText.textContent = `จำนวนตรวจจริง: ${count.toLocaleString('th-TH')} ครั้ง (${pctTarget}%)`;
+      } else {
+        ttText.textContent = `จำนวนตรวจจริง: ${count.toLocaleString('th-TH')} ครั้ง`;
+      }
+      ttRow.append(ttDot, ttText);
+      tt.append(ttTitle, ttRow);
+
+      col.append(tt, bar);
+      plot.appendChild(col);
+
+      const xLabel = document.createElement('div');
+      xLabel.className = 'stats-chart-xlabel';
+      xLabel.textContent = area;
+      xRow.appendChild(xLabel);
+    });
+
+    inner.append(plot, xRow);
+    scroll.appendChild(inner);
+
+    // Legend
+    const legend = document.createElement('div');
+    legend.className = 'stats-chart-legend';
+    const makeLegend = (cls, text) => {
+      const item = document.createElement('span');
+      item.className = 'stats-legend-item';
+      const sw = document.createElement('span');
+      sw.className = `stats-legend-swatch ${cls}`;
+      const lbl = document.createElement('span');
+      lbl.textContent = text;
+      item.append(sw, lbl);
+      return item;
+    };
+    if (isMonthMode) {
+      legend.append(
+        makeLegend('met', `ถึงเป้า (≥ ${MONTHLY_TARGET_LIMIT} ครั้ง)`),
+        makeLegend('below', `ต่ำกว่าเป้า (< ${MONTHLY_TARGET_LIMIT} ครั้ง)`),
+        makeLegend('target', `เป้าหมาย (${MONTHLY_TARGET_LIMIT} ครั้ง/เดือน)`)
+      );
+    } else {
+      legend.append(makeLegend('normal', 'จำนวนตรวจจริง (ครั้ง)'));
+    }
+
+    elStatsChartWrap.replaceChildren(scroll, legend);
   }
 
   function setBanner(message, type) {
