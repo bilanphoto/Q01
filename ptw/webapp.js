@@ -857,6 +857,7 @@
     const extracted = [];
     const seen = new Set();
     let skippedNotClose = 0;
+    let skippedIncomplete = 0;
 
     // Detect header row if tab-separated
     for (let i = 0; i < Math.min(lines.length, 5); i++) {
@@ -872,14 +873,6 @@
         break;
       }
     }
-
-    // If no header row was pasted, check whether any row contains a recognizable status column
-    const hasStatusInfoInRows =
-      statusCol !== -1 ||
-      lines.some((line) => {
-        const cols = line.includes('\t') ? line.split('\t').map((c) => c.trim()) : [line];
-        return cols.some((c) => knownStatusCellRe.test(c));
-      });
 
     for (const line of lines) {
       const cols = line.includes('\t')
@@ -905,17 +898,26 @@
 
       if (!permitNo) continue;
 
-      // Filter strictly for status === Close
+      // Filter strictly for status === Close (block incomplete rows with only permit number)
       if (statusCol !== -1) {
         const statusVal = (cols[statusCol] || '').trim();
+        if (!statusVal) {
+          skippedIncomplete++;
+          continue;
+        }
         if (!isCloseStatusRe.test(statusVal)) {
           skippedNotClose++;
           continue;
         }
-      } else if (hasStatusInfoInRows) {
+      } else {
         const hasCloseCell = cols.some((c) => isCloseStatusRe.test(c));
+        const hasKnownOtherStatus = cols.some((c) => knownStatusCellRe.test(c) && !isCloseStatusRe.test(c));
         if (!hasCloseCell) {
-          skippedNotClose++;
+          if (hasKnownOtherStatus) {
+            skippedNotClose++;
+          } else {
+            skippedIncomplete++;
+          }
           continue;
         }
       }
@@ -942,9 +944,13 @@
     if (extracted.length === 0) {
       permits = [];
       renderPermitList();
-      if (skippedNotClose > 0) {
+      if (skippedIncomplete > 0) {
+        const msg = `ข้อมูลไม่ครบ! พบเลขที่ใบอนุญาต ${skippedIncomplete} รายการ แต่ไม่พบสถานะ Close — กรุณาลากคลุม "ทั้งบรรทัด" ตั้งแต่ลำดับจนถึงช่อง Close แล้วคัดลอกมาวางใหม่ครับ`;
+        setBanner(msg, 'error');
+        showToast('ข้อมูลไม่ครบ — กรุณาคัดลอกทั้งบรรทัดจนถึงช่อง Close', 'error', 5500);
+      } else if (skippedNotClose > 0) {
         setBanner(
-          `ไม่พบสถานะ Close (ข้ามไป ${skippedNotClose} รายการ) — กรุณาลากคลุม "ทั้งบรรทัด" ตั้งแต่ลำดับจนถึงช่อง Close แล้วคัดลอกมาวางใหม่ครับ`,
+          `ไม่พบสถานะ Close (ข้ามสถานะอื่นไปทั้งหมด ${skippedNotClose} รายการ)`,
           'warning'
         );
       } else {
