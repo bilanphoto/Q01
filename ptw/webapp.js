@@ -1258,6 +1258,28 @@
               try{if(!mDate&&f.contentDocument)mDate=findDate(f.contentDocument);}catch(e){}
             });
           }
+          function findUser(doc){
+            var raw=(doc.body&&doc.body.textContent)||'';
+            var m=raw.match(/\\bUSER\\s*[:\\-]?\\s*([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s*\\(\\s*\\d{4,8}\\s*\\)/i);
+            if(m&&m[1]) return m[1].replace(/\\s+/g,' ').trim();
+            var m2=raw.match(/\\bUSER\\s+([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s+(?=DEPT\\b|ROLE\\b)/i);
+            if(m2&&m2[1]) return m2[1].replace(/\\s+/g,' ').trim();
+            var uEl=[].slice.call(doc.querySelectorAll('[id*="user" i],[class*="user" i],[id*="profile" i],[class*="profile" i]')).find(function(el){
+              return /\\(\\s*\\d{4,8}\\s*\\)/.test((el.textContent||'').trim());
+            });
+            if(uEl){
+              var ut=(uEl.textContent||'').replace(/\\s+/g,' ').trim();
+              var mu=ut.match(/(?:USER\\s*[:\\-]?\\s*)?([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s*\\(\\s*\\d{4,8}\\s*\\)/i);
+              if(mu&&mu[1]) return mu[1].trim();
+            }
+            return '';
+          }
+          var uName=findUser(document);
+          if(!uName){
+            [].slice.call(document.querySelectorAll('iframe')).forEach(function(f){
+              try{if(!uName&&f.contentDocument)uName=findUser(f.contentDocument);}catch(e){}
+            });
+          }
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
           var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
@@ -1284,7 +1306,7 @@
               });
             });
             if(!out.length){alert('ไม่พบรายการ Work Permit สถานะ Close ในหน้านี้');return;}
-            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'')+(mDate?'&date='+encodeURIComponent(mDate):'');
+            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'')+(mDate?'&date='+encodeURIComponent(mDate):'')+(uName?'&user='+encodeURIComponent(uName):'');
             window.open(url,'_blank');
           },500);
         })();`
@@ -1424,9 +1446,22 @@
     return true;
   }
 
+  function applyImportedUser(rawUser) {
+    const clean = String(rawUser || '')
+      .replace(/^USER\s*[:\-]?\s*/i, '')
+      .replace(/\s*\(\s*\d{4,8}\s*\)\s*$/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean || !elAuditorName) return false;
+    elAuditorName.value = clean;
+    persistSettings();
+    showToast(`ดึงชื่อผู้ตรวจอัตโนมัติ: ${clean}`, 'success', 4500);
+    return true;
+  }
+
   function checkUrlHashImport() {
     const hash = window.location.hash || '';
-    if (!hash || (!hash.includes('permits=') && !hash.includes('plant=') && !hash.includes('date='))) return;
+    if (!hash || (!hash.includes('permits=') && !hash.includes('plant=') && !hash.includes('date=') && !hash.includes('user='))) return;
     try {
       const params = new URLSearchParams(hash.slice(1));
       const plantParam = params.get('plant');
@@ -1436,6 +1471,10 @@
       const dateParam = params.get('date');
       if (dateParam) {
         applyImportedDate(dateParam);
+      }
+      const userParam = params.get('user');
+      if (userParam) {
+        applyImportedUser(userParam);
       }
       const permitsParam = params.get('permits');
       if (permitsParam) {
