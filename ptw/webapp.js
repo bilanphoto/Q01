@@ -1229,6 +1229,35 @@
               try{if(!plant&&f.contentDocument)plant=findPlant(f.contentDocument);}catch(e){}
             });
           }
+          function findDate(doc){
+            var dRe=/\\b(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})\\b/;
+            var isoRe=/\\b(\\d{4})-(\\d{2})-(\\d{2})\\b/;
+            var els=[].slice.call(doc.querySelectorAll('input[id*="date" i],input[name*="date" i],input[type="date"],input.datepicker,input'));
+            for(var i=0;i<els.length;i++){
+              var v=(els[i].value||'').trim();
+              if(!v)continue;
+              if(isoRe.test(v)) return v.match(isoRe)[0];
+              if(dRe.test(v)){
+                var m=v.match(dRe);
+                var y=+m[3]; if(y>2400) y-=543;
+                return y+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+              }
+            }
+            var bodyTxt=(doc.body&&doc.body.innerText)||'';
+            var dm=bodyTxt.match(/Daily\\s*Meeting\\s*Date[^\\d]*(\\d{1,2}[\\/-]\\d{1,2}[\\/-]\\d{4})/i);
+            if(dm){
+              var pm=dm[1].match(dRe);
+              var py=+pm[3]; if(py>2400) py-=543;
+              return py+'-'+('0'+pm[2]).slice(-2)+'-'+('0'+pm[1]).slice(-2);
+            }
+            return '';
+          }
+          var mDate=findDate(document);
+          if(!mDate){
+            [].slice.call(document.querySelectorAll('iframe')).forEach(function(f){
+              try{if(!mDate&&f.contentDocument)mDate=findDate(f.contentDocument);}catch(e){}
+            });
+          }
           var tabs=[].slice.call(document.querySelectorAll('a,button,li,[role="tab"],.nav-link'));
           var wp=tabs.find(function(e){return e.id!=='bookmarklet-link' && /work\\s*permit/i.test(e.textContent||'');});
           if(wp && !wp.classList.contains('active')) wp.click();
@@ -1255,7 +1284,7 @@
               });
             });
             if(!out.length){alert('ไม่พบรายการ Work Permit สถานะ Close ในหน้านี้');return;}
-            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'');
+            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'')+(mDate?'&date='+encodeURIComponent(mDate):'');
             window.open(url,'_blank');
           },500);
         })();`
@@ -1373,14 +1402,40 @@
     return true;
   }
 
+  function applyImportedDate(rawDate) {
+    const clean = String(rawDate || '').trim();
+    if (!clean) return false;
+    let iso = '';
+    const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (isoMatch) {
+      iso = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+    } else {
+      const dm = clean.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+      if (dm) {
+        let y = Number(dm[3]);
+        if (y > 2400) y -= 543;
+        iso = `${y}-${String(dm[2]).padStart(2, '0')}-${String(dm[1]).padStart(2, '0')}`;
+      }
+    }
+    if (!iso || !elAuditDate) return false;
+    elAuditDate.value = iso;
+    refreshDuplicateStatuses();
+    showToast(`ดึงวันที่อัตโนมัติจาก Daily Report: ${formatIsoDateShort(iso)}`, 'success', 4500);
+    return true;
+  }
+
   function checkUrlHashImport() {
     const hash = window.location.hash || '';
-    if (!hash || (!hash.includes('permits=') && !hash.includes('plant='))) return;
+    if (!hash || (!hash.includes('permits=') && !hash.includes('plant=') && !hash.includes('date='))) return;
     try {
       const params = new URLSearchParams(hash.slice(1));
       const plantParam = params.get('plant');
       if (plantParam) {
         applyImportedPlant(plantParam);
+      }
+      const dateParam = params.get('date');
+      if (dateParam) {
+        applyImportedDate(dateParam);
       }
       const permitsParam = params.get('permits');
       if (permitsParam) {
