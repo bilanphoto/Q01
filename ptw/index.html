@@ -6,7 +6,7 @@
   <title>PTW — Permit Proof (บันทึก Work Permit 1-Click)</title>
   <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=4">
   <link rel="apple-touch-icon" sizes="512x512" href="../icon.png?v=4">
-  <link rel="stylesheet" href="webapp.css?v=2.0.28">
+  <link rel="stylesheet" href="webapp.css?v=2.0.29">
 </head>
 <body>
   <div class="page">
@@ -51,6 +51,51 @@
     </header>
 
     <main class="container">
+      <!-- TOP ONBOARDING: 1-CLICK BOOKMARKLET (Auto-collapses once used/installed) -->
+      <section id="bm-setup-section" class="card bm-hero-card" aria-labelledby="bm-setup-title">
+        <!-- Expanded state (shown first time) -->
+        <div id="bm-expanded-view">
+          <div class="bm-hero-head">
+            <div>
+              <div class="bm-hero-eyebrow">★ แนะนำ • ทำครั้งเดียวจบ</div>
+              <h2 id="bm-setup-title">ติดตั้ง 1-Click Bookmarklet</h2>
+              <p class="card-sub">
+                กดปุ่มเดียวจากหน้า Daily Report เพื่อดึง <strong>Work Permit (Close) + พื้นที่ + วันที่ + ชื่อผู้ตรวจ</strong> เข้ามาให้อัตโนมัติ
+              </p>
+            </div>
+            <button type="button" id="btn-bm-mark-installed" class="bm-dismiss-btn">
+              ติดตั้งแล้ว (ย่อเก็บไว้)
+            </button>
+          </div>
+          <ol class="bm-steps" style="margin-top: 10px;">
+            <li>กด <kbd>Ctrl+Shift+B</kbd> (Windows) หรือ <kbd>Cmd+Shift+B</kbd> (Mac) เพื่อแสดงแถบ Bookmark ด้านบนของเบราว์เซอร์</li>
+            <li>เอาเมาส์คลิกค้างที่ปุ่มสีน้ำเงินด้านล่าง <strong>ลากขึ้นไปวางบนแถบ Bookmark</strong></li>
+            <li>เวลาใช้งาน: เปิดหน้า <strong>Daily Report</strong> → เลือก Plant → กดปุ่มนั้นที่แถบ Bookmark 1 ครั้ง</li>
+          </ol>
+          <div class="bookmarklet-row" style="margin-top: 10px;">
+            <a id="bookmarklet-link" class="bookmarklet-btn" href="#" draggable="true">
+              <span class="bm-drag-icon" aria-hidden="true">⠿</span>
+              <span>★ ดึง PTW + ข้อมูลอัตโนมัติ → Permit Proof</span>
+            </a>
+            <span id="bookmarklet-mode-hint" class="hint"></span>
+          </div>
+        </div>
+
+        <!-- Collapsed state (auto-shown once Bookmarklet is used or marked installed) -->
+        <div id="bm-collapsed-view" class="bm-collapsed-bar" hidden>
+          <div class="bm-collapsed-left">
+            <span class="bm-check-dot" aria-hidden="true">✓</span>
+            <div>
+              <strong>ติดตั้ง 1-Click Bookmarklet แล้ว</strong>
+              <span class="bm-collapsed-sub">เปิดหน้า Daily Report แล้วกดปุ่มที่แถบ Bookmark เพื่อดึงข้อมูลได้ทันที</span>
+            </div>
+          </div>
+          <button type="button" id="btn-bm-reopen" class="bm-reopen-btn">
+            ดูวิธีติดตั้ง / ลากใหม่
+          </button>
+        </div>
+      </section>
+
       <!-- CARD 1: SETTINGS -->
       <section class="card" aria-labelledby="settings-title">
         <div class="card-head">
@@ -103,19 +148,15 @@
       <section class="card" aria-labelledby="import-title">
         <div class="card-head">
           <div>
-            <h2 id="import-title">2. นำเข้าข้อมูล Work Permit จากหน้า Report</h2>
+            <h2 id="import-title">2. นำเข้าข้อมูล Work Permit (วิธีสำรอง)</h2>
             <p class="card-sub">
-              <strong>เลือกใช้เพียง 1 วิธีที่สะดวก (ไม่ต้องทำครบทุกวิธี)</strong> — ระบบจะกรองดึงเฉพาะสถานะ <strong>Close</strong> เท่านั้น
+              ใช้กรณีไม่สะดวกใช้ Bookmarklet ด้านบน — <strong>เลือกเพียง 1 วิธี</strong> (กรองเฉพาะสถานะ <strong>Close</strong> เท่านั้น)
             </p>
           </div>
         </div>
 
-        <div class="import-method-tabs" role="tablist" aria-label="เลือกวิธีนำเข้าข้อมูล">
-          <button type="button" class="import-tab-btn active" role="tab" aria-selected="true" data-import-tab="bookmarklet">
-            <span>★ 1-Click Bookmarklet</span>
-            <span class="import-tab-badge">แนะนำ</span>
-          </button>
-          <button type="button" class="import-tab-btn" role="tab" aria-selected="false" data-import-tab="clipboard">
+        <div class="import-method-tabs import-tabs-two" role="tablist" aria-label="เลือกวิธีนำเข้าข้อมูล">
+          <button type="button" class="import-tab-btn active" role="tab" aria-selected="true" data-import-tab="clipboard">
             <span>คัดลอกวาง (Clipboard)</span>
           </button>
           <button type="button" class="import-tab-btn" role="tab" aria-selected="false" data-import-tab="manual">
@@ -123,26 +164,8 @@
           </button>
         </div>
 
-        <!-- Tab 1: Bookmarklet -->
-        <div class="import-tab-panel" data-import-panel="bookmarklet">
-          <div class="bookmarklet-card-inner">
-            <ol class="bm-steps">
-              <li>กด <kbd>Ctrl+Shift+B</kbd> (Windows) หรือ <kbd>Cmd+Shift+B</kbd> (Mac) เพื่อแสดงแถบ Bookmark ด้านบนของเบราว์เซอร์</li>
-              <li>เอาเมาส์คลิกค้างที่ปุ่มสีน้ำเงินด้านล่าง <strong>ลากขึ้นไปวางบนแถบ Bookmark</strong> (ทำครั้งเดียวจบ)</li>
-              <li>เวลาใช้งาน: เปิดหน้า <strong>Daily Report</strong> → เลือก Plant → กดปุ่มนั้นที่แถบ Bookmark 1 ครั้ง</li>
-            </ol>
-            <div class="bookmarklet-row">
-              <a id="bookmarklet-link" class="bookmarklet-btn" href="#" draggable="true">
-                <span class="bm-drag-icon" aria-hidden="true">⠿</span>
-                <span>★ ดึง PTW + ข้อมูลอัตโนมัติ → Permit Proof</span>
-              </a>
-              <span id="bookmarklet-mode-hint" class="hint"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: Clipboard -->
-        <div class="import-tab-panel" data-import-panel="clipboard" hidden>
+        <!-- Tab 1: Clipboard -->
+        <div class="import-tab-panel" data-import-panel="clipboard">
           <p class="hint" style="margin: 0 0 10px;">
             ไปที่หน้า Report แท็บ <strong>Work Permit</strong> → ลากคลุม <strong>ทั้งบรรทัด</strong> กด <code>Ctrl+C</code> (หรือ <code>Cmd+C</code>) แล้วกดวางด้านล่างได้เลย
           </p>
@@ -166,7 +189,7 @@
           ></textarea>
         </div>
 
-        <!-- Tab 3: Manual -->
+        <!-- Tab 2: Manual -->
         <div class="import-tab-panel" data-import-panel="manual" hidden>
           <p class="hint" style="margin: 0 0 10px;">
             กรอกเลขที่ใบอนุญาตและเลือกประเภทงานทีละรายการ (เหมาะสำหรับเพิ่มเฉพาะใบที่ต้องการ)
@@ -306,6 +329,6 @@
   <!-- JSZip + Embedded PTW Audit Form (.docx) template -->
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="ptw-form-template.js"></script>
-  <script src="webapp.js?v=2.0.28"></script>
+  <script src="webapp.js?v=2.0.29"></script>
 </body>
 </html>

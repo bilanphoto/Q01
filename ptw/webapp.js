@@ -640,7 +640,47 @@
       });
     }
 
-    // Section 2: Import Method Tabs
+    // Bookmarklet Onboarding Card (Auto-collapse once installed/used)
+    const STORAGE_KEY_BM_INSTALLED = 'permit_proof_bm_installed_v1';
+    const bmSetupSection = document.getElementById('bm-setup-section');
+    const bmExpandedView = document.getElementById('bm-expanded-view');
+    const bmCollapsedView = document.getElementById('bm-collapsed-view');
+    const btnBmMarkInstalled = document.getElementById('btn-bm-mark-installed');
+    const btnBmReopen = document.getElementById('btn-bm-reopen');
+
+    function setBookmarkletCollapsed(collapsed) {
+      if (!bmSetupSection || !bmExpandedView || !bmCollapsedView) return;
+      bmExpandedView.hidden = collapsed;
+      bmCollapsedView.hidden = !collapsed;
+      bmSetupSection.classList.toggle('is-collapsed', collapsed);
+    }
+
+    let bmAlreadyInstalled = false;
+    try {
+      bmAlreadyInstalled = localStorage.getItem(STORAGE_KEY_BM_INSTALLED) === '1';
+    } catch {
+      bmAlreadyInstalled = false;
+    }
+    setBookmarkletCollapsed(bmAlreadyInstalled);
+
+    if (btnBmMarkInstalled) {
+      btnBmMarkInstalled.addEventListener('click', () => {
+        try {
+          localStorage.setItem(STORAGE_KEY_BM_INSTALLED, '1');
+        } catch {
+          // ignore
+        }
+        setBookmarkletCollapsed(true);
+      });
+    }
+
+    if (btnBmReopen) {
+      btnBmReopen.addEventListener('click', () => {
+        setBookmarkletCollapsed(false);
+      });
+    }
+
+    // Section 2: Import Method Tabs (Clipboard / Manual)
     const importTabBtns = document.querySelectorAll('[data-import-tab]');
     const importTabPanels = document.querySelectorAll('[data-import-panel]');
     function setImportTab(tabKey) {
@@ -654,10 +694,10 @@
       });
     }
     if (importTabBtns.length > 0) {
-      let savedTab = 'bookmarklet';
+      let savedTab = 'clipboard';
       try {
         const s = localStorage.getItem('permit_proof_import_tab_v1');
-        if (s === 'bookmarklet' || s === 'clipboard' || s === 'manual') savedTab = s;
+        if (s === 'clipboard' || s === 'manual') savedTab = s;
       } catch {
         // ignore
       }
@@ -1353,7 +1393,7 @@
               });
             });
             if(!out.length){alert('ไม่พบรายการ Work Permit สถานะ Close ในหน้านี้');return;}
-            var url=${JSON.stringify(baseUrl)}+'#permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'')+(mDate?'&date='+encodeURIComponent(mDate):'')+(uName?'&user='+encodeURIComponent(uName):'');
+            var url=${JSON.stringify(baseUrl)}+'#bm=1&permits='+encodeURIComponent(JSON.stringify(out))+(plant?'&plant='+encodeURIComponent(plant):'')+(mDate?'&date='+encodeURIComponent(mDate):'')+(uName?'&user='+encodeURIComponent(uName):'');
             window.open(url,'_blank');
           },500);
         })();`
@@ -1509,9 +1549,25 @@
 
   function checkUrlHashImport() {
     const hash = window.location.hash || '';
-    if (!hash || (!hash.includes('permits=') && !hash.includes('plant=') && !hash.includes('date=') && !hash.includes('user='))) return;
+    if (!hash || (!hash.includes('permits=') && !hash.includes('plant=') && !hash.includes('date=') && !hash.includes('user=') && !hash.includes('bm='))) return;
     try {
       const params = new URLSearchParams(hash.slice(1));
+      // Auto-detect that user successfully used the Bookmarklet -> collapse setup banner
+      if (params.get('bm') === '1' || params.has('permits')) {
+        try {
+          localStorage.setItem('permit_proof_bm_installed_v1', '1');
+        } catch {
+          // ignore
+        }
+        const bmSec = document.getElementById('bm-setup-section');
+        const bmExp = document.getElementById('bm-expanded-view');
+        const bmCol = document.getElementById('bm-collapsed-view');
+        if (bmSec && bmExp && bmCol) {
+          bmExp.hidden = true;
+          bmCol.hidden = false;
+          bmSec.classList.add('is-collapsed');
+        }
+      }
       const plantParam = params.get('plant');
       if (plantParam) {
         applyImportedPlant(plantParam);
