@@ -1259,18 +1259,21 @@
             });
           }
           function findUser(doc){
+            function firstOnly(s){
+              return (s||'').replace(/^USER\\s*[:\\-]?\\s*/i,'').replace(/\\s*\\(\\s*\\d{4,8}\\s*\\)\\s*$/,'').replace(/\\s+/g,' ').trim().split(' ')[0]||'';
+            }
             var raw=(doc.body&&doc.body.textContent)||'';
             var m=raw.match(/\\bUSER\\s*[:\\-]?\\s*([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s*\\(\\s*\\d{4,8}\\s*\\)/i);
-            if(m&&m[1]) return m[1].replace(/\\s+/g,' ').trim();
+            if(m&&m[1]) return firstOnly(m[1]);
             var m2=raw.match(/\\bUSER\\s+([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s+(?=DEPT\\b|ROLE\\b)/i);
-            if(m2&&m2[1]) return m2[1].replace(/\\s+/g,' ').trim();
+            if(m2&&m2[1]) return firstOnly(m2[1]);
             var uEl=[].slice.call(doc.querySelectorAll('[id*="user" i],[class*="user" i],[id*="profile" i],[class*="profile" i]')).find(function(el){
               return /\\(\\s*\\d{4,8}\\s*\\)/.test((el.textContent||'').trim());
             });
             if(uEl){
               var ut=(uEl.textContent||'').replace(/\\s+/g,' ').trim();
               var mu=ut.match(/(?:USER\\s*[:\\-]?\\s*)?([\\u0E00-\\u0E7FA-Za-z. ]{2,60}?)\\s*\\(\\s*\\d{4,8}\\s*\\)/i);
-              if(mu&&mu[1]) return mu[1].trim();
+              if(mu&&mu[1]) return firstOnly(mu[1]);
             }
             return '';
           }
@@ -1451,7 +1454,8 @@
       .replace(/^USER\s*[:\-]?\s*/i, '')
       .replace(/\s*\(\s*\d{4,8}\s*\)\s*$/, '')
       .replace(/\s+/g, ' ')
-      .trim();
+      .trim()
+      .split(' ')[0] || '';
     if (!clean || !elAuditorName) return false;
     elAuditorName.value = clean;
     persistSettings();
