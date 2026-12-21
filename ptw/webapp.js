@@ -630,6 +630,41 @@
         renderApprovalStats();
       });
     }
+
+    // Section 2: Import Method Tabs
+    const importTabBtns = document.querySelectorAll('[data-import-tab]');
+    const importTabPanels = document.querySelectorAll('[data-import-panel]');
+    function setImportTab(tabKey) {
+      importTabBtns.forEach((b) => {
+        const isActive = b.dataset.importTab === tabKey;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      importTabPanels.forEach((p) => {
+        p.hidden = p.dataset.importPanel !== tabKey;
+      });
+    }
+    if (importTabBtns.length > 0) {
+      let savedTab = 'bookmarklet';
+      try {
+        const s = localStorage.getItem('permit_proof_import_tab_v1');
+        if (s === 'bookmarklet' || s === 'clipboard' || s === 'manual') savedTab = s;
+      } catch {
+        // ignore
+      }
+      setImportTab(savedTab);
+      importTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tabKey = btn.dataset.importTab;
+          setImportTab(tabKey);
+          try {
+            localStorage.setItem('permit_proof_import_tab_v1', tabKey);
+          } catch {
+            // ignore
+          }
+        });
+      });
+    }
   }
 
   // ==========================================
