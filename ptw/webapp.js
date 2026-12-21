@@ -262,6 +262,15 @@
     subscribeAllPtwAudits();
     checkUrlHashImport();
     window.addEventListener('hashchange', checkUrlHashImport);
+
+    const topbarEl = document.querySelector('.topbar');
+    if (topbarEl) {
+      const syncTopbarShadow = () => {
+        topbarEl.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+      syncTopbarShadow();
+      window.addEventListener('scroll', syncTopbarShadow, { passive: true });
+    }
   }
 
   function normalizePermitKey(rawNo) {
