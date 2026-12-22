@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STR Cleaning — ระบบบันทึกข้อมูลการทำงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+  <!-- PTT Mission Graphic Background Layer -->
+  <div class="ptt-mission-bg" aria-hidden="true">
+    <div class="ptt-mission-watermark">
+      <span class="ptt-watermark-tag">พันธกิจ ปตท. • PTT MISSION</span>
+      <p class="ptt-watermark-text">
+        “ดำเนินธุรกิจด้านพลังงานและธุรกิจที่เกี่ยวข้องอย่างครบวงจรในฐานะเป็นบริษัทพลังงานแห่งชาติ
+        โดยดูแลผู้มีส่วนได้ส่วนเสียอย่างสมดุลและยั่งยืน”
+      </p>
+      <span class="ptt-watermark-sub">Together for Sustainable Thailand, Sustainable World</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="m9 14 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">STR Cleaning</h1>
+          <p class="brand-subtitle">ระบบบันทึกข้อมูลและติดตามงานทำความสะอาด</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn-secondary" style="text-decoration: none;" title="กลับหน้าเมนูหลัก" aria-label="กลับหน้าเมนูหลัก">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>หน้าหลัก</span>
+        </a>
+
+        <button type="button" id="openGuideBtn" class="btn btn-secondary btn-guide" title="คู่มือการใช้งานระบบ" aria-label="คู่มือการใช้งานระบบ">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>คู่มือ</span>
+        </button>
+
+        <button type="button" id="printPdfBtn" class="btn btn-secondary" title="พิมพ์รายงานหรือบันทึกเป็น PDF">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>พิมพ์ / PDF</span>
+        </button>
+
+        <button type="button" id="exportCsvBtn" class="btn btn-secondary" title="ส่งออกไฟล์ CSV">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export CSV</span>
+        </button>
+
+        <button
+          type="button"
+          id="openAddModalBtn"
+          class="btn btn-add"
+          aria-label="เพิ่มข้อมูลใหม่"
+          title="เพิ่มข้อมูลใหม่"
+        >
+          <span class="add-symbol" aria-hidden="true">+</span>
+          <span class="add-label">เพิ่มข้อมูล</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Print-only Report Header -->
+    <div class="print-only-header" aria-hidden="true">
+      <div class="print-header-top">
+        <div>
+          <h1 class="print-title">รายงานบันทึกการทำความสะอาด STR Cleaning</h1>
+          <p class="print-subtitle">บริษัท ปตท. จำกัด (มหาชน) • ระบบบันทึกข้อมูลและติดตามงานทำความสะอาด</p>
+        </div>
+        <div class="print-meta">
+          <div id="printDateText"></div>
+          <div id="printFilterSummary"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Last Cleaned Tracker Cards -->
+    <section class="tracker-grid" aria-label="สรุปรอบทำความสะอาดล่าสุด">
+      <div class="tracker-card" id="trackerAirComp" data-tracker-type="STR air comp. cleaning" role="button" tabindex="0">
+        <div class="tracker-top">
+          <span class="tracker-label">STR air comp. cleaning</span>
+          <span id="trackerAirStatus" class="tracker-status is-empty">ยังไม่มีข้อมูล</span>
+        </div>
+        <div class="tracker-counter-row">
+          <div class="tracker-counter">
+            <span id="trackerAirNum" class="tracker-num is-empty">-</span>
+            <span class="tracker-denom">/ <span id="airCompDaysLabel">15</span> วัน</span>
+          </div>
+          <span id="trackerAirSub" class="tracker-sub">ยังไม่มีประวัติการล้าง</span>
+        </div>
+        <div class="tracker-progress-track" aria-hidden="true">
+          <div id="trackerAirBar" class="tracker-progress-fill"></div>
+        </div>
+        <div class="tracker-footer">
+          <span id="trackerAirMeta" class="tracker-meta">ยังไม่มีประวัติการล้าง</span>
+          <button
+            type="button"
+            class="cycle-open-btn"
+            data-cycle-target="airCompDays"
+            aria-label="ตั้งค่ารอบแจ้งเตือน STR air comp. cleaning"
+            title="ตั้งค่ารอบแจ้งเตือน"
+          >+</button>
+        </div>
+      </div>
+
+      <div class="tracker-card" id="trackerRawWater" data-tracker-type="STR raw water cleaning" role="button" tabindex="0">
+        <div class="tracker-top">
+          <span class="tracker-label">STR raw water cleaning</span>
+          <span id="trackerRawStatus" class="tracker-status is-empty">ยังไม่มีข้อมูล</span>
+        </div>
+        <div class="tracker-counter-row">
+          <div class="tracker-counter">
+            <span id="trackerRawNum" class="tracker-num is-empty">-</span>
+            <span class="tracker-denom">/ <span id="rawWaterDaysLabel">15</span> วัน</span>
+          </div>
+          <span id="trackerRawSub" class="tracker-sub">ยังไม่มีประวัติการล้าง</span>
+        </div>
+        <div class="tracker-progress-track" aria-hidden="true">
+          <div id="trackerRawBar" class="tracker-progress-fill"></div>
+        </div>
+        <div class="tracker-footer">
+          <span id="trackerRawMeta" class="tracker-meta">ยังไม่มีประวัติการล้าง</span>
+          <button
+            type="button"
+            class="cycle-open-btn"
+            data-cycle-target="rawWaterDays"
+            aria-label="ตั้งค่ารอบแจ้งเตือน STR raw water cleaning"
+            title="ตั้งค่ารอบแจ้งเตือน"
+          >+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary & Filter Toolbar -->
+    <section class="toolbar-wrap" aria-label="ตัวกรองและค้นหาข้อมูล">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button
+            type="button"
+            id="toggleFiltersBtn"
+            class="filter-pill is-active btn-filter-toggle"
+            aria-expanded="false"
+            aria-controls="extraFiltersPanel"
+          >
+            <span>ทั้งหมด</span>
+            <span id="countAll" class="pill-badge">0</span>
+            <svg class="toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <button type="button" id="clearFiltersBtn" class="btn btn-clear-filters is-hidden" title="ล้างตัวกรองทั้งหมด">
+            ล้างตัวกรอง
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ค้นหาวันที่, ผู้ปฏิบัติงาน, Shift, Remark..."
+            aria-label="ค้นหาข้อมูล"
+          />
+        </div>
+      </div>
+
+      <!-- Collapsible Extra Filters Panel (hidden by default) -->
+      <div id="extraFiltersPanel" class="extra-filters-panel is-hidden">
+        <div class="stats-pills">
+          <button type="button" class="filter-pill is-active" data-filter="all">
+            ทุกประเภท
+          </button>
+          <button type="button" class="filter-pill" data-filter="STR air comp. cleaning">
+            STR air comp. cleaning <span id="countAirComp" class="pill-badge">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="STR raw water cleaning">
+            STR raw water cleaning <span id="countRawWater" class="pill-badge">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="Other">
+            Other <span id="countOther" class="pill-badge">0</span>
+          </button>
+        </div>
+
+        <div class="extra-filters-controls">
+          <select id="shiftFilter" class="toolbar-select" aria-label="กรองตาม Shift">
+            <option value="all">ทุก Shift</option>
+            <option value="A">Shift A</option>
+            <option value="B">Shift B</option>
+            <option value="C">Shift C</option>
+            <option value="D">Shift D</option>
+          </select>
+
+          <div class="date-range-group" aria-label="กรองตามช่วงวันที่">
+            <input type="date" id="dateFromFilter" class="toolbar-date" aria-label="ตั้งแต่วันที่" title="ตั้งแต่วันที่" />
+            <span class="date-range-sep" aria-hidden="true">–</span>
+            <input type="date" id="dateToFilter" class="toolbar-date" aria-label="ถึงวันที่" title="ถึงวันที่" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Data Table Card -->
+    <main class="table-card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="col-seq">ลำดับ</th>
+              <th class="col-date">วันที่ / เวลา</th>
+              <th class="col-operator">ผู้ปฏิบัติงาน</th>
+              <th class="col-shift">Shift</th>
+              <th class="col-type">ประเภทงาน</th>
+              <th class="col-images">รูปภาพ</th>
+              <th class="col-remark">Remark</th>
+              <th class="col-actions">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <!-- Rendered by app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M7 8h10" />
+            <path d="M7 12h6" />
+            <path d="M7 16h4" />
+          </svg>
+        </div>
+        <h2 class="empty-title">ยังไม่มีข้อมูลที่บันทึก</h2>
+        <p class="empty-desc">กดปุ่ม <strong>+</strong> ด้านบนเพื่อเพิ่มรายการบันทึก STR cleaning ใหม่</p>
+        <button type="button" id="emptyAddBtn" class="btn btn-primary">
+          <span>+ เพิ่มข้อมูลรายการแรก</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Record Modal -->
+  <dialog id="recordModal" class="modal-dialog" aria-labelledby="modalTitle">
+    <form id="recordForm" class="modal-content" method="dialog" novalidate>
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" class="modal-title">เพิ่มข้อมูลใหม่</h2>
+          <p class="modal-subtitle">กรอกรายละเอียดการปฏิบัติงานด้านล่าง</p>
+        </div>
+        <button type="button" id="closeModalBtn" class="btn-icon" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="editingId" value="" />
+
+        <!-- Row 1: Sequence + Date + Time -->
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="seqInput" class="form-label">ลำดับ</label>
+            <input
+              type="number"
+              id="seqInput"
+              name="seq"
+              class="form-control"
+              min="1"
+              readonly
+              aria-readonly="true"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="dateInput" class="form-label">
+              วันที่ <span class="required">*</span>
+            </label>
+            <input
+              type="date"
+              id="dateInput"
+              name="date"
+              class="form-control"
+              required
+            />
+            <span class="field-error" id="dateError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="timeInput" class="form-label">
+              เวลา <span class="required">*</span>
+            </label>
+            <input
+              type="time"
+              id="timeInput"
+              name="time"
+              class="form-control"
+              required
+            />
+            <span class="field-error" id="timeError" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Operator + Shift -->
+        <div class="form-row form-row-operator">
+          <div class="form-group">
+            <label for="operatorInput" class="form-label">
+              ผู้ปฏิบัติงาน <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="operatorInput"
+              name="operator"
+              class="form-control"
+              placeholder="กรอกชื่อผู้ปฏิบัติงาน..."
+              list="operatorSuggestions"
+              autocomplete="name"
+              required
+            />
+            <datalist id="operatorSuggestions"></datalist>
+            <span class="field-error" id="operatorError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="shiftSelect" class="form-label">
+              Shift <span class="required">*</span>
+            </label>
+            <select id="shiftSelect" name="shift" class="form-control" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dropdown: STR air comp. cleaning / STR raw water cleaning / Other -->
+        <div class="form-group">
+          <label for="typeSelect" class="form-label">
+            ประเภทงาน <span class="required">*</span>
+          </label>
+          <select id="typeSelect" name="type" class="form-control" required>
+            <option value="STR air comp. cleaning">STR air comp. cleaning</option>
+            <option value="STR raw water cleaning">STR raw water cleaning</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- Conditional Textbox when Other is selected -->
+        <div id="otherTypeGroup" class="form-group is-hidden">
+          <label for="otherTypeInput" class="form-label">
+            ระบุรายละเอียด (Other) <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="otherTypeInput"
+            name="otherType"
+            class="form-control"
+            placeholder="กรอกประเภทงานหรือรายละเอียดเพิ่มเติม..."
+            autocomplete="off"
+          />
+          <span class="field-error" id="otherTypeError" role="alert"></span>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">รูปภาพประกอบ</label>
+          <div class="upload-area">
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/*"
+              multiple
+              class="sr-only"
+            />
+            <button type="button" id="addImageBtn" class="btn btn-upload">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>เพิ่มรูปภาพ</span>
+            </button>
+            <span class="upload-hint">รองรับไฟล์รูปภาพ (เลือกได้หลายรูป)</span>
+          </div>
+          <div id="imagePreviewGrid" class="image-preview-grid" aria-live="polite"></div>
+        </div>
+
+        <!-- Remark -->
+        <div class="form-group">
+          <label for="remarkInput" class="form-label">Remark</label>
+          <textarea
+            id="remarkInput"
+            name="remark"
+            class="form-control form-textarea"
+            rows="3"
+            placeholder="หมายเหตุหรือรายละเอียดเพิ่มเติม..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancelModalBtn" class="btn btn-secondary">ยกเลิก</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+            <polyline points="17 21 17 13 7 13 7 21" />
+            <polyline points="7 3 7 8 15 8" />
+          </svg>
+          <span>Save</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Image Lightbox Modal -->
+  <dialog id="lightboxModal" class="lightbox-dialog" aria-label="ดูรูปภาพขนาดเต็ม">
+    <div class="lightbox-content">
+      <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="ปิดรูปภาพ">
+        &times;
+      </button>
+      <img id="lightboxImage" src="" alt="รูปภาพประกอบรายการ" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="confirmDeleteModal" class="confirm-dialog" aria-labelledby="confirmTitle">
+    <div class="confirm-content">
+      <h3 id="confirmTitle" class="confirm-title">ยืนยันการลบข้อมูล</h3>
+      <p id="confirmMessage" class="confirm-message">คุณต้องการลบรายการนี้ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้</p>
+      <div class="confirm-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">ยกเลิก</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">ลบรายการ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Firebase Connection Error Modal -->
+  <dialog id="connectionErrorModal" class="confirm-dialog" aria-labelledby="connectionErrorTitle">
+    <div class="confirm-content">
+      <div class="error-modal-header">
+        <span class="error-modal-icon" aria-hidden="true">!</span>
+        <h3 id="connectionErrorTitle" class="confirm-title">ไม่สามารถเชื่อมต่อ Firebase ได้</h3>
+      </div>
+      <p id="connectionErrorMessage" class="confirm-message">
+        กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต หรือสิทธิ์การเข้าถึง Firestore Rules แล้วลองใหม่อีกครั้ง
+      </p>
+      <div class="confirm-actions">
+        <button type="button" id="closeConnectionErrorBtn" class="btn btn-secondary">ปิด</button>
+        <button type="button" id="retryConnectionBtn" class="btn btn-primary">ลองเชื่อมต่อใหม่</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- User Guide Infographic Modal -->
+  <dialog id="guideModal" class="lightbox-dialog guide-dialog" aria-label="คู่มือการใช้งานระบบ STR Cleaning">
+    <div class="guide-modal-content">
+      <div class="guide-modal-header">
+        <h3 class="guide-modal-title">คู่มือการใช้งานระบบ STR Cleaning</h3>
+        <button type="button" id="closeGuideBtn" class="btn-icon" aria-label="ปิดคู่มือ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="guide-modal-body">
+        <img src="STR_cleaning_guide.jpg" alt="Infographic คู่มือการใช้งานระบบ STR Cleaning" loading="lazy" />
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Alert Cycle Settings Modal -->
+  <dialog id="alertCycleModal" class="modal-dialog" aria-labelledby="alertCycleTitle">
+    <form id="alertCycleForm" class="modal-content modal-content-sm" method="dialog" novalidate>
+      <div class="modal-header">
+        <div>
+          <h2 id="alertCycleTitle" class="modal-title">ตั้งค่ารอบแจ้งเตือน</h2>
+          <p id="alertCycleSubtitle" class="modal-subtitle">STR air comp. cleaning</p>
+        </div>
+        <button type="button" id="closeAlertCycleBtn" class="btn-icon" aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="alertCycleDaysInput" class="form-label">จำนวนวันรอบทำความสะอาด (1–365 วัน)</label>
+          <div class="cycle-modal-stepper">
+            <button type="button" id="alertCycleMinusBtn" class="cycle-modal-btn" aria-label="ลดจำนวนวัน">−</button>
+            <input
+              type="number"
+              id="alertCycleDaysInput"
+              class="form-control cycle-modal-input"
+              min="1"
+              max="365"
+              value="15"
+              required
+            />
+            <button type="button" id="alertCyclePlusBtn" class="cycle-modal-btn" aria-label="เพิ่มจำนวนวัน">+</button>
+          </div>
+        </div>
+
+        <div class="cycle-presets" aria-label="ตัวเลือกรอบแจ้งเตือนยอดนิยม">
+          <button type="button" class="cycle-preset-btn" data-preset-days="7">7 วัน</button>
+          <button type="button" class="cycle-preset-btn" data-preset-days="10">10 วัน</button>
+          <button type="button" class="cycle-preset-btn" data-preset-days="15">15 วัน</button>
+          <button type="button" class="cycle-preset-btn" data-preset-days="30">30 วัน</button>
+        </div>
+
+        <p class="cycle-help-text">
+          ระบบจะแสดงสีเหลือง (ใกล้ครบกำหนด) เมื่อถึง 70% ของรอบ และสีแดงเมื่อครบหรือเกินกำหนด (ซิงก์ออนไลน์ทุกเครื่อง)
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancelAlertCycleBtn" class="btn btn-secondary">ยกเลิก</button>
+        <button type="submit" id="saveAlertCycleBtn" class="btn btn-primary">บันทึก</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js?v=9"></script>
+</body>
+</html>

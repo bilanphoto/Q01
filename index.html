@@ -263,39 +263,6 @@
         .menu-card.card-str {
             --card-accent: linear-gradient(90deg, #f59e0b, #ea580c);
             --card-border-hover: #fcd34d;
-            cursor: default;
-            background: rgba(255, 255, 255, 0.84);
-        }
-
-        .menu-card.card-str:hover {
-            transform: none;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-            border-color: var(--border);
-        }
-
-        .menu-card.card-str .menu-card-title,
-        .menu-card.card-str .menu-card-desc,
-        .menu-card.card-str .menu-chips,
-        .menu-card.card-str .menu-icon-img {
-            opacity: 0.78;
-        }
-
-        .coming-soon-ribbon {
-            position: absolute;
-            top: 22px;
-            right: -36px;
-            width: 146px;
-            padding: 6px 0;
-            text-align: center;
-            background: linear-gradient(90deg, #f59e0b, #ea580c);
-            color: #ffffff;
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.03em;
-            transform: rotate(38deg);
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
-            z-index: 5;
-            pointer-events: none;
         }
 
         .card-str .menu-badge {
@@ -304,7 +271,7 @@
         }
 
         .card-str .menu-card-footer {
-            color: #b45309;
+            color: #d97706;
         }
 
         .menu-card-top {
@@ -332,6 +299,10 @@
 
         .card-ptw .menu-icon-img {
             box-shadow: 0 8px 22px rgba(5, 150, 105, 0.22);
+        }
+
+        .card-str .menu-icon-img {
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.24);
         }
 
         .menu-badge {
@@ -423,6 +394,10 @@
 
         .card-ptw:hover .menu-arrow {
             background: #d1fae5;
+        }
+
+        .card-str:hover .menu-arrow {
+            background: #fef3c7;
         }
 
         /* Footer */
@@ -657,7 +632,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="hub-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="hub-version-text" data-app-version>V2.0.29</span>
+                        <span class="hub-version-text" data-app-version>V2.0.30</span>
                     </div>
                 </div>
             </button>
@@ -712,30 +687,31 @@
                 </div>
             </a>
 
-            <!-- Menu 3: STR cleaning (Coming Soon) -->
-            <div class="menu-card card-str" aria-disabled="true">
-                <div class="coming-soon-ribbon">เร็วๆ นี้</div>
+            <!-- Menu 3: STR cleaning -->
+            <a href="str/index.html" class="menu-card card-str">
                 <div class="menu-card-top">
                     <img src="str_icon.png?v=1" alt="STR cleaning Icon" class="menu-icon-img">
+                    <span class="menu-badge">STR CLEANING</span>
                 </div>
                 <div class="menu-card-title">STR cleaning</div>
                 <p class="menu-card-desc">
-                    ระบบติดตามและบันทึกงานทำความสะอาด Strainer (STR Cleaning) ของแต่ละพื้นที่ปฏิบัติงาน
+                    ระบบติดตามและบันทึกงานทำความสะอาด Strainer (STR Cleaning) พร้อมนับรอบการล้างและออกรายงาน PDF / CSV
                 </p>
                 <div class="menu-chips">
                     <span class="menu-chip">Strainer Log</span>
-                    <span class="menu-chip">ติดตามสถานะ</span>
+                    <span class="menu-chip">ติดตามรอบล้าง</span>
+                    <span class="menu-chip">Export CSV / PDF</span>
                 </div>
                 <div class="menu-card-footer">
-                    <span>เร็วๆ นี้</span>
-                    <span class="menu-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                    <span>เข้าสู่ระบบ STR cleaning</span>
+                    <span class="menu-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
                 </div>
-            </div>
+            </a>
         </section>
     </main>
 
     <footer class="hub-footer">
-        Smart Operation Report &amp; Permit to work • <span data-app-version>V2.0.29</span> • by 490047
+        Smart Operation Report, Permit to work &amp; STR cleaning • <span data-app-version>V2.0.30</span> • by 490047
     </footer>
 
     <!-- App Info Modal -->
@@ -750,7 +726,7 @@
             <div class="modal-body">
                 <img src="icon.png?v=4" alt="Smart Operation Report" class="info-app-icon" onerror="this.src='logoptt.png'">
                 <div class="info-app-title">Smart Operation Report</div>
-                <div class="info-app-sub">Operation Report &amp; PTW Workspace</div>
+                <div class="info-app-sub">Operation Report, PTW &amp; STR Workspace</div>
                 <div class="info-list">
                     <div class="info-row">
                         <span class="info-row-label">ชื่อแอปพลิเคชัน</span>
@@ -758,11 +734,11 @@
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">โมดูลที่รวม</span>
-                        <span class="info-row-val">Operation Report + PTW</span>
+                        <span class="info-row-val">Operation Report + PTW + STR</span>
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">เวอร์ชัน</span>
-                        <span class="info-ver-pill" data-app-version>V2.0.29</span>
+                        <span class="info-ver-pill" data-app-version>V2.0.30</span>
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">ผู้พัฒนา</span>
@@ -779,7 +755,7 @@
     </div>
 
     <script>
-        const APP_VERSION = 'V2.0.29';
+        const APP_VERSION = 'V2.0.30';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });
