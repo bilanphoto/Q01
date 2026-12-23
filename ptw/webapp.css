@@ -29,6 +29,7 @@
 
 html {
   scroll-padding-top: 100px;
+  background-color: #eef6ff;
 }
 
 body {
@@ -37,7 +38,24 @@ body {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text);
-  background: var(--bg);
+  background: transparent;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #eef6ff;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.54) 55%, rgba(255, 255, 255, 0.58) 100%),
+    url("../str/ptt-bg.jpg");
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 code {

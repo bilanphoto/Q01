@@ -30,10 +30,13 @@
             --green-soft: #d1fae5;
         }
 
+        html {
+            background-color: #eef6ff;
+        }
+
         html, body {
             min-height: 100%;
             font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg);
             color: var(--text);
             -webkit-font-smoothing: antialiased;
         }
@@ -42,9 +45,23 @@
             display: flex;
             flex-direction: column;
             min-height: 100dvh;
+            background: transparent;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-color: #eef6ff;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.08), transparent 42%),
-                radial-gradient(circle at 88% 85%, rgba(5, 150, 105, 0.07), transparent 45%);
+                linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.54) 55%, rgba(255, 255, 255, 0.58) 100%),
+                url("str/ptt-bg.jpg");
+            background-position: center bottom;
+            background-size: cover;
+            background-repeat: no-repeat;
         }
 
         /* Header */
@@ -632,7 +649,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="hub-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="hub-version-text" data-app-version>V2.0.31</span>
+                        <span class="hub-version-text" data-app-version>V2.0.33</span>
                     </div>
                 </div>
             </button>
@@ -711,7 +728,7 @@
     </main>
 
     <footer class="hub-footer">
-        Smart Operation Report, Permit to work &amp; STR cleaning • <span data-app-version>V2.0.31</span> • by 490047
+        Smart Operation Report, Permit to work &amp; STR cleaning • <span data-app-version>V2.0.33</span> • by 490047
     </footer>
 
     <!-- App Info Modal -->
@@ -738,7 +755,7 @@
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">เวอร์ชัน</span>
-                        <span class="info-ver-pill" data-app-version>V2.0.31</span>
+                        <span class="info-ver-pill" data-app-version>V2.0.33</span>
                     </div>
                     <div class="info-row">
                         <span class="info-row-label">ผู้พัฒนา</span>
@@ -755,7 +772,7 @@
     </div>
 
     <script>
-        const APP_VERSION = 'V2.0.31';
+        const APP_VERSION = 'V2.0.33';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });

@@ -20,15 +20,34 @@
             box-sizing: border-box;
         }
         
+        html {
+            background-color: #eef6ff;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #eef1f5;
+            background: transparent;
             color: #0f172a;
             min-height: 100vh;
             margin: 0;
             padding: 0;
             position: relative;
             overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-color: #eef6ff;
+            background-image:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.54) 55%, rgba(255, 255, 255, 0.58) 100%),
+                url("str/ptt-bg.jpg");
+            background-position: center bottom;
+            background-size: cover;
+            background-repeat: no-repeat;
         }
         
         /* Concept 2: Split Studio Sidebar Shell (Desktop + Mobile-First Grid) */
@@ -45,7 +64,9 @@
         
         .studio-sidebar-top {
             grid-area: nav;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-right: 1px solid #e2e8f0;
             padding: 20px 18px 14px;
             display: flex;
@@ -55,7 +76,9 @@
         
         .studio-sidebar-actions {
             grid-area: actions;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border-right: 1px solid #e2e8f0;
             border-top: 1px solid #f1f5f9;
             padding: 14px 18px 18px;
@@ -2152,7 +2175,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="studio-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="app-version-text" data-app-version>V2.0.31</span>
+                        <span class="app-version-text" data-app-version>V2.0.33</span>
                     </div>
                 </div>
             </button>
@@ -2759,7 +2782,7 @@
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">เวอร์ชัน</span>
-                            <span class="app-version-tag" data-app-version>V2.0.31</span>
+                            <span class="app-version-tag" data-app-version>V2.0.33</span>
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">ผู้พัฒนา</span>
@@ -2797,7 +2820,7 @@
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 
     <script>
-        const APP_VERSION = 'V2.0.31';
+        const APP_VERSION = 'V2.0.33';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });
