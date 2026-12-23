@@ -2152,7 +2152,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="studio-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="app-version-text" data-app-version>V2.0.29</span>
+                        <span class="app-version-text" data-app-version>V2.0.31</span>
                     </div>
                 </div>
             </button>
@@ -2759,7 +2759,7 @@
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">เวอร์ชัน</span>
-                            <span class="app-version-tag" data-app-version>V2.0.29</span>
+                            <span class="app-version-tag" data-app-version>V2.0.31</span>
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">ผู้พัฒนา</span>
@@ -2797,7 +2797,7 @@
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 
     <script>
-        const APP_VERSION = 'V2.0.29';
+        const APP_VERSION = 'V2.0.31';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });
@@ -3658,12 +3658,79 @@
             ctx.font = 'italic 600 28px Inter';
             ctx.fillText('Safety first  •  Reliability  •  Sustainability', 386, 172);
 
-            // 8. ป้ายแคปซูล SAP No. มุมขวาบน
+            // 8. ป้ายแคปซูล Date + SAP No. มุมขวาบน (แถวเดียวกัน)
             const sapNo = document.getElementById('sapNoInput').value || '-';
-            const pillW = 456;
+            const dateInputVal = document.getElementById('dateInput').value;
+            let headerDateStr = '-';
+            if (dateInputVal) {
+                const dp = dateInputVal.split('-');
+                if (dp.length === 3) headerDateStr = `${dp[2]}/${dp[1]}/${dp[0]}`;
+            }
+
             const pillH = 128;
-            const pillX = W - pillW - 44;
+            const pillGap = 18;
+            const sapPillW = 420;
+            const datePillW = 368;
+            const sapPillX = W - sapPillW - 44;
+            const datePillX = sapPillX - pillGap - datePillW;
             const pillY = (headerH - 8 - pillH) / 2;
+
+            // 8.1 ป้ายแคปซูล Date (อยู่ด้านซ้ายของ SAP No.)
+            ctx.save();
+            ctx.shadowColor = 'rgba(12, 36, 84, 0.34)';
+            ctx.shadowBlur = 22;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 8;
+            const datePillGrad = ctx.createLinearGradient(datePillX, pillY, datePillX + datePillW, pillY + pillH);
+            datePillGrad.addColorStop(0, '#0d2659');
+            datePillGrad.addColorStop(1, '#153b80');
+            traceRoundedRect(ctx, datePillX, pillY, datePillW, pillH, pillH / 2);
+            ctx.fillStyle = datePillGrad;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            traceRoundedRect(ctx, datePillX, pillY, datePillW, pillH, pillH / 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // ไอคอนปฏิทินในป้าย Date
+            const calX = datePillX + 34;
+            const calY = pillY + 36;
+            ctx.strokeStyle = '#ffffff';
+            ctx.fillStyle = '#ffffff';
+            ctx.lineWidth = 4;
+            traceRoundedRect(ctx, calX, calY + 10, 52, 46, 8);
+            ctx.stroke();
+            traceRoundedRect(ctx, calX, calY + 10, 52, 16, 4);
+            ctx.fill();
+            traceRoundedRect(ctx, calX + 12, calY, 8, 16, 3);
+            ctx.fill();
+            traceRoundedRect(ctx, calX + 32, calY, 8, 16, 3);
+            ctx.fill();
+            // จุดวันที่เล็กๆ บนปฏิทิน
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fillRect(calX + 11, calY + 34, 8, 7);
+            ctx.fillRect(calX + 23, calY + 34, 8, 7);
+            ctx.fillRect(calX + 35, calY + 34, 8, 7);
+            ctx.fillRect(calX + 11, calY + 45, 8, 7);
+            ctx.fillRect(calX + 23, calY + 45, 8, 7);
+
+            // ข้อความ Date
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#dbeafe';
+            ctx.font = 'bold 26px Inter';
+            ctx.fillText('Date', datePillX + 106, pillY + 50);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 38px Inter';
+            ctx.fillText(headerDateStr, datePillX + 106, pillY + 100, datePillW - 132);
+            ctx.restore();
+
+            // 8.2 ป้ายแคปซูล SAP No. (มุมขวาสุด)
+            const pillX = sapPillX;
+            const pillW = sapPillW;
 
             ctx.save();
             ctx.shadowColor = 'rgba(12, 36, 84, 0.38)';
@@ -3685,7 +3752,7 @@
             ctx.stroke();
 
             // ไอคอนคลิปบอร์ดในป้าย SAP No.
-            const icX = pillX + 36;
+            const icX = pillX + 34;
             const icY = pillY + 28;
             ctx.fillStyle = '#ffffff';
             traceRoundedRect(ctx, icX, icY + 8, 54, 64, 8);
@@ -3719,18 +3786,18 @@
             // ข้อความ SAP No. และตัวเลขสีเหลืองทอง
             ctx.textAlign = 'left';
             ctx.fillStyle = '#dbeafe';
-            ctx.font = 'bold 28px Inter';
-            ctx.fillText('SAP No.', pillX + 114, pillY + 52);
+            ctx.font = 'bold 26px Inter';
+            ctx.fillText('SAP No.', pillX + 110, pillY + 50);
 
             ctx.fillStyle = '#fde047';
-            ctx.font = 'bold 46px Inter';
-            ctx.fillText(sapNo, pillX + 114, pillY + 104);
+            ctx.font = 'bold 44px Inter';
+            ctx.fillText(sapNo, pillX + 110, pillY + 102, pillW - 138);
             ctx.restore();
 
             ctx.restore();
         }
 
-        // วาดแถบการ์ดข้อมูล 5 ช่อง และส่วนท้าย Report by / Shift สำหรับ Modern PTT
+        // วาดแถบการ์ดข้อมูล 4 ช่อง (Job description ขยายเต็มถึงขวา) และส่วนท้าย Report by / Shift สำหรับ Modern PTT
         function drawModernPttInfoAndFooter() {
             const W = canvas.width;
             const H = canvas.height;
@@ -3739,26 +3806,24 @@
             const areaText = document.getElementById('areaTextInput').value || '-';
             const titleJob = document.getElementById('titleJobInput').value || '-';
             const jobDescription = document.getElementById('titleJopInput').value || '-';
-            const dateValue = document.getElementById('dateInput').value;
-            let dateStr = '-';
-            if (dateValue) {
-                const dp = dateValue.split('-');
-                if (dp.length === 3) dateStr = `${dp[2]}/${dp[1]}/${dp[0]}`;
-            }
 
-            // 5 การ์ดข้อมูล
+            // 4 การ์ดข้อมูล (Date ย้ายไปอยู่แถวบนข้าง SAP No. แล้ว -> ขยาย Job description เต็มถึงขอบขวา)
             const rowY = 248;
             const cardH = 132;
             const gap = 20;
+            const startX = 56;
+            const plantW = 345;
+            const areaW = 245;
+            const titleJobW = 645;
+            const jobDescW = W - startX - (startX + plantW + gap + areaW + gap + titleJobW + gap);
             const cards = [
-                { label: 'Plant', value: plant, width: 345, icon: 'plant' },
-                { label: 'Area', value: areaText, width: 245, icon: 'pin' },
-                { label: 'Title job', value: titleJob, width: 645, icon: 'job' },
-                { label: 'Job description', value: jobDescription, width: 648, icon: 'desc' },
-                { label: 'Date', value: dateStr, width: 325, icon: 'date' }
+                { label: 'Plant', value: plant, width: plantW, icon: 'plant' },
+                { label: 'Area', value: areaText, width: areaW, icon: 'pin' },
+                { label: 'Title job', value: titleJob, width: titleJobW, icon: 'job' },
+                { label: 'Job description', value: jobDescription, width: jobDescW, icon: 'desc' }
             ];
 
-            let cx = 56;
+            let cx = startX;
             cards.forEach((card) => {
                 ctx.save();
                 ctx.shadowColor = 'rgba(15, 58, 122, 0.08)';
