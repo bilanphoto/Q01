@@ -1514,22 +1514,32 @@
   function applyImportedDate(rawDate) {
     const clean = String(rawDate || '').trim();
     if (!clean) return false;
-    let iso = '';
+    let y = 0;
+    let m = 0;
+    let d = 0;
     const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (isoMatch) {
-      iso = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      y = Number(isoMatch[1]);
+      m = Number(isoMatch[2]);
+      d = Number(isoMatch[3]);
     } else {
       const dm = clean.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
       if (dm) {
-        let y = Number(dm[3]);
+        y = Number(dm[3]);
         if (y > 2400) y -= 543;
-        iso = `${y}-${String(dm[2]).padStart(2, '0')}-${String(dm[1]).padStart(2, '0')}`;
+        m = Number(dm[2]);
+        d = Number(dm[1]);
       }
     }
-    if (!iso || !elAuditDate) return false;
+    if (!y || !m || !d || !elAuditDate) return false;
+    const reportDt = new Date(Date.UTC(y, m - 1, d));
+    if (Number.isNaN(reportDt.getTime())) return false;
+    const reportIso = `${reportDt.getUTCFullYear()}-${String(reportDt.getUTCMonth() + 1).padStart(2, '0')}-${String(reportDt.getUTCDate()).padStart(2, '0')}`;
+    reportDt.setUTCDate(reportDt.getUTCDate() - 1);
+    const iso = `${reportDt.getUTCFullYear()}-${String(reportDt.getUTCMonth() + 1).padStart(2, '0')}-${String(reportDt.getUTCDate()).padStart(2, '0')}`;
     elAuditDate.value = iso;
     refreshDuplicateStatuses();
-    showToast(`ดึงวันที่อัตโนมัติจาก Daily Report: ${formatIsoDateShort(iso)}`, 'success', 4500);
+    showToast(`ดึงวันที่จาก Daily Report (${formatIsoDateShort(reportIso)}) → ตั้งเป็น ${formatIsoDateShort(iso)} (-1 วัน)`, 'success', 4500);
     return true;
   }
 
