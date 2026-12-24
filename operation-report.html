@@ -2175,7 +2175,7 @@
                     <h1>Smart Operation Report</h1>
                     <div class="studio-brand-subrow">
                         <p>Report Builder Studio</p>
-                        <span class="app-version-text" data-app-version>V2.0.34</span>
+                        <span class="app-version-text" data-app-version>V2.0.35</span>
                     </div>
                 </div>
             </button>
@@ -2267,12 +2267,6 @@
                 <span id="saveButtonContent">
                     <i class="fas fa-save"></i>
                     Save
-                </span>
-            </button>
-            <button type="button" id="teamsButton" class="btn-teams">
-                <span id="teamsButtonContent">
-                    <i class="fas fa-paper-plane"></i>
-                    ส่งเข้า Teams
                 </span>
             </button>
             <div class="studio-credit">by490047</div>
@@ -2778,7 +2772,7 @@
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">เวอร์ชัน</span>
-                            <span class="app-version-tag" data-app-version>V2.0.34</span>
+                            <span class="app-version-tag" data-app-version>V2.0.35</span>
                         </div>
                         <div class="app-info-row">
                             <span class="app-info-row-label">ผู้พัฒนา</span>
@@ -2816,7 +2810,7 @@
     <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
 
     <script>
-        const APP_VERSION = 'V2.0.34';
+        const APP_VERSION = 'V2.0.35';
         document.querySelectorAll('[data-app-version]').forEach(el => {
             el.textContent = APP_VERSION;
         });
@@ -6159,146 +6153,10 @@
 
         document.getElementById('areaInput').addEventListener('change', redrawCanvas);
 
-        // ===== Teams Config =====
+        // ===== Gallery Proxy Config =====
         // Google Apps Script Proxy (แก้ปัญหา CORS)
         let GAS_PROXY_URL = 'https://script.google.com/macros/s/AKfycby1R7wzFdmo7X7nyu2ucRtdzyUN0KjGLvMeoav7Y-sDlNzQzsS_ccr6l5G-hBgKBUbm1w/exec';
 
-        const TEAMS_WEBHOOKS = {
-            'GSP1 [Process]': 'https://defaultf2fda5e72ea1450d9fc12af5f86300.95.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/f192e9ffb8be4125a3f19048b106cf37/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=kd_oLz2r1sqOF5bqeTLgEON2mH8lFDBUTYrG3n_ySC4',
-            'GSP1 [UT]'     : 'https://defaultf2fda5e72ea1450d9fc12af5f86300.95.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/f192e9ffb8be4125a3f19048b106cf37/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=kd_oLz2r1sqOF5bqeTLgEON2mH8lFDBUTYrG3n_ySC4',
-            // 'GSP2' : 'https://...webhook_gsp2...',
-            // 'GSP3' : 'https://...webhook_gsp3...',
-        };
-
-        const TEAMS_GROUP_NAMES = {
-            'GSP1 [Process]': 'GSP1 Pro_UT',
-            'GSP1 [UT]'     : 'GSP1 Pro_UT',
-        };
-
-        document.getElementById('teamsButton').addEventListener('click', async () => {
-            // ตรวจสอบความถูกต้องของข้อมูลก่อนส่งเข้า Teams
-            if (!validatePlantAndArea()) {
-                return;
-            }
-
-            const teamsButton = document.getElementById('teamsButton');
-            const teamsButtonContent = document.getElementById('teamsButtonContent');
-
-            const plant    = document.getElementById('areaInput').value || '';
-            const area     = document.getElementById('areaTextInput').value || '-';
-            const titleJob = document.getElementById('titleJobInput').value || '-';
-            const sapNo    = String(document.getElementById('sapNoInput').value || '-');
-            const reportBy = document.getElementById('reportByInput').value || '-';
-            const shift    = document.getElementById('shiftInput').value || '-';
-            const dateVal  = document.getElementById('dateInput').value || '-';
-            const jobDesc  = document.getElementById('titleJopInput').value || '-';
-
-            // 2. เช็ค Webhook
-            const webhookUrl = TEAMS_WEBHOOKS[plant];
-            if (!webhookUrl) {
-                alert(`⚠️ Plant "${plant}" ยังไม่ได้ตั้งค่า Teams Group\nกรุณาติดต่อผู้ดูแลระบบ`);
-                return;
-            }
-
-            // 3. Confirm
-            const groupName = TEAMS_GROUP_NAMES[plant] || plant;
-            const ok = window.confirm(`📤 ยืนยันส่ง Report เข้า Teams\n\n📌 Group : ${groupName}\n🏭 Plant  : ${plant}\n🔢 SAP No.: ${sapNo}\n👤 By     : ${reportBy} Shift ${shift}\n\nต้องการส่งหรือไม่?`);
-            if (!ok) return;
-
-            teamsButton.disabled = true;
-            teamsButtonContent.innerHTML = `<span class="loader"></span> กำลังเตรียมรูป...`;
-
-            try {
-                // Step 1: บีบอัดรูป (ซ่อนกรอบ placeholder และปุ่มควบคุมก่อนส่งออก)
-                const prevSelected = selectedImageIndex;
-                isExporting = true;
-                selectedImageIndex = -1;
-                redrawCanvas();
-
-                const compressCanvas = document.createElement('canvas');
-                compressCanvas.width  = 1200;
-                compressCanvas.height = 800;
-                const compressCtx = compressCanvas.getContext('2d');
-                compressCtx.drawImage(canvas, 0, 0, 1200, 800);
-
-                isExporting = false;
-                selectedImageIndex = prevSelected;
-                redrawCanvas();
-
-                // Step 2: Upload ขึ้น Cloudinary ก่อน
-                teamsButtonContent.innerHTML = `<span class="loader"></span> กำลัง Upload รูป...`;
-
-                const now = new Date();
-                const day = String(now.getDate()).padStart(2, '0');
-                const month = String(now.getMonth() + 1).padStart(2, '0');
-                const year = now.getFullYear();
-                const hours = String(now.getHours()).padStart(2, '0');
-                const minutes = String(now.getMinutes()).padStart(2, '0');
-                const seconds = String(now.getSeconds()).padStart(2, '0');
-                const areaClean = area.replace(/\s+/g, '-').trim();
-                const fileName = `${plant}_${areaClean}_${day}-${month}-${year}_${hours}-${minutes}-${seconds}`;
-
-                const cloudName = 'likky';
-                const uploadPreset = 'report-oper';
-
-                const blob = await new Promise(resolve => compressCanvas.toBlob(resolve, 'image/jpeg', 0.85));
-                const formData = new FormData();
-                formData.append('file', blob, fileName + '.jpg');
-                formData.append('upload_preset', uploadPreset);
-                formData.append('folder', 'pic');
-                formData.append('public_id', fileName);
-
-                // ล้างพื้นที่คลาวด์แบบ FIFO ก่อนอัปโหลดรูปภาพใหม่
-                await runCloudinaryCleanup();
-
-                const cloudinaryRes = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
-                    method: 'POST',
-                    body: formData
-                });
-                const cloudinaryData = await cloudinaryRes.json();
-
-                if (!cloudinaryData.secure_url) {
-                    console.error('Cloudinary upload failure details:', cloudinaryData);
-                    throw new Error(cloudinaryData.error && cloudinaryData.error.message ? cloudinaryData.error.message : 'Upload รูปไม่สำเร็จ');
-                }
-
-                const imageUrl = cloudinaryData.secure_url;
-
-                // Step 3: ส่ง URL รูป + ข้อมูลไป GAS → Teams
-                teamsButtonContent.innerHTML = `<span class="loader"></span> กำลังส่งเข้า ${groupName}...`;
-
-                const payload = {
-                    targetWebhook: webhookUrl,
-                    plant, area, titleJob, sapNo,
-                    reportBy, shift, date: dateVal,
-                    jobDesc, group: groupName,
-                    imageUrl: imageUrl  // ← ส่ง URL แทน Base64
-                };
-
-                const response = await fetch(GAS_PROXY_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-
-                if (result.status === 'ok') {
-                    teamsButtonContent.innerHTML = `<i class="fas fa-check"></i> ส่งรูปเข้า ${groupName} สำเร็จ! ✅`;
-                } else {
-                    throw new Error(result.message || 'unknown error');
-                }
-
-            } catch (error) {
-                console.error('Teams error:', error.message);
-                teamsButtonContent.innerHTML = `<i class="fas fa-times"></i> ส่งไม่สำเร็จ: ${error.message}`;
-            } finally {
-                setTimeout(() => {
-                    teamsButtonContent.innerHTML = '<i class="fas fa-paper-plane"></i> ส่งเข้า Teams';
-                    teamsButton.disabled = false;
-                }, 4000);
-            }
-        });
 
         document.getElementById('areaTextInput').addEventListener('input', redrawCanvas);
         document.getElementById('titleJobInput').addEventListener('input', redrawCanvas);
